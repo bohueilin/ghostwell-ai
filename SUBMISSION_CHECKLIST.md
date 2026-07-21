@@ -5,7 +5,7 @@
 - [x] Category selected: Work & Productivity.
 - [x] Supplied prior package separated from implementation in Git history.
 - [ ] Project built and tested with Codex and GPT-5.6.
-- [ ] Public or judge-accessible repository with license.
+- [x] Public judge-accessible repository created; license still pending.
 - [ ] Live/testable project free through judging.
 - [ ] Publicly visible YouTube demo under 3:00 with audio.
 - [ ] Video explains both the product and Codex/GPT-5.6 use.
@@ -61,7 +61,7 @@
 ## External links
 
 - Live deployment: pending
-- Repository: pending
+- Repository: https://github.com/bohueilin/ghostwell-ai
 - YouTube: pending
 - Devpost draft/submission: pending
 - `/feedback` Session ID: pending owner capture from this task

@@ -1,6 +1,6 @@
 # GhostWell AI Live Status
 
-**Updated:** 2026-07-20 23:01 PDT
+**Updated:** 2026-07-20 23:07 PDT
 **Internal target:** 2026-07-21 16:30 PDT  
 **Hard deadline:** 2026-07-21 17:00 PDT  
 **Branch:** `build-week/ghostwell-main`  
@@ -29,7 +29,7 @@ These are evidence-based current-state scores, not projected scores.
 
 | Area                | State       | Blocker / next proof                                                   |
 | ------------------- | ----------- | ---------------------------------------------------------------------- |
-| Repository evidence | In progress | Bootstrap commit follows explicit supplied-package baseline commits    |
+| Repository evidence | Pass        | Public repo and dated baseline/implementation commits are available    |
 | Working skeleton    | In progress | Runtime builds; replace disposable view with final identity and deploy |
 | Six cases           | Not started | Validated case pack and provenance                                     |
 | Recorded Demo       | Not started | End-to-end deterministic event path                                    |
@@ -47,6 +47,11 @@ These are evidence-based current-state scores, not projected scores.
 2. **Greenfield codebase with an 18-hour hard window.** Mitigation: cut P1 before weakening the happy path, trust boundary, or first viewport.
 3. **Public-data image licensing and exact-location safety.** Mitigation: use official-source context plus clearly labeled original synthetic visuals unless permission is explicit.
 4. **Visual gate is strict.** Mitigation: independent Agent G starts after the first render and runs three evidence-backed loops.
+
+## Release surfaces
+
+- Repository: https://github.com/bohueilin/ghostwell-ai
+- Live deployment: Sites project reserved; not published until the real product surface replaces the starter.
 
 ## Next integration gates
 
