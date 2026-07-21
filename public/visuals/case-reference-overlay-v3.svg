@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title description">
+  <title id="title">Cross-era evidence reference overlay</title>
+  <desc id="description">An abstract archival map and current aerial surface with numbered evidence callouts and a registration seam.</desc>
+  <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#62c7b5" stroke-opacity=".08"/></pattern></defs>
+  <rect width="960" height="600" rx="8" fill="#0d1113"/>
+  <path d="M0 0h410v600H0z" fill="#e6dccb"/>
+  <g fill="none" stroke="#9b8967" opacity=".75"><ellipse cx="125" cy="250" rx="330" ry="92" transform="rotate(10 125 250)"/><ellipse cx="135" cy="290" rx="360" ry="115" transform="rotate(10 135 290)"/><path d="M20 98l340 362M110 560L390 70"/></g>
+  <path d="M410 0h550v600H410z" fill="#172a22"/><path d="M620-30c68 145 15 230 99 348s66 200 106 320" fill="none" stroke="#716957" stroke-width="38"/><path d="M620-30c68 145 15 230 99 348s66 200 106 320" fill="none" stroke="#a1957c" stroke-width="3"/><rect x="410" width="550" height="600" fill="url(#g)"/>
+  <path d="M410 0v600" stroke="#62c7b5" stroke-width="3"/>
+  <circle cx="320" cy="315" r="49" fill="none" stroke="#62c7b5" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="635" y="250" width="132" height="108" rx="8" fill="none" stroke="#62c7b5" stroke-width="3"/>
+  <path d="M410 315h225" stroke="#83a5c3" stroke-width="3"/>
+  <path d="M410 408c130-100 270-117 421-34" fill="none" stroke="#e66d4f" stroke-width="3" stroke-dasharray="13 9"/>
+  <g font-family="monospace" font-size="14" text-anchor="middle"><circle cx="320" cy="315" r="16" fill="#0d1113"/><text x="320" y="320" fill="#f0eadf">01</text><circle cx="767" cy="250" r="16" fill="#0d1113"/><text x="767" y="255" fill="#f0eadf">02</text><circle cx="630" cy="315" r="16" fill="#0d1113"/><text x="630" y="320" fill="#f0eadf">03</text></g>
+</svg>

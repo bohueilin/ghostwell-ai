@@ -1,47 +1,73 @@
 # GhostWell AI Design Rationale
 
-## Design hypothesis
+## Design thesis
 
-GhostWell should make epistemic and permission boundaries visible before it explains them in prose. The product therefore moves between two materials: an archive surface for sources and uncertainty, and an operations surface for validated observations, deterministic rules, human authorization, and trace.
+GhostWell uses **Forensic Cartography: archive by daylight, operations after dark**. The landing, dossier, method, and impact surfaces use an archival limestone material; investigation, presentation, and build surfaces use a carbon operations field. The Evidence Lens is the registration seam between them.
 
-The signature seam is not decoration. It registers a historical map against a contemporary aerial abstraction, then preserves independent specialist marks, a straight registry vector, a broken skeptic path, and a compact policy ledger. The viewer should understand “cross-era evidence plus governed action” from a paused frame.
+The product is deliberately an evidence instrument, not a generic AI dashboard. The interface gives source material, specialist interpretation, adversarial challenge, deterministic policy, human authorization, and trace different visual structures.
 
 ## Grid and composition
 
-- Desktop: 12 columns, 24 px gutters, 40–72 px outer margins, max width 1480 px.
-- Landing: editorial 5/7 copy-to-lens split with one focal point.
-- Investigation: one continuous instrument with case index, evidence stage, reasoning boundary, decision dock, and trace strip.
-- Dossier: report-like archive flow with dark evidence plates rather than a duplicate dashboard.
-- Mobile: guided story in the sequence source pair → specialists → skeptic → gate → trace.
+- Editorial routes use a 12-column desktop grid, 24 px gutters, and a 1480 px maximum width.
+- The homepage first viewport uses five columns for the thesis and seven for the Evidence Lens. It contains the wordmark, exact tagline, problem sentence, three sources, primary action, and authorization boundary without depending on scroll.
+- The desktop investigation uses a bounded case index, a dominant cross-era evidence stage, and a structured reasoning rail. It is one instrument rather than three independent dashboards.
+- At mobile widths, investigation becomes a five-step guided evidence sequence. The case index becomes a horizontal selector; sources, specialist outputs, Skeptic, policy, human boundary, and trace follow the reading order.
+- Presentation mode is composed for 1280 × 720 with one message per stage and persistent provenance/mode context.
 
 ## Typography
 
-- Editorial display: Newsreader.
-- Interface: Geist.
-- Evidence metadata: Geist Mono or IBM Plex Mono.
-- Typography establishes hierarchy before texture, imagery, or motion.
+- Newsreader supplies editorial thesis, report, and evidence-story hierarchy.
+- Geist supplies interface and body typography.
+- Geist Mono is reserved for source IDs, rule IDs, thresholds, timestamps, modes, and machine states.
 
-## Semantic system
+Typography carries the visual hierarchy before texture or motion. Body copy is constrained to readable line lengths; uppercase is reserved for compact evidence metadata and states.
 
-| Meaning             | Visual grammar                                                                 |
-| ------------------- | ------------------------------------------------------------------------------ |
-| Source / evidence   | Limestone field or verdigris observation with solid/dashed evidence geometry   |
-| Registry tool       | Registry blue, straight vector, explicit measured distance                     |
-| Skeptic             | Vermilion broken path and left rule; framed as an alternative, not an error    |
-| Policy              | Mechanical rule ledger with observed value, threshold, and pass/hold/fail text |
-| Human authorization | Separate amber control; never automatic or implied by gate color               |
-| Trace               | Monospaced ordered ledger with timestamps and safe summaries                   |
+## Evidence semantics
 
-## Motion
+| Meaning                       | Visual grammar                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| Source evidence               | Verdigris line or label, solid/dashed source geometry                              |
+| Deterministic registry output | Straight registry-blue vector and mono values                                      |
+| Specialist interpretation     | Structured finding with explicit evidence boundary and limitation                  |
+| Skeptic challenge             | Vermilion interruption, broken path, alternate explanation, and disconfirming test |
+| Policy                        | Mechanical six-rule ledger with observed values, thresholds, and text/icon results |
+| Human authorization           | Separate amber field with a manual approval control; never a gate rule             |
+| Trace                         | Ordered event ledger with state and timestamp; no hidden reasoning                 |
 
-Motion reveals causality once: independent specialists start in parallel, registry resolves directly, skeptic interrupts, rules resolve sequentially, and human authorization remains click-driven. Reduced-motion users receive the same information as stable states.
+Green means only that a technical rule passed. It never represents site status or safety.
 
-## Restraint
+## Evidence Lens
 
-No purple gradient, glass-card wall, chat bubbles, confidence donuts, literal ghosts, rigs, stock photos, or synthetic documentary claims. Core product clarity survives without raster atmosphere.
+The Evidence Lens aligns an abstract historical survey and current surface scene around an off-center registration seam. It includes:
 
-## Initial tradeoffs
+1. archival contours and survey lines;
+2. current generalized imagery geometry;
+3. separate historical and modern evidence regions;
+4. a straight deterministic registry vector;
+5. a broken vermilion alternative path;
+6. a compact six-rule policy preview; and
+7. explicit synthetic-demonstration and perception/permission labels.
 
-- Reuse and improve the supplied original v3 assets instead of spending the P0 window on generated atmosphere.
-- Favor deterministic state transitions and intentional recorded pacing over broad upload/GIS features.
-- Use a deployment-compatible Next.js App Router runtime so visual QA and judge access remain reliable.
+The composition remains legible as a still. Source scenes are labeled `SYNTHETIC DEMONSTRATION`; specialist results are labeled `RECORDED MODEL OUTPUT` until the Integration Supervisor wires the validated public-case pack.
+
+## Modes and resilience states
+
+`Recorded Demo` is visually and verbally distinct from `Live GPT-5.6`. The recorded path is described as replaying validated structured outputs. Live mode is described as analyzing selected evidence now and exposes a designed no-key state rather than fabricating activity.
+
+Loading, empty, timeout/error, no-key, locked-reference, pre-gate, post-gate, and post-approval states are intentional surfaces. Every failure closes or preserves the policy boundary and offers a safe route back to the Recorded Demo.
+
+## Motion and accessibility
+
+Motion communicates causality: specialist outputs reveal before the Skeptic, the gate resolves after challenge, and human authorization occurs only from an explicit control. The UI avoids decorative loops. `prefers-reduced-motion` disables animation and shortens transitions without hiding state.
+
+Essential copy targets WCAG AA contrast. Controls have visible focus rings, 44 px minimum targets in primary workflows, semantic headings, text/icon redundancy, useful image alternatives, keyboard operation, and overflow strategies for dense ledgers at 200% zoom.
+
+## Shape and restraint
+
+Functional surfaces use only 2 px, 8 px, or pill radii. Background grids and paper lines are quiet orientation devices, not decorative gradients. The system avoids glass panels, chat bubbles, confidence donuts, invented KPI tiles, stock imagery, and celebratory motion.
+
+## Key tradeoffs
+
+- The Agent C branch uses typed local presentational models so the complete experience can render before domain/runtime integration. Those models are intentionally isolated under `components/**` and are the replacement seam for Agent A/D public contracts.
+- Exact public case IDs, locations, years, source claims, and measured outputs are not asserted by the placeholder experience. The Integration Supervisor must replace the synthetic case list with Agent D's validated six-case pack.
+- The browser backend was unavailable in this agent session. Source, type, build, and server-render verification were completed here; independent screenshot critique remains an explicit Agent G/Supervisor release gate.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Generalized national infrastructure palimpsest</title>
+  <desc id="description">An abstract continental outline layered with archival survey fragments and a modern evidence grid. No candidate locations are shown.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#62c7b5" stroke-opacity=".12"/></pattern>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#191815" opacity=".12"/></pattern>
+    <clipPath id="land"><path d="M105 195l82-76 136-18 91 36 101-22 117 25 133-5 77 43 92-4 92 78-39 65-72 33-40 85-94 33-117-19-119 37-103-22-110 32-100-59-66-81-62-32-18-77z"/></clipPath>
+  </defs>
+  <rect width="1200" height="620" rx="8" fill="#0d1113"/>
+  <g clip-path="url(#land)">
+    <rect x="70" y="70" width="510" height="470" fill="#e6dccb"/>
+    <rect x="70" y="70" width="510" height="470" fill="url(#paper)"/>
+    <rect x="580" y="70" width="560" height="470" fill="#15231d"/>
+    <rect x="580" y="70" width="560" height="470" fill="url(#grid)"/>
+    <g fill="none" stroke="#927f60" opacity=".7"><ellipse cx="250" cy="230" rx="260" ry="78" transform="rotate(8 250 230)"/><ellipse cx="260" cy="290" rx="310" ry="105" transform="rotate(8 260 290)"/><path d="M80 170l470 270M170 500L500 120"/></g>
+    <path d="M650 130c40 100 5 170 86 240s92 128 76 192" fill="none" stroke="#83a5c3" stroke-width="3"/>
+    <path d="M720 200l120 42 92 98 105 28" fill="none" stroke="#62c7b5" stroke-width="4"/>
+    <path d="M690 430c106-110 198-131 330-77" fill="none" stroke="#e66d4f" stroke-width="3" stroke-dasharray="12 10"/>
+  </g>
+  <path d="M105 195l82-76 136-18 91 36 101-22 117 25 133-5 77 43 92-4 92 78-39 65-72 33-40 85-94 33-117-19-119 37-103-22-110 32-100-59-66-81-62-32-18-77z" fill="none" stroke="#f0eadf" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M580 95v430" stroke="#62c7b5" stroke-width="3"/>
+  <text x="72" y="574" fill="#a1a9ad" font-family="monospace" font-size="13" letter-spacing="2">GENERALIZED NATIONAL VIEW · NO ACTIONABLE LOCATIONS</text>
+</svg>

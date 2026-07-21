@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" rx="8" fill="#080A0D"/>
+  <defs><pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#56C2AF" stroke-opacity="0.05"/></pattern></defs>
+  <rect width="1600" height="900" rx="8" fill="url(#g)"/>
+  <text x="80" y="90" fill="#F4EFE4" font-family="Arial" font-size="34" font-weight="700">Built as a coordinated Codex agent system.</text>
+  <text x="80" y="132" fill="#9FA8B2" font-family="Arial" font-size="18">Six isolated worktrees · one integration supervisor · tests and visual review after every merge wave</text>
+
+  <!-- main line -->
+  <path d="M170 450H1430" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="4"/>
+  <g font-family="monospace" font-size="13" fill="#9FA8B2">
+    <text x="128" y="490">INIT</text><text x="562" y="490">MERGE WAVE 1</text><text x="1000" y="490">MERGE WAVE 2</text><text x="1375" y="490">RELEASE</text>
+  </g>
+  <circle cx="170" cy="450" r="14" fill="#F4EFE4"/>
+  <circle cx="630" cy="450" r="14" fill="#56C2AF"/>
+  <circle cx="1070" cy="450" r="14" fill="#E9B44C"/>
+  <circle cx="1430" cy="450" r="18" fill="#7AC69A"/>
+
+  <!-- branches top -->
+  <path d="M250 450C250 320 350 300 430 270" stroke="#56C2AF" stroke-width="3"/>
+  <path d="M325 450C325 250 430 205 540 190" stroke="#56C2AF" stroke-width="3"/>
+  <path d="M410 450C410 180 540 120 680 125" stroke="#56C2AF" stroke-width="3"/>
+  <g transform="translate(315 218)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">A · Architecture</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">types · state · audit</text></g>
+  <g transform="translate(490 137)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">B · OpenAI Runtime</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">agents · tools · schemas</text></g>
+  <g transform="translate(670 78)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">C · Experience</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">visuals · motion · UI</text></g>
+
+  <!-- branches bottom -->
+  <path d="M250 450C250 580 360 600 450 635" stroke="#7393B3" stroke-width="3"/>
+  <path d="M340 450C340 660 470 710 585 725" stroke="#D9684A" stroke-width="3"/>
+  <path d="M430 450C430 735 590 795 740 780" stroke="#E9B44C" stroke-width="3"/>
+  <g transform="translate(350 590)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#7393B3" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">D · Evidence Data</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">cases · provenance · registry</text></g>
+  <g transform="translate(535 675)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#D9684A" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">E · Safety &amp; QA</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">gate · red team · tests</text></g>
+  <g transform="translate(725 735)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#E9B44C" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">F · Release</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">deploy · video · Devpost</text></g>
+
+  <!-- merges -->
+  <path d="M545 264C610 300 630 355 630 436" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M720 183C710 272 665 330 636 438" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M900 124C990 214 1030 327 1068 436" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M580 636C728 599 845 531 1056 455" stroke="#7393B3" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M765 718C891 634 981 544 1062 459" stroke="#D9684A" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M955 781C1145 700 1330 600 1422 468" stroke="#E9B44C" stroke-width="3" stroke-dasharray="8 9"/>
+
+  <!-- gate stations -->
+  <g transform="translate(690 392)"><rect width="190" height="116" rx="8" fill="#0D1116" stroke="#56C2AF"/><text x="20" y="35" fill="#56C2AF" font-family="monospace" font-size="13">INTEGRATION GATE</text><text x="20" y="66" fill="#F4EFE4" font-family="Arial" font-size="16">types · tests · build</text><text x="20" y="92" fill="#9FA8B2" font-family="Arial" font-size="14">visual inspection</text></g>
+  <g transform="translate(1110 392)"><rect width="190" height="116" rx="8" fill="#0D1116" stroke="#E9B44C"/><text x="20" y="35" fill="#E9B44C" font-family="monospace" font-size="13">RELEASE GATE</text><text x="20" y="66" fill="#F4EFE4" font-family="Arial" font-size="16">red team · deploy</text><text x="20" y="92" fill="#9FA8B2" font-family="Arial" font-size="14">judge test · video</text></g>
+
+  <g transform="translate(1330 300)"><rect width="180" height="92" rx="8" fill="#15251D" stroke="#7AC69A"/><text x="20" y="34" fill="#7AC69A" font-family="monospace" font-size="13">SUBMISSION READY</text><text x="20" y="64" fill="#F4EFE4" font-family="Arial" font-size="15">site · repo · video</text></g>
+  <rect x="28" y="28" width="1544" height="844" rx="8" stroke="#F4EFE4" stroke-opacity="0.1" stroke-width="2"/>
+</svg>
