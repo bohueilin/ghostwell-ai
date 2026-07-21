@@ -5,7 +5,7 @@
 - [x] Category selected: Work & Productivity.
 - [x] Supplied prior package separated from implementation in Git history.
 - [ ] Project built and tested with Codex and GPT-5.6.
-- [x] Public judge-accessible repository created; license still pending.
+- [x] Public judge-accessible repository and MIT license created.
 - [ ] Live/testable project free through judging.
 - [ ] Publicly visible YouTube demo under 3:00 with audio.
 - [ ] Video explains both the product and Codex/GPT-5.6 use.
@@ -40,20 +40,20 @@
 
 ## Submission artifacts
 
-- [ ] `README.md`
-- [ ] `LICENSE`
-- [ ] `.env.example`
+- [x] `README.md`
+- [x] `LICENSE`
+- [x] `.env.example`
 - [ ] `docs/ARCHITECTURE.md`
-- [ ] `docs/SAFETY.md`
-- [ ] `docs/EVALUATION.md`
+- [x] `docs/SAFETY.md`
+- [x] `docs/EVALUATION.md`
 - [ ] `docs/DATA_PROVENANCE.md`
 - [x] `docs/DESIGN_RATIONALE.md`
 - [x] `docs/VISUAL_QA.md`
-- [ ] `submission/DEVPOST.md`
-- [ ] `submission/VIDEO_SCRIPT.md`
-- [ ] `submission/YOUTUBE_DESCRIPTION.md`
-- [ ] `submission/JUDGE_TEST_INSTRUCTIONS.md`
-- [ ] `submission/SCREENSHOT_MANIFEST.md`
+- [x] `submission/DEVPOST.md` (draft; final URLs pending)
+- [x] `submission/VIDEO_SCRIPT.md`
+- [x] `submission/YOUTUBE_DESCRIPTION.md` (draft; live URL pending)
+- [x] `submission/JUDGE_TEST_INSTRUCTIONS.md` (draft; final URLs pending)
+- [x] `submission/SCREENSHOT_MANIFEST.md` (capture rows pending)
 - [ ] `submission/VIDEO_THUMBNAIL.png`
 - [ ] `public/og-image.png`
 - [ ] `submission/FINAL_RELEASE_RECORD.md`

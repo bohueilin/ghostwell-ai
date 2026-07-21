@@ -1,6 +1,6 @@
 # GhostWell AI Live Status
 
-**Updated:** 2026-07-20 23:14 PDT
+**Updated:** 2026-07-20 23:24 PDT
 **Internal target:** 2026-07-21 16:30 PDT  
 **Hard deadline:** 2026-07-21 17:00 PDT  
 **Branch:** `build-week/ghostwell-main`  
@@ -31,14 +31,14 @@ These are evidence-based current-state scores, not projected scores.
 | ------------------- | ----------- | ---------------------------------------------------------------------- |
 | Repository evidence | Pass        | Public repo and dated baseline/implementation commits are available    |
 | Working skeleton    | In progress | Runtime builds; replace disposable view with final identity and deploy |
-| Six cases           | Not started | Validated case pack and provenance                                     |
+| Six cases           | In progress | Six archetypes, validator, generalized assets, and provenance          |
 | Recorded Demo       | Not started | End-to-end deterministic event path                                    |
 | Live GPT-5.6        | Not started | Server-only typed multimodal path; no key currently available          |
 | Deterministic gate  | Pass        | Six explicit rules, precedence, and fail-closed unit coverage          |
 | Human approval      | In progress | Scoped role/run/case invariant passes; server recomputation still next |
 | Required pages      | Not started | Seven route surfaces                                                   |
 | Visual QA           | Not started | Three screenshot rounds; final >=88/100 and every category >=8         |
-| Submission package  | Not started | README, video, Devpost, judge instructions, links                      |
+| Submission package  | In progress | Core drafts complete; final links, screenshots, release record remain  |
 | Deployment          | Not started | Sites production preview and signed-out health check                   |
 
 ## Current risks

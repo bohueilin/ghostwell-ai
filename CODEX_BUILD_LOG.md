@@ -12,15 +12,19 @@ This log records observable tasks, diffs, tests, decisions, and outcomes. It int
 | 2026-07-20 23:00 | Integration Supervisor | Baseline quality gate              | `format:check`, lint, typecheck, 1 Vitest, production build, and 2 rendered-server tests passed                                                                                                        | `fd3feae` | Browser still shows the disposable starter until Agent C lands UI           |
 | 2026-07-20 23:06 | Integration Supervisor | Establish public release surfaces  | Created public `bohueilin/ghostwell-ai` repository with stable `main` plus integration branch; reserved Sites project without deploying the disposable starter                                         | `fd3feae` | Deploy immediately after the first real GhostWell visual merge              |
 | 2026-07-20 23:14 | Integration Supervisor | Lock deterministic safety boundary | Added six-rule evidence gate, fail-closed mission authorization, prohibited-claim inspection, and recursive exact-coordinate redaction; 27 focused tests plus lint/typecheck passed                    | `0c4fed7` | Only the exact recommended disposition can proceed to scoped human approval |
+| 2026-07-20 23:16 | Integration Supervisor | Audit v3 policy configuration      | Added an exact configuration regression test and corrected the historical threshold to `0.75` plus the complete named policy configuration                                                             | `b685a6a` | Authoritative v3 policy values override stale working assumptions           |
+| 2026-07-20 23:21 | Integration Supervisor | Publish repository narrative       | Replaced the starter README; added MIT license, safety/evaluation plans, architecture/runtime/collaboration/setup detail                                                                               | `3eb5e1e` | No unmeasured live-model performance or field-impact claim                  |
+| 2026-07-20 23:22 | Integration Supervisor | Add public CI evidence             | GitHub Actions now runs locked install, format, lint, typecheck, unit/integration tests, and production build; first run succeeded                                                                     | `79d7874` | Public branch quality state is independently inspectable                    |
+| 2026-07-20 23:24 | Integration Supervisor | Prepare submission drafts          | Added Devpost description, timed 2:45 narration/shot script, YouTube metadata, no-credential judge path, and screenshot manifest                                                                       | `e838f0d` | URLs/session ID remain explicit placeholders until final evidence exists    |
 
 ## Subagent ledger
 
-| Agent             | Worktree / branch    | Paths                                                             | Status           | Commit    | Verification     |
-| ----------------- | -------------------- | ----------------------------------------------------------------- | ---------------- | --------- | ---------------- |
-| A — Architecture  | `.worktrees/agent-a` | `src/domain`, `src/lib/state`, `src/lib/audit`, architecture docs | In progress      | —         | Baseline green   |
-| B — Runtime       | pending              | `src/agents`, `src/server/ai`, investigation API                  | Not started      | —         | —                |
-| C — Experience    | `.worktrees/agent-c` | `app`, `components`, `public/visuals`, product styles             | In progress      | —         | Baseline green   |
-| D — Data          | `.worktrees/agent-d` | `data`, `public/demo`, `src/data`, provenance docs                | In progress      | —         | Baseline green   |
-| E — Safety/QA     | integration branch   | `src/policy`, `src/guardrails`, `tests`, QA scripts               | Core complete    | `0c4fed7` | 27 focused tests |
-| F — Release       | pending              | README, submission pack, deployment docs                          | Not started      | —         | —                |
-| G — Visual critic | pending              | visual QA and screenshot critiques only                           | Waits for render | —         | —                |
+| Agent             | Worktree / branch    | Paths                                                             | Status            | Commit    | Verification       |
+| ----------------- | -------------------- | ----------------------------------------------------------------- | ----------------- | --------- | ------------------ |
+| A — Architecture  | `.worktrees/agent-a` | `src/domain`, `src/lib/state`, `src/lib/audit`, architecture docs | In progress       | —         | Baseline green     |
+| B — Runtime       | pending              | `src/agents`, `src/server/ai`, investigation API                  | Not started       | —         | —                  |
+| C — Experience    | `.worktrees/agent-c` | `app`, `components`, `public/visuals`, product styles             | In progress       | —         | Baseline green     |
+| D — Data          | `.worktrees/agent-d` | `data`, `public/demo`, `src/data`, provenance docs                | In progress       | —         | Baseline green     |
+| E — Safety/QA     | integration branch   | `src/policy`, `src/guardrails`, `tests`, QA scripts               | Core complete     | `0c4fed7` | 27 focused tests   |
+| F — Release       | integration branch   | README, submission pack, deployment docs                          | Core drafts ready | `e838f0d` | Format check green |
+| G — Visual critic | pending              | visual QA and screenshot critiques only                           | Waits for render  | —         | —                  |
