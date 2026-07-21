@@ -439,6 +439,13 @@ svg {
   background-size: 28px 28px;
 }
 
+.evidence-lens__source-image {
+  z-index: 0;
+  object-fit: cover;
+  opacity: 0.82;
+  filter: saturate(0.78) contrast(1.05);
+}
+
 .contour {
   position: absolute;
   left: -42%;
@@ -1518,8 +1525,10 @@ svg {
     auto auto;
   align-items: center;
   gap: 14px;
-  background: rgba(7, 9, 10, 0.98);
+  background: #07090a;
   border-bottom: 1px solid var(--hairline-dark);
+  box-shadow: 0 12px 28px rgba(7, 9, 10, 0.3);
+  isolation: isolate;
 }
 
 .command-case,
@@ -1942,6 +1951,44 @@ svg {
 }
 .evidence-viewport--reference .evidence-lens {
   filter: saturate(0.72) contrast(1.06);
+}
+
+.evidence-lens--workspace .evidence-lens__archive,
+.evidence-lens--workspace .evidence-lens__current {
+  transition:
+    width 240ms ease,
+    opacity 240ms ease;
+}
+
+.evidence-lens--focus-historical .evidence-lens__archive,
+.evidence-lens--focus-current .evidence-lens__current {
+  z-index: 1;
+  width: 100%;
+  opacity: 1;
+}
+
+.evidence-lens--focus-historical .evidence-lens__current,
+.evidence-lens--focus-current .evidence-lens__archive {
+  width: 0;
+  opacity: 0;
+}
+
+.evidence-lens--focus-historical .registration-seam,
+.evidence-lens--focus-historical .registry-vector,
+.evidence-lens--focus-historical .skeptic-path,
+.evidence-lens--focus-historical .lens-gate,
+.evidence-lens--focus-current .registration-seam,
+.evidence-lens--focus-current .registry-vector,
+.evidence-lens--focus-current .skeptic-path,
+.evidence-lens--focus-current .lens-gate {
+  opacity: 0;
+}
+
+.evidence-lens--focus-historical .lens-source--current,
+.evidence-lens--focus-historical .lens-source--records,
+.evidence-lens--focus-current .lens-source--archive,
+.evidence-lens--focus-current .lens-source--records {
+  display: none;
 }
 
 .viewport-title {
@@ -4572,7 +4619,7 @@ kbd {
     border-right: 1px solid var(--hairline-light);
     border-bottom: 1px solid var(--hairline-light);
     font-family: var(--font-evidence), monospace;
-    font-size: 0.64rem;
+    font-size: 0.75rem;
     font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;

@@ -208,6 +208,15 @@ export interface MissionResult {
   events: readonly PublicRunEvent[];
 }
 
+function approvalAuthorityMatches(
+  run: InvestigationRun,
+  approval: StoredApproval,
+): boolean {
+  return run.mode === "recorded"
+    ? approval.authoritySource === "recorded_demo"
+    : approval.authoritySource === "authenticated_reviewer";
+}
+
 export async function generateAuthorizedMission(
   input: GenerateMissionInput,
 ): Promise<MissionResult> {
@@ -233,9 +242,7 @@ export async function generateAuthorizedMission(
     gateResult.disposition !== "FIELD_VERIFICATION_RECOMMENDED" ||
     stored.run.stage !== "APPROVED" ||
     approval === undefined ||
-    (stored.run.mode === "recorded"
-      ? approval.authoritySource !== "recorded_demo"
-      : approval.authoritySource !== "authenticated_reviewer") ||
+    !approvalAuthorityMatches(stored.run, approval) ||
     approval.event.id !== input.approvalId ||
     approval.event.caseId !== stored.run.caseId ||
     approval.event.runId !== stored.run.id ||
@@ -288,4 +295,48 @@ export async function generateAuthorizedMission(
   saveInvestigation({ ...stored, run, events });
 
   return { run, mission, events };
+}
+
+export interface ReadAuthorizedMissionInput {
+  runId: string;
+  missionId: string;
+  caseId: string;
+}
+
+export function readAuthorizedMission(
+  input: ReadAuthorizedMissionInput,
+): MissionResult {
+  const stored = loadInvestigation(input.runId);
+  const mission = stored?.run.missionBrief;
+  const approval = stored?.approval;
+  if (
+    stored === null ||
+    mission === undefined ||
+    approval === undefined ||
+    stored.run.stage !== "MISSION_READY" ||
+    stored.run.caseId !== input.caseId ||
+    mission.id !== input.missionId ||
+    mission.caseId !== input.caseId ||
+    mission.runId !== input.runId ||
+    mission.approvalId !== approval.event.id ||
+    !approvalAuthorityMatches(stored.run, approval)
+  ) {
+    throw new MissionConflictError(
+      "The dossier requires a matching server-generated mission.",
+    );
+  }
+
+  const gateResult = recomputeGate(stored.run);
+  if (
+    gateResult.disposition !== "FIELD_VERIFICATION_RECOMMENDED" ||
+    mission.gateResultId !== gateResult.id ||
+    approval.event.gateResultId !== gateResult.id ||
+    approval.event.recordedBy !== "server"
+  ) {
+    throw new MissionConflictError(
+      "The dossier mission no longer matches the server authorization chain.",
+    );
+  }
+
+  return { run: stored.run, mission, events: stored.events };
 }

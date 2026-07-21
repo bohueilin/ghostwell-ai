@@ -17,6 +17,19 @@ describe("public case presentation adapter", () => {
     );
   });
 
+  it("binds every investigation case to its historical and current raster evidence", () => {
+    for (const publicCase of CASES) {
+      expect(publicCase.historicalAsset.uri).toMatch(
+        new RegExp(`^/demo/cases/${publicCase.id}-historical\\.png$`),
+      );
+      expect(publicCase.currentAsset.uri).toMatch(
+        new RegExp(`^/demo/cases/${publicCase.id}-aerial\\.png$`),
+      );
+      expect(publicCase.historicalAsset.altText).not.toHaveLength(0);
+      expect(publicCase.currentAsset.altText).not.toHaveLength(0);
+    }
+  });
+
   it("does not keep the earlier invented featured-case identity in current UI source", async () => {
     const files = await Promise.all(
       [

@@ -39,6 +39,20 @@ test("mission and reference artifacts stay locked before policy and approval", a
   ).toBeEnabled();
 });
 
+test("a direct dossier URL cannot claim authorization or reveal a mission brief", async ({
+  page,
+}) => {
+  await page.goto("/case/gw-strong-candidate");
+
+  await expect(page.getByText("Mission brief locked")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Authorization recorded." }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Governed field verification" }),
+  ).toHaveCount(0);
+});
+
 test("Live mode never impersonates a configured model when the key is absent", async ({
   page,
 }) => {

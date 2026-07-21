@@ -4,6 +4,7 @@ import { POST as approve } from "../../app/api/missions/approvals/route";
 import { POST as generateMission } from "../../app/api/missions/route";
 import { POST as investigate } from "../../app/api/investigations/route";
 import { resetRunStoreForTests } from "../../src/server/runs/investigation-runner";
+import { readAuthorizedMission } from "../../src/server/runs/mission-service";
 
 function post(path: string, body: unknown): Request {
   return new Request(`https://ghostwell.example${path}`, {
@@ -62,6 +63,7 @@ describe("server-authorized mission API", () => {
     );
     const missionBody = (await missionResponse.json()) as {
       mission: {
+        id: string;
         approvalId: string;
         gateResultId: string;
         generalizedLocation: Record<string, string>;
@@ -78,6 +80,20 @@ describe("server-authorized mission API", () => {
     expect(Object.keys(missionBody.mission.generalizedLocation).sort()).toEqual(
       ["country", "county", "state"],
     );
+    expect(
+      readAuthorizedMission({
+        runId,
+        missionId: missionBody.mission.id,
+        caseId: "gw-strong-candidate",
+      }).mission.id,
+    ).toBe(missionBody.mission.id);
+    expect(() =>
+      readAuthorizedMission({
+        runId,
+        missionId: "mission:forged",
+        caseId: "gw-strong-candidate",
+      }),
+    ).toThrow(/matching server-generated mission/);
   });
 
   it("never accepts a client-supplied gate disposition", async () => {

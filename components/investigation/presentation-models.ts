@@ -9,6 +9,12 @@ export type InvestigationStage =
 
 export type CaseProvenance = "SYNTHETIC DEMONSTRATION";
 
+export type CaseEvidenceAsset = {
+  readonly uri: string;
+  readonly altText: string;
+  readonly provenanceLabel: "Synthetic demonstration";
+};
+
 export type CaseSummary = {
   readonly id: string;
   readonly displayId: string;
@@ -20,6 +26,8 @@ export type CaseSummary = {
   readonly outputLabel: "RECORDED MODEL OUTPUT";
   readonly difficulty: "LOW AMBIGUITY" | "MEDIUM AMBIGUITY" | "HIGH AMBIGUITY";
   readonly sourceState: "READY" | "SOURCE REVIEW";
+  readonly historicalAsset: CaseEvidenceAsset;
+  readonly currentAsset: CaseEvidenceAsset;
   readonly disposition:
     "DESK_REVIEW" | "REJECTED" | "FIELD_VERIFICATION_RECOMMENDED";
 };
@@ -64,6 +72,17 @@ export const CASES: readonly CaseSummary[] = listPublicCases().map(
   (summary) => {
     const detail = getPublicCase(summary.id);
     const presentation = PRESENTATION_METADATA[summary.archetype];
+    const historicalAsset = detail.assets.find(
+      (asset) => asset.assetType === "historical_map",
+    );
+    const currentAsset = detail.assets.find(
+      (asset) => asset.assetType === "aerial",
+    );
+    if (!historicalAsset || !currentAsset) {
+      throw new Error(
+        `Case ${summary.id} is missing a required evidence asset.`,
+      );
+    }
     return {
       id: summary.id,
       displayId: presentation.displayId,
@@ -75,6 +94,16 @@ export const CASES: readonly CaseSummary[] = listPublicCases().map(
       outputLabel: "RECORDED MODEL OUTPUT",
       difficulty: presentation.difficulty,
       sourceState: presentation.sourceState,
+      historicalAsset: {
+        uri: historicalAsset.uri,
+        altText: historicalAsset.altText,
+        provenanceLabel: "Synthetic demonstration",
+      },
+      currentAsset: {
+        uri: currentAsset.uri,
+        altText: currentAsset.altText,
+        provenanceLabel: "Synthetic demonstration",
+      },
       disposition: detail.expectedDisposition,
     };
   },

@@ -53,12 +53,17 @@ test("Recorded Demo preserves the human boundary through the evidence dossier", 
   await expect(dossier).toBeVisible();
   await dossier.click();
 
-  await expect(page).toHaveURL(/\/case\/gw-strong-candidate$/);
+  await expect(page).toHaveURL(
+    /\/case\/gw-strong-candidate\?runId=.+&missionId=.+$/,
+  );
   await expect(
     page.getByRole("heading", { name: "Evidence dossier" }),
   ).toBeVisible();
   await expect(
     page.getByText("FIELD_VERIFICATION_RECOMMENDED", { exact: true }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Governed field verification" }),
   ).toBeVisible();
   await expect(
     page.getByText(/This dossier is not site confirmation/i),

@@ -1,19 +1,29 @@
-import type { InvestigationStage } from "@/components/investigation/presentation-models";
+import Image from "next/image";
+import type {
+  CaseEvidenceAsset,
+  InvestigationStage,
+} from "@/components/investigation/presentation-models";
 
 type EvidenceLensProps = {
   readonly variant?: "hero" | "workspace" | "dossier" | "presentation";
   readonly stage?: InvestigationStage;
   readonly showLabels?: boolean;
+  readonly focus?: "lens" | "historical" | "current" | "reference";
+  readonly historicalAsset?: CaseEvidenceAsset;
+  readonly currentAsset?: CaseEvidenceAsset;
 };
 
 export function EvidenceLens({
   variant = "hero",
   stage = "gate",
   showLabels = true,
+  focus = "lens",
+  historicalAsset,
+  currentAsset,
 }: EvidenceLensProps) {
   return (
     <figure
-      className={`evidence-lens evidence-lens--${variant}`}
+      className={`evidence-lens evidence-lens--${variant} evidence-lens--focus-${focus}`}
       data-stage={stage}
       aria-labelledby={`evidence-lens-${variant}`}
     >
@@ -24,6 +34,16 @@ export function EvidenceLens({
       </figcaption>
 
       <div className="evidence-lens__archive" aria-hidden="true">
+        {historicalAsset && (
+          <Image
+            className="evidence-lens__source-image"
+            src={historicalAsset.uri}
+            alt={historicalAsset.altText}
+            fill
+            unoptimized
+            sizes="(max-width: 760px) 100vw, 48vw"
+          />
+        )}
         <span className="contour contour--one" />
         <span className="contour contour--two" />
         <span className="contour contour--three" />
@@ -35,6 +55,16 @@ export function EvidenceLens({
       </div>
 
       <div className="evidence-lens__current" aria-hidden="true">
+        {currentAsset && (
+          <Image
+            className="evidence-lens__source-image"
+            src={currentAsset.uri}
+            alt={currentAsset.altText}
+            fill
+            unoptimized
+            sizes="(max-width: 760px) 100vw, 52vw"
+          />
+        )}
         <span className="aerial-road" />
         <span className="aerial-field aerial-field--one" />
         <span className="aerial-field aerial-field--two" />

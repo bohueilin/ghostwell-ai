@@ -425,6 +425,17 @@ export function InvestigationWorkspace() {
                   variant="workspace"
                   stage={stage}
                   showLabels={overlayVisible}
+                  focus={
+                    activeTab === "Historical"
+                      ? "historical"
+                      : activeTab === "Current"
+                        ? "current"
+                        : activeTab === "Reference"
+                          ? "reference"
+                          : "lens"
+                  }
+                  historicalAsset={activeCase.historicalAsset}
+                  currentAsset={activeCase.currentAsset}
                 />
                 <div className="viewport-title">
                   <span>{activeTab.toUpperCase()} VIEW</span>
@@ -533,7 +544,12 @@ export function InvestigationWorkspace() {
             Next stage
           </button>
           {dossierReady && (
-            <Link className="control-primary" href={`/case/${activeCase.id}`}>
+            <Link
+              className="control-primary"
+              href={`/case/${activeCase.id}?runId=${encodeURIComponent(
+                runtimeResult?.run.id ?? "",
+              )}&missionId=${encodeURIComponent(missionResult.mission.id)}`}
+            >
               Open evidence dossier
             </Link>
           )}
