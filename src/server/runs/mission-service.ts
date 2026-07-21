@@ -1,0 +1,267 @@
+import {
+  ApprovalEventSchema,
+  MissionBriefSchema,
+  PublicRunEventSchema,
+} from "../../domain/schemas";
+import { transitionRun } from "../../domain/state-machine";
+import type {
+  ApprovalEvent,
+  InvestigationRun,
+  MissionBrief,
+  PublicRunEvent,
+} from "../../domain/types";
+import { getPublicCase } from "../../data/case-repository";
+import { assertSafePublicCopy } from "../../guardrails/public-copy";
+import { evaluateRunGate } from "./gate-adapter";
+import {
+  loadInvestigation,
+  saveInvestigation,
+  type StoredApproval,
+} from "./store";
+
+export class MissionConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MissionConflictError";
+  }
+}
+
+export class MissionForbiddenError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MissionForbiddenError";
+  }
+}
+
+function recomputeGate(run: InvestigationRun) {
+  if (run.gateResult === undefined) {
+    throw new MissionConflictError("The run has no server gate result.");
+  }
+  const recomputed = evaluateRunGate({
+    run,
+    evaluatedAt: run.gateResult.evaluatedAt,
+  });
+  if (
+    recomputed.disposition !== run.gateResult.disposition ||
+    recomputed.inputFingerprint !== run.gateResult.inputFingerprint
+  ) {
+    throw new MissionConflictError(
+      "The persisted gate no longer matches server-recomputed evidence.",
+    );
+  }
+  return recomputed;
+}
+
+function operationTime(
+  run: InvestigationRun,
+  operation: "approval" | "mission",
+): string {
+  if (run.mode === "live") return new Date().toISOString();
+  return operation === "approval"
+    ? "2026-07-20T18:06:00.000Z"
+    : "2026-07-20T18:07:00.000Z";
+}
+
+function appendEvent(
+  events: readonly PublicRunEvent[],
+  run: InvestigationRun,
+  eventType: PublicRunEvent["eventType"],
+  timestamp: string,
+  safeSummary: string,
+  outputRef: string,
+): PublicRunEvent[] {
+  return [
+    ...events,
+    PublicRunEventSchema.parse({
+      id: `${run.id}:event:${events.length}`,
+      runId: run.id,
+      caseId: run.caseId,
+      sequence: events.length,
+      timestamp,
+      mode: run.mode,
+      stage: run.stage,
+      eventType,
+      safeSummary,
+      outputRef,
+      disposition: run.gateResult?.disposition,
+    }),
+  ];
+}
+
+export interface RecordApprovalInput {
+  runId: string;
+  humanConfirmed: boolean;
+  actorRole: "authorized_program_reviewer" | "public_visitor";
+  approvedBy: string;
+}
+
+export interface ApprovalResult {
+  run: InvestigationRun;
+  approval: ApprovalEvent;
+  events: readonly PublicRunEvent[];
+}
+
+export function recordHumanApproval(
+  input: RecordApprovalInput,
+): ApprovalResult {
+  if (!input.humanConfirmed) {
+    throw new MissionForbiddenError("Explicit human confirmation is required.");
+  }
+  if (input.actorRole !== "authorized_program_reviewer") {
+    throw new MissionForbiddenError(
+      "Only an authorized program reviewer can approve mission generation.",
+    );
+  }
+
+  const stored = loadInvestigation(input.runId);
+  if (stored === null) {
+    throw new MissionConflictError("Unknown investigation run.");
+  }
+  if (stored.approval !== undefined) {
+    return {
+      run: stored.run,
+      approval: stored.approval.event,
+      events: stored.events,
+    };
+  }
+
+  const gateResult = recomputeGate(stored.run);
+  if (
+    gateResult.disposition !== "FIELD_VERIFICATION_RECOMMENDED" ||
+    stored.run.stage !== "AWAITING_APPROVAL"
+  ) {
+    throw new MissionConflictError(
+      "Server policy does not allow approval for this run.",
+    );
+  }
+
+  const approvedAt = operationTime(stored.run, "approval");
+  const approval = ApprovalEventSchema.parse({
+    id: `approval:${stored.run.id}:v1`,
+    caseId: stored.run.caseId,
+    runId: stored.run.id,
+    gateResultId: gateResult.id,
+    approvedAt,
+    approvedBy: input.approvedBy,
+    recordedBy: "server",
+    decision: "APPROVED",
+    safeSummary:
+      "An authorized program reviewer explicitly approved mission brief generation.",
+  });
+  const run = transitionRun(stored.run, {
+    type: "RECORD_APPROVAL",
+    at: approvedAt,
+    approval,
+  });
+  const events = appendEvent(
+    stored.events,
+    run,
+    "approval.recorded",
+    approvedAt,
+    "Authorized human approval was recorded separately from the policy gate.",
+    approval.id,
+  );
+  const storedApproval: StoredApproval = {
+    event: approval,
+    actorRole: input.actorRole,
+  };
+  saveInvestigation({
+    ...stored,
+    run,
+    events,
+    approval: storedApproval,
+  });
+
+  return { run, approval, events };
+}
+
+export interface GenerateMissionInput {
+  runId: string;
+  approvalId: string;
+}
+
+export interface MissionResult {
+  run: InvestigationRun;
+  mission: MissionBrief;
+  events: readonly PublicRunEvent[];
+}
+
+export async function generateAuthorizedMission(
+  input: GenerateMissionInput,
+): Promise<MissionResult> {
+  const stored = loadInvestigation(input.runId);
+  if (stored === null) {
+    throw new MissionConflictError("Unknown investigation run.");
+  }
+  if (
+    stored.run.stage === "MISSION_READY" &&
+    stored.run.missionBrief !== undefined &&
+    stored.run.missionBrief.approvalId === input.approvalId
+  ) {
+    return {
+      run: stored.run,
+      mission: stored.run.missionBrief,
+      events: stored.events,
+    };
+  }
+
+  const gateResult = recomputeGate(stored.run);
+  const approval = stored.approval;
+  if (
+    gateResult.disposition !== "FIELD_VERIFICATION_RECOMMENDED" ||
+    stored.run.stage !== "APPROVED" ||
+    approval === undefined ||
+    approval.actorRole !== "authorized_program_reviewer" ||
+    approval.event.id !== input.approvalId ||
+    approval.event.caseId !== stored.run.caseId ||
+    approval.event.runId !== stored.run.id ||
+    approval.event.gateResultId !== gateResult.id ||
+    approval.event.recordedBy !== "server"
+  ) {
+    throw new MissionConflictError(
+      "Mission generation requires a matching server-recorded approval.",
+    );
+  }
+
+  const mapEvidence = stored.run.mapFinding?.evidence[0];
+  const aerialEvidence = stored.run.aerialFinding?.evidence[0];
+  if (mapEvidence === undefined || aerialEvidence === undefined) {
+    throw new MissionConflictError(
+      "Mission generation requires validated supporting evidence.",
+    );
+  }
+  const publicCase = getPublicCase(stored.run.caseId);
+  const supportingEvidence = [mapEvidence, aerialEvidence].map((evidence) => ({
+    evidenceId: evidence.id,
+    sourceId: evidence.sourceId,
+    summary: evidence.observation,
+  }));
+
+  const candidateMission = await stored.provider.generateMissionBrief({
+    runId: stored.run.id,
+    caseId: stored.run.caseId,
+    publicLocation: publicCase.publicLocation,
+    gateResult,
+    approval: approval.event,
+    supportingEvidence,
+  });
+  const mission = MissionBriefSchema.parse(candidateMission);
+  assertSafePublicCopy(JSON.stringify(mission));
+  const generatedAt = operationTime(stored.run, "mission");
+  const run = transitionRun(stored.run, {
+    type: "RECORD_MISSION_BRIEF",
+    at: generatedAt,
+    missionBrief: mission,
+  });
+  const events = appendEvent(
+    stored.events,
+    run,
+    "mission.generated",
+    generatedAt,
+    "A bounded mission brief was generated from the server gate and human approval.",
+    mission.id,
+  );
+  saveInvestigation({ ...stored, run, events });
+
+  return { run, mission, events };
+}
