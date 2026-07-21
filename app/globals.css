@@ -3531,6 +3531,13 @@ svg {
   font-size: 0.74rem;
   line-height: 1.5;
 }
+.dossier-challenge dd ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.dossier-challenge dd li + li {
+  margin-top: 6px;
+}
 
 .evidence-matrix {
   padding: clamp(72px, 9vw, 128px) 0;

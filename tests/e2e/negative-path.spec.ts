@@ -16,6 +16,18 @@ async function expectPublicWorkedCaseLocked(page: Page) {
     page.getByText("Strongest alternative", { exact: true }),
   ).toBeVisible();
   await expect(
+    page.getByText("Small vegetation or grading artifact", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Authorized field observation", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Independent authorized field verification with appropriate safety controls",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
     page.getByRole("heading", { name: "Recorded policy disposition" }),
   ).toBeVisible();
   await expect(
@@ -38,6 +50,9 @@ async function expectPublicWorkedCaseLocked(page: Page) {
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/recorded-demo-reviewer|authenticated_reviewer/i);
   expect(text).not.toMatch(/Mission ID|Approval ID|Authority source/i);
+  expect(text).not.toMatch(
+    /Removed agricultural equipment|Independent field instrument survey|Parcel-use history and authorized instrument inspection/i,
+  );
 }
 
 async function createRecordedMission(request: APIRequestContext) {
@@ -117,6 +132,31 @@ test("missing and forged mission references keep the worked case public-only", a
     await page.goto(`/case/gw-strong-candidate${suffix}`);
     await expectPublicWorkedCaseLocked(page);
   }
+});
+
+test("array-shaped mission references cannot unlock the worked case", async ({
+  page,
+  request,
+}) => {
+  const authorized = await createRecordedMission(request);
+  const runId = encodeURIComponent(authorized.runId);
+  const missionId = encodeURIComponent(authorized.missionId);
+
+  await page.goto(
+    `/case/gw-strong-candidate?runId=${runId}&runId=${runId}&missionId=${missionId}&missionId=${missionId}`,
+  );
+
+  await expectPublicWorkedCaseLocked(page);
+});
+
+test("a stale valid-format mission reference keeps the worked case public-only", async ({
+  page,
+}) => {
+  await page.goto(
+    "/case/gw-strong-candidate?runId=recorded%3Agw-strong-candidate%3Av0&missionId=mission%3Arecorded%3Agw-strong-candidate%3Av0",
+  );
+
+  await expectPublicWorkedCaseLocked(page);
 });
 
 test("a valid run cannot borrow another valid mission reference", async ({

@@ -10,6 +10,7 @@ import {
   POLICY_RULES,
   SPECIALIST_FINDINGS,
 } from "@/components/investigation/presentation-models";
+import { loadRecordedInvestigation } from "../../src/server/recorded/provider";
 
 type CaseDossierProps = {
   readonly caseId: string;
@@ -40,6 +41,7 @@ const EVIDENCE_SOURCES = [
 export function CaseDossier({ caseId, authorizedMission }: CaseDossierProps) {
   const selected = CASES.find((item) => item.id === caseId) ?? CASES[0];
   const isWorkedCase = selected.id === "gw-strong-candidate";
+  const { skepticFinding } = loadRecordedInvestigation(selected.id);
   const hasAuthorizedMission =
     authorizedMission !== null &&
     authorizedMission.caseId === selected.id &&
@@ -134,20 +136,22 @@ export function CaseDossier({ caseId, authorizedMission }: CaseDossierProps) {
             </div>
             <article>
               <span>Strongest alternative</span>
-              <h3>Removed agricultural equipment</h3>
-              <p>
-                A historical equipment pad and a later surface disturbance could
-                align because both used the same access route.
-              </p>
+              <h3>{skepticFinding.strongestNonWellAlternative}</h3>
             </article>
             <dl>
               <div>
                 <dt>Missing evidence</dt>
-                <dd>Independent field instrument survey</dd>
+                <dd>
+                  <ul>
+                    {skepticFinding.missingEvidence.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
               <div>
-                <dt>Disconfirming test</dt>
-                <dd>Parcel-use history and authorized instrument inspection</dd>
+                <dt>Recommended disconfirming check</dt>
+                <dd>{skepticFinding.recommendedNextCheck}</dd>
               </div>
             </dl>
           </section>

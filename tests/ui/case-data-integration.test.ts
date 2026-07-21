@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CASES } from "../../components/investigation/presentation-models";
 import { listPublicCases } from "../../src/data/case-repository";
+import { loadRecordedInvestigation } from "../../src/server/recorded/provider";
 
 describe("public case presentation adapter", () => {
   it("uses the six provenance-backed case IDs and generalized locations", () => {
@@ -79,6 +80,35 @@ describe("public case presentation adapter", () => {
     );
     expect(pageSource).not.toMatch(
       /query\.(?:disposition|approvedBy|authoritySource|authorization)/,
+    );
+  });
+
+  it("renders the recorded Skeptic fields through the validated fixture adapter", async () => {
+    const dossierSource = await readFile(
+      path.join(process.cwd(), "components", "case", "CaseDossier.tsx"),
+      "utf8",
+    );
+    const skeptic = loadRecordedInvestigation(
+      "gw-strong-candidate",
+    ).skepticFinding;
+
+    expect(skeptic.strongestNonWellAlternative).toBe(
+      "Small vegetation or grading artifact",
+    );
+    expect(skeptic.missingEvidence).toEqual(["Authorized field observation"]);
+    expect(skeptic.recommendedNextCheck).toBe(
+      "Independent authorized field verification with appropriate safety controls",
+    );
+    expect(dossierSource).toContain("loadRecordedInvestigation(selected.id)");
+    expect(dossierSource).toContain(
+      "skepticFinding.strongestNonWellAlternative",
+    );
+    expect(dossierSource).toMatch(/skepticFinding\.missingEvidence\.map/);
+    expect(dossierSource).toContain("skepticFinding.recommendedNextCheck");
+    expect(dossierSource).not.toContain("Removed agricultural equipment");
+    expect(dossierSource).not.toContain("Independent field instrument survey");
+    expect(dossierSource).not.toContain(
+      "Parcel-use history and authorized instrument inspection",
     );
   });
 
