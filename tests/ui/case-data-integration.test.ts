@@ -33,16 +33,19 @@ describe("public case presentation adapter", () => {
   it("does not keep the earlier invented featured-case identity in current UI source", async () => {
     const files = await Promise.all(
       [
-        ["app", "page.tsx"],
+        ["components", "home", "WorkedCasePreview.tsx"],
         ["components", "presentation", "PresentationController.tsx"],
       ].map((segments) =>
         readFile(path.join(process.cwd(), ...segments), "utf8"),
       ),
     );
     const source = files.join("\n");
+    const featuredCase = CASES.find(({ id }) => id === "gw-strong-candidate");
 
     expect(source).toContain("GW-SC-07");
-    expect(source).toContain("Allegheny County, Pennsylvania");
+    expect(source).toContain("getPublicCase(CASE_ID)");
+    expect(featuredCase?.displayId).toBe("GW-SC-07");
+    expect(featuredCase?.location).toBe("Allegheny County, Pennsylvania");
     expect(source).not.toMatch(/GW-041|Monroe County/);
   });
 });

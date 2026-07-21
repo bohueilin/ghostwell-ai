@@ -11,9 +11,7 @@ test("Recorded Demo preserves the human boundary through the evidence dossier", 
   await expect(
     page.getByText("No model can authorize field action.", { exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole("link", { name: /Run an evidence investigation/i })
-    .click();
+  await page.getByRole("link", { name: "Investigation", exact: true }).click();
 
   await expect(page).toHaveURL(/\/investigate$/);
   await expect(

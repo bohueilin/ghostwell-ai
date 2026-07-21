@@ -29,12 +29,25 @@ test("server-renders the complete first-viewport trust contract", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>GhostWell AI/);
+  assert.match(html, /AI EVIDENCE SYSTEM FOR ORPHAN-WELL REVIEW/);
   assert.match(html, /Find what the map forgot\./);
-  assert.match(html, /historical maps/i);
-  assert.match(html, /current aerial/i);
-  assert.match(html, /public records/i);
-  assert.match(html, /Run an evidence investigation/i);
+  assert.match(
+    html,
+    /GhostWell reconciles historical maps, aerial imagery, and public records to help infrastructure teams prioritize safe field verification\./,
+  );
+  assert.match(
+    html,
+    /Model proposes\. Specialists verify\. Policy decides\. Humans authorize\. Trace proves\./,
+  );
+  assert.match(html, /Start the 90-second tour/);
+  assert.match(html, /View a worked case/);
+  assert.match(
+    html,
+    /Synthetic, generalized demonstration\. No operational location disclosed\./,
+  );
+  assert.match(html, /Conceptual illustration — not site evidence\./);
   assert.match(html, /No model can authorize field action\./);
+  assert.doesNotMatch(html, /See a real case/);
   assert.doesNotMatch(html, /Codex is working|Your site is taking shape/);
 });
 

@@ -6,6 +6,7 @@ import { CASES } from "../../components/investigation/presentation-models";
 const root = process.cwd();
 const appRoot = path.join(root, "app");
 const componentsRoot = path.join(root, "components");
+const contentRoot = path.join(root, "src", "content");
 
 async function readTree(directory: string): Promise<string> {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -23,16 +24,53 @@ async function readTree(directory: string): Promise<string> {
   return contents.join("\n");
 }
 
-describe("GhostWell public copy contract", () => {
-  it("puts the exact thesis, problem, evidence sources, action, and authorization boundary on the homepage", async () => {
-    const homepage = await readFile(path.join(appRoot, "page.tsx"), "utf8");
+async function readOptional(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch {
+    return "";
+  }
+}
 
+describe("GhostWell public copy contract", () => {
+  it("puts the locked judge-first copy and truthful actions on the homepage", async () => {
+    const pageSource = await readFile(path.join(appRoot, "page.tsx"), "utf8");
+    const homepage = [
+      pageSource,
+      await readTree(path.join(componentsRoot, "home")).catch(() => ""),
+      await readOptional(path.join(contentRoot, "product-copy.ts")),
+    ].join("\n");
+
+    expect(pageSource).toContain("<CinematicHero />");
+    expect(pageSource).toContain("<OperatingModel />");
+    expect(pageSource).toContain("<WorkedCasePreview />");
+    expect(homepage).toContain("AI EVIDENCE SYSTEM FOR ORPHAN-WELL REVIEW");
     expect(homepage).toContain("Find what the map forgot.");
-    expect(homepage).toMatch(/historical maps/i);
-    expect(homepage).toMatch(/current aerial/i);
-    expect(homepage).toMatch(/public records/i);
-    expect(homepage).toMatch(/Run an evidence investigation/i);
-    expect(homepage).toContain("No model can authorize field action.");
+    expect(homepage).toContain(
+      "GhostWell reconciles historical maps, aerial imagery, and public records to help infrastructure teams prioritize safe field verification.",
+    );
+    expect(homepage).toContain(
+      "Model proposes. Specialists verify. Policy decides. Humans authorize. Trace proves.",
+    );
+    expect(homepage).toContain("Start the 90-second tour");
+    expect(homepage).toContain("View a worked case");
+    expect(homepage).toContain(
+      "Synthetic, generalized demonstration. No operational location disclosed.",
+    );
+    expect(homepage).toContain("Conceptual illustration — not site evidence.");
+    expect(homepage).not.toContain("See a real case");
+  });
+
+  it("makes the tour primary while preserving the full investigation surface", async () => {
+    const header = await readFile(
+      path.join(componentsRoot, "navigation", "SiteHeader.tsx"),
+      "utf8",
+    );
+
+    expect(header).toContain('<Link href="/investigate">Product</Link>');
+    expect(header).toMatch(
+      /className="header-action" href="\/present"[\s\S]*?90-second tour/,
+    );
   });
 
   it("makes Recorded Demo, Live GPT-5.6, and the no-key fallback unambiguous", async () => {

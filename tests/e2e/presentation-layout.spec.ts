@@ -1,5 +1,85 @@
 import { expect, test } from "@playwright/test";
 
+test("homepage keeps the locked judge contract and responsive hero inside the first viewport", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1440, height: 1000, asset: "wide", position: "62% 55%" },
+    { width: 390, height: 844, asset: "mobile", position: "56% 55%" },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+
+    const lockedElements = [
+      page.locator(".cinematic-hero__eyebrow"),
+      page.locator("#cinematic-hero-title"),
+      page.locator(".cinematic-hero__definition"),
+      page.locator(".cinematic-hero__trust"),
+      page.getByRole("link", { name: /Start the 90-second tour/ }),
+      page.getByRole("link", { name: /View a worked case/ }),
+      page.locator(".cinematic-hero__disclosure"),
+      page.locator(".cinematic-hero__conceptual"),
+    ];
+
+    const boxes = [];
+    for (const locator of lockedElements) {
+      await expect(locator).toBeVisible();
+      const box = await locator.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height + 1);
+      boxes.push(box!);
+    }
+
+    for (let left = 0; left < boxes.length; left += 1) {
+      for (let right = left + 1; right < boxes.length; right += 1) {
+        const a = boxes[left]!;
+        const b = boxes[right]!;
+        const overlaps =
+          a.x < b.x + b.width &&
+          a.x + a.width > b.x &&
+          a.y < b.y + b.height &&
+          a.y + a.height > b.y;
+        expect(overlaps).toBe(false);
+      }
+    }
+
+    const media = page.locator(".cinematic-hero__media");
+    await expect(media).toBeVisible();
+    const mediaBox = await media.boundingBox();
+    expect(mediaBox).not.toBeNull();
+    expect(mediaBox!.width).toBeGreaterThan(0);
+    expect(mediaBox!.height).toBeGreaterThan(0);
+    expect(mediaBox!.y + mediaBox!.height).toBeLessThanOrEqual(
+      viewport.height + 1,
+    );
+
+    const image = page.getByAltText(
+      "Conceptual illustration transitioning from a historical map into an aerial landscape with a highlighted evidence-review ring; it is not site evidence.",
+    );
+    await expect(image).toBeVisible();
+    const imageState = await image.evaluate((element) => {
+      const imageElement = element as HTMLImageElement;
+      return {
+        currentSrc: imageElement.currentSrc,
+        objectPosition: getComputedStyle(imageElement).objectPosition,
+      };
+    });
+    expect(imageState.currentSrc).toMatch(
+      new RegExp(
+        `ghostwell-cinematic-hero-${viewport.asset}-v1\\.(?:avif|webp)$`,
+      ),
+    );
+    expect(imageState.objectPosition).toBe(viewport.position);
+
+    for (const cta of lockedElements.slice(4, 6)) {
+      expect((await cta.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
 test("homepage reflows without horizontal clipping at 200 percent zoom", async ({
   page,
 }) => {
@@ -15,10 +95,10 @@ test("homepage reflows without horizontal clipping at 200 percent zoom", async (
   const viewportWidth = await page.evaluate(() => window.innerWidth);
   for (const locator of [
     page.locator(".site-header"),
-    page.locator(".hero-copy"),
-    page.locator(".hero-actions"),
-    page.locator(".hero-boundary"),
-    page.locator(".mobile-lens-guide"),
+    page.locator(".cinematic-hero"),
+    page.locator(".cinematic-hero__copy"),
+    page.locator(".cinematic-hero__actions"),
+    page.locator(".cinematic-hero__media"),
   ]) {
     const box = await locator.boundingBox();
     expect(box).not.toBeNull();

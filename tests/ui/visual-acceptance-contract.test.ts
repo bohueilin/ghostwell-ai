@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
 const root = process.cwd();
@@ -7,16 +8,68 @@ const root = process.cwd();
 const readSource = (...segments: string[]) =>
   readFile(path.join(root, ...segments), "utf8");
 
-describe("Round 1 visual acceptance contracts", () => {
-  it("reserves a non-overlapping hero caption and provides a readable mobile evidence sequence", async () => {
-    const homepage = await readSource("app", "page.tsx");
+const heroOutputs = [
+  "ghostwell-cinematic-hero-wide-v1.avif",
+  "ghostwell-cinematic-hero-wide-v1.webp",
+  "ghostwell-cinematic-hero-mobile-v1.avif",
+  "ghostwell-cinematic-hero-mobile-v1.webp",
+  "ghostwell-cinematic-hero-fallback-v1.png",
+] as const;
 
-    expect(homepage).toContain('className="hero-lens__frame"');
-    expect(homepage).toContain('className="mobile-lens-guide"');
-    expect(homepage).toContain("Historical map");
-    expect(homepage).toContain("Current aerial");
-    expect(homepage).toContain("Public registry");
-    expect(homepage).toContain("Perception ≠ permission");
+describe("Round 1 visual acceptance contracts", () => {
+  it("checks in every responsive cinematic hero output", async () => {
+    const missing = (
+      await Promise.all(
+        heroOutputs.map(async (file) => {
+          try {
+            await access(path.join(root, "public", "visuals", file));
+            return null;
+          } catch {
+            return file;
+          }
+        }),
+      )
+    ).filter((file): file is (typeof heroOutputs)[number] => file !== null);
+
+    expect(missing).toEqual([]);
+  });
+
+  it("uses the locked wide and mobile dimensions for AVIF and WebP", async () => {
+    const expectedDimensions = [
+      ["ghostwell-cinematic-hero-wide-v1.avif", 1600, 900],
+      ["ghostwell-cinematic-hero-wide-v1.webp", 1600, 900],
+      ["ghostwell-cinematic-hero-mobile-v1.avif", 1200, 900],
+      ["ghostwell-cinematic-hero-mobile-v1.webp", 1200, 900],
+    ] as const;
+
+    for (const [file, width, height] of expectedDimensions) {
+      const metadata = await sharp(
+        path.join(root, "public", "visuals", file),
+      ).metadata();
+      expect(metadata.width).toBe(width);
+      expect(metadata.height).toBe(height);
+    }
+  });
+
+  it("renders the responsive hero as a truthful conceptual picture without client state", async () => {
+    const hero = await readSource(
+      "components",
+      "home",
+      "CinematicHero.tsx",
+    ).catch(() => "");
+
+    expect(hero).toContain("<picture>");
+    expect(hero).toContain("/visuals/ghostwell-cinematic-hero-wide-v1.avif");
+    expect(hero).toContain("/visuals/ghostwell-cinematic-hero-wide-v1.webp");
+    expect(hero).toContain("/visuals/ghostwell-cinematic-hero-mobile-v1.avif");
+    expect(hero).toContain("/visuals/ghostwell-cinematic-hero-mobile-v1.webp");
+    expect(hero).toContain("/visuals/ghostwell-cinematic-hero-fallback-v1.png");
+    expect(hero).toContain(
+      "Conceptual illustration transitioning from a historical map into an aerial landscape with a highlighted evidence-review ring; it is not site evidence.",
+    );
+    expect(hero).toContain('href="/present"');
+    expect(hero).toContain('href="/case/gw-strong-candidate"');
+    expect(hero).not.toContain('"use client"');
   });
 
   it("gives the initial recorded run the sole primary action and prevents next-stage precedence", async () => {

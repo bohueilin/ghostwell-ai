@@ -21,9 +21,9 @@ export function SiteHeader({
           <Link href="/build-with-codex">Build</Link>
         </nav>
       )}
-      <Link className="header-action" href="/investigate">
-        Run investigation
-        <span aria-hidden="true">↗</span>
+      <Link className="header-action" href="/present">
+        90-second tour
+        <span aria-hidden="true">▶</span>
       </Link>
     </header>
   );
