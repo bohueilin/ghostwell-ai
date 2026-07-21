@@ -26,6 +26,13 @@ const ALLOWED_DISPOSITIONS = new Set([
   "FIELD_VERIFICATION_RECOMMENDED",
 ]);
 
+const MODEL_IMAGE_EXTENSIONS = new Map([
+  ["image/png", [".png"]],
+  ["image/jpeg", [".jpg", ".jpeg"]],
+  ["image/webp", [".webp"]],
+  ["image/gif", [".gif"]],
+]);
+
 const FORBIDDEN_PUBLIC_KEY =
   /^(?:lat|latitude|lon|lng|longitude|coordinate|coordinates)$/i;
 
@@ -81,6 +88,50 @@ function artifactPath(root, manifestPath) {
 
 function normalizedRelative(root, path) {
   return relative(root, path).split(sep).join("/");
+}
+
+function detectRasterMediaType(path) {
+  try {
+    const header = readFileSync(path).subarray(0, 12);
+
+    if (
+      header.length >= 8 &&
+      header[0] === 0x89 &&
+      header[1] === 0x50 &&
+      header[2] === 0x4e &&
+      header[3] === 0x47 &&
+      header[4] === 0x0d &&
+      header[5] === 0x0a &&
+      header[6] === 0x1a &&
+      header[7] === 0x0a
+    ) {
+      return "image/png";
+    }
+    if (
+      header.length >= 3 &&
+      header[0] === 0xff &&
+      header[1] === 0xd8 &&
+      header[2] === 0xff
+    ) {
+      return "image/jpeg";
+    }
+    if (
+      header.subarray(0, 6).toString("ascii") === "GIF87a" ||
+      header.subarray(0, 6).toString("ascii") === "GIF89a"
+    ) {
+      return "image/gif";
+    }
+    if (
+      header.subarray(0, 4).toString("ascii") === "RIFF" &&
+      header.subarray(8, 12).toString("ascii") === "WEBP"
+    ) {
+      return "image/webp";
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
 }
 
 export function validateDataRoot(rootDirectory = process.cwd()) {
@@ -306,9 +357,44 @@ export function validateDataRoot(rootDirectory = process.cwd()) {
         errors,
       );
       requireString(asset, "assetType", assetLocation, errors);
-      requireString(asset, "uri", assetLocation, errors);
-      requireString(asset, "mediaType", assetLocation, errors);
+      const assetUri = requireString(asset, "uri", assetLocation, errors);
+      const mediaType = requireString(
+        asset,
+        "mediaType",
+        assetLocation,
+        errors,
+      );
       requireString(asset, "altText", assetLocation, errors);
+      const allowedExtensions = MODEL_IMAGE_EXTENSIONS.get(mediaType);
+      if (mediaType !== null && allowedExtensions === undefined) {
+        errors.push(
+          `${assetLocation} has unsupported model image media type ${mediaType}`,
+        );
+      }
+      if (
+        assetUri !== null &&
+        allowedExtensions !== undefined &&
+        !allowedExtensions.some((extension) =>
+          assetUri.toLowerCase().endsWith(extension),
+        )
+      ) {
+        errors.push(
+          `${assetLocation} uri extension does not match ${String(mediaType)}`,
+        );
+      }
+      if (assetUri !== null && mediaType !== null) {
+        const resolvedAssetPath = artifactPath(root, assetUri);
+        if (resolvedAssetPath !== null && existsSync(resolvedAssetPath)) {
+          const detectedMediaType = detectRasterMediaType(resolvedAssetPath);
+          if (detectedMediaType !== mediaType) {
+            errors.push(
+              detectedMediaType === null
+                ? `${assetLocation} declares ${mediaType} but file content is not a supported raster image`
+                : `${assetLocation} declares ${mediaType} but file content is ${detectedMediaType}`,
+            );
+          }
+        }
+      }
       if (assetId !== null) {
         if (caseAssetIds.has(assetId)) {
           errors.push(`${location} has duplicate asset id ${assetId}`);

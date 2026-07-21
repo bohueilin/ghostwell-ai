@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { getPublicCase, listPublicCases } from "../../src/data/case-repository";
+import { evaluateEvidence } from "../../src/policy/evidence-gate";
 import { validateDataRoot } from "../../scripts/data/validate-data.mjs";
 
 const TEST_DIRECTORY = dirname(fileURLToPath(import.meta.url));
@@ -35,6 +36,13 @@ const ALLOWED_PROVENANCE_LABELS = [
   "Synthetic demonstration",
   "Recorded model output",
 ] as const;
+
+const MODEL_SUPPORTED_IMAGE_TYPES = new Map<string, readonly string[]>([
+  ["image/png", [".png"]],
+  ["image/jpeg", [".jpg", ".jpeg"]],
+  ["image/webp", [".webp"]],
+  ["image/gif", [".gif"]],
+] as const);
 
 type ProvenanceManifest = {
   allowedLabels: string[];
@@ -204,6 +212,30 @@ describe("GhostWell public case pack", () => {
     }
   });
 
+  it("uses existing model-supported raster files for every evidence asset", () => {
+    for (const summary of listPublicCases()) {
+      const publicCase = getPublicCase(summary.id);
+
+      for (const asset of publicCase.assets) {
+        const allowedExtensions = MODEL_SUPPORTED_IMAGE_TYPES.get(
+          asset.mediaType,
+        );
+
+        expect(allowedExtensions, `${asset.id} media type`).toBeDefined();
+        expect(
+          allowedExtensions?.some((extension) =>
+            asset.uri.endsWith(extension),
+          ) ?? false,
+          `${asset.id} file extension`,
+        ).toBe(true);
+        expect(
+          existsSync(join(REPOSITORY_ROOT, "public", asset.uri)),
+          `${asset.id} file exists`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it("grounds the documented-record scenario in the CC0 USGS DOW release without reproducing source positions", () => {
     const manifest = readJson<ProvenanceManifest>(
       join(REPOSITORY_ROOT, "data", "provenance.json"),
@@ -231,7 +263,7 @@ describe("GhostWell public case pack", () => {
       ["gw-aerial-confounder", "REJECTED"],
       ["gw-poor-modern-imagery", "DESK_REVIEW"],
       ["gw-negative-control", "REJECTED"],
-      ["gw-disagreement", "DESK_REVIEW"],
+      ["gw-disagreement", "REJECTED"],
     ]);
 
     for (const [caseId, expectedDisposition] of expectedOutcomes) {
@@ -251,6 +283,55 @@ describe("GhostWell public case pack", () => {
       expect(recorded.caseId).toBe(caseId);
       expect(recorded.provenanceLabel).toBe("Recorded model output");
       expect(recorded.outputs.gate.disposition).toBe(expectedDisposition);
+    }
+  });
+
+  it("keeps case and recorded expectations aligned with authoritative policy", () => {
+    for (const summary of listPublicCases()) {
+      const publicCase = getPublicCase(summary.id);
+      const recorded = readJson<{
+        outputs: {
+          map: { confidence: number };
+          aerial: { confidence: number };
+          registry: {
+            relationship:
+              | "POSSIBLE_DUPLICATE"
+              | "NO_DOCUMENTED_MATCH_WITHIN_100M"
+              | "AMBIGUOUS"
+              | "NO_DATA";
+            coordinateQuality: "high" | "medium" | "low" | "unknown";
+          };
+          skeptic: {
+            verdict:
+              "LIKELY_FALSE_POSITIVE" | "UNRESOLVED" | "PLAUSIBLE_CANDIDATE";
+          };
+          gate: { disposition: string };
+        };
+      }>(
+        join(
+          REPOSITORY_ROOT,
+          "public",
+          "demo",
+          "recorded",
+          `${publicCase.id}.json`,
+        ),
+      );
+      const authoritativeDisposition = evaluateEvidence({
+        historicalSymbolScore: recorded.outputs.map.confidence,
+        modernVisualScore: recorded.outputs.aerial.confidence,
+        registryRelationship: recorded.outputs.registry.relationship,
+        independentSourceTypes: 3,
+        coordinateQuality: recorded.outputs.registry.coordinateQuality,
+        skepticVerdict: recorded.outputs.skeptic.verdict,
+      }).disposition;
+
+      expect(publicCase.expectedDisposition, `${publicCase.id} case`).toBe(
+        authoritativeDisposition,
+      );
+      expect(
+        recorded.outputs.gate.disposition,
+        `${publicCase.id} recording`,
+      ).toBe(authoritativeDisposition);
     }
   });
 });
@@ -300,7 +381,7 @@ describe("data manifest validator", () => {
       "public",
       "demo",
       "cases",
-      "gw-strong-candidate-historical.svg",
+      "gw-strong-candidate-historical.png",
     );
     rmSync(missingAsset);
 
@@ -309,10 +390,75 @@ describe("data manifest validator", () => {
     expect(result.ok).toBe(false);
     expect(result.errors.join("\n")).toContain("forbidden public key latitude");
     expect(result.errors.join("\n")).toContain(
-      "missing asset public/demo/cases/gw-strong-candidate-historical.svg",
+      "missing asset public/demo/cases/gw-strong-candidate-historical.png",
     );
     expect(result.errors.join("\n")).toContain(
       "references unknown case provenance source unknown-source",
+    );
+  });
+
+  it("rejects vector evidence references from the model-bound case pack", () => {
+    const fixtureRoot = mkdtempSync(join(tmpdir(), "ghostwell-data-test-"));
+    temporaryDirectories.push(fixtureRoot);
+    cpSync(join(REPOSITORY_ROOT, "data"), join(fixtureRoot, "data"), {
+      recursive: true,
+    });
+    cpSync(
+      join(REPOSITORY_ROOT, "public", "demo"),
+      join(fixtureRoot, "public", "demo"),
+      { recursive: true },
+    );
+
+    const casePath = join(
+      fixtureRoot,
+      "data",
+      "cases",
+      "strong_candidate.json",
+    );
+    const publicCase = readJson<Record<string, unknown>>(casePath);
+    const assets = publicCase.assets as Array<Record<string, unknown>>;
+    if (assets[0]) {
+      assets[0].mediaType = "image/svg+xml";
+      assets[0].uri = "/demo/cases/gw-strong-candidate-historical.svg";
+    }
+    writeFileSync(casePath, JSON.stringify(publicCase));
+
+    const result = validateDataRoot(fixtureRoot);
+
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      "unsupported model image media type image/svg+xml",
+    );
+  });
+
+  it("rejects raster declarations whose file signature is not raster", () => {
+    const fixtureRoot = mkdtempSync(join(tmpdir(), "ghostwell-data-test-"));
+    temporaryDirectories.push(fixtureRoot);
+    cpSync(join(REPOSITORY_ROOT, "data"), join(fixtureRoot, "data"), {
+      recursive: true,
+    });
+    cpSync(
+      join(REPOSITORY_ROOT, "public", "demo"),
+      join(fixtureRoot, "public", "demo"),
+      { recursive: true },
+    );
+
+    writeFileSync(
+      join(
+        fixtureRoot,
+        "public",
+        "demo",
+        "cases",
+        "gw-strong-candidate-historical.png",
+      ),
+      '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+    );
+
+    const result = validateDataRoot(fixtureRoot);
+
+    expect(result.ok).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      "declares image/png but file content is not a supported raster image",
     );
   });
 });

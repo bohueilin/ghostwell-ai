@@ -53,8 +53,8 @@
       "sourceName": "GhostWell original synthetic evidence scenes",
       "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
       "accessDate": "2026-07-20",
-      "licenseOrUsageNote": "Original project SVG artwork; reusable with repository attribution.",
-      "transformationNote": "Authored from geometric primitives for this demonstration. Each image visibly states that it is synthetic and not field evidence; no real map or aerial crop is incorporated.",
+      "licenseOrUsageNote": "Original project SVG source artwork and PNG raster derivatives; reusable with repository attribution.",
+      "transformationNote": "Authored from geometric primitives for this demonstration. Model-bound copies are rasterized at 1600x1040 PNG from the checked-in SVG sources; each image visibly states that it is synthetic and not field evidence, and no real map or aerial crop is incorporated.",
       "label": "Synthetic demonstration",
       "assetType": "synthetic"
     },
@@ -72,110 +72,110 @@
   "artifacts": [
     {
       "artifactId": "asset-gw-strong-candidate-historical",
-      "path": "/demo/cases/gw-strong-candidate-historical.svg",
+      "path": "/demo/cases/gw-strong-candidate-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Historical-style evidence scene for the strong candidate case.",
-      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-strong-candidate-aerial",
-      "path": "/demo/cases/gw-strong-candidate-aerial.svg",
+      "path": "/demo/cases/gw-strong-candidate-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Aerial-style evidence scene for the strong candidate case.",
-      "transformationNote": "Original vector illustration; not derived from satellite or aircraft imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from satellite or aircraft imagery.",
       "assetType": "aerial"
     },
     {
       "artifactId": "asset-gw-documented-duplicate-historical",
-      "path": "/demo/cases/gw-documented-duplicate-historical.svg",
+      "path": "/demo/cases/gw-documented-duplicate-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Historical-style evidence scene for the documented duplicate case.",
-      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-documented-duplicate-aerial",
-      "path": "/demo/cases/gw-documented-duplicate-aerial.svg",
+      "path": "/demo/cases/gw-documented-duplicate-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Aerial-style evidence scene for the documented duplicate case.",
-      "transformationNote": "Original vector illustration; not derived from satellite or aircraft imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from satellite or aircraft imagery.",
       "assetType": "aerial"
     },
     {
       "artifactId": "asset-gw-aerial-confounder-historical",
-      "path": "/demo/cases/gw-aerial-confounder-historical.svg",
+      "path": "/demo/cases/gw-aerial-confounder-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Weak historical-style evidence scene for the aerial confounder case.",
-      "transformationNote": "Original vector illustration with deliberate scan degradation; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration with deliberate scan degradation; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-aerial-confounder-aerial",
-      "path": "/demo/cases/gw-aerial-confounder-aerial.svg",
+      "path": "/demo/cases/gw-aerial-confounder-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Aerial-style non-well confounder scene.",
-      "transformationNote": "Original vector illustration of an ordinary circular feature; not documentary imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration of an ordinary circular feature; not documentary imagery.",
       "assetType": "aerial"
     },
     {
       "artifactId": "asset-gw-poor-modern-imagery-historical",
-      "path": "/demo/cases/gw-poor-modern-imagery-historical.svg",
+      "path": "/demo/cases/gw-poor-modern-imagery-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Historical-style evidence scene for the poor modern imagery case.",
-      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-poor-modern-imagery-aerial",
-      "path": "/demo/cases/gw-poor-modern-imagery-aerial.svg",
+      "path": "/demo/cases/gw-poor-modern-imagery-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Deliberately obscured aerial-style scene for insufficient-evidence handling.",
-      "transformationNote": "Original vector illustration with synthetic cloud and striping overlays; not documentary imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration with synthetic cloud and striping overlays; not documentary imagery.",
       "assetType": "aerial"
     },
     {
       "artifactId": "asset-gw-negative-control-historical",
-      "path": "/demo/cases/gw-negative-control-historical.svg",
+      "path": "/demo/cases/gw-negative-control-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Historical-style negative control without a candidate mark.",
-      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-negative-control-aerial",
-      "path": "/demo/cases/gw-negative-control-aerial.svg",
+      "path": "/demo/cases/gw-negative-control-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Aerial-style negative control with ordinary field texture.",
-      "transformationNote": "Original vector illustration; not documentary imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not documentary imagery.",
       "assetType": "aerial"
     },
     {
       "artifactId": "asset-gw-disagreement-historical",
-      "path": "/demo/cases/gw-disagreement-historical.svg",
+      "path": "/demo/cases/gw-disagreement-historical.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Historical-style evidence scene with an uncertain alignment cue.",
-      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not derived from a documentary map.",
       "assetType": "historical_map"
     },
     {
       "artifactId": "asset-gw-disagreement-aerial",
-      "path": "/demo/cases/gw-disagreement-aerial.svg",
+      "path": "/demo/cases/gw-disagreement-aerial.png",
       "sourceId": "ghostwell-synthetic-assets",
       "label": "Synthetic demonstration",
       "description": "Aerial-style evidence scene with a utility-feature alternative.",
-      "transformationNote": "Original vector illustration; not documentary imagery.",
+      "transformationNote": "Rasterized at 1600x1040 PNG from the checked-in original vector illustration; not documentary imagery.",
       "assetType": "aerial"
     },
     {

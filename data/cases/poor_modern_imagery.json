@@ -28,8 +28,8 @@
     {
       "id": "gw-poor-modern-imagery-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-poor-modern-imagery-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-poor-modern-imagery-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic historical-style map with a clear circular archive mark.",
       "provenanceArtifactId": "asset-gw-poor-modern-imagery-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -38,8 +38,8 @@
     {
       "id": "gw-poor-modern-imagery-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-poor-modern-imagery-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-poor-modern-imagery-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style illustration obscured by cloud and striping artifacts.",
       "provenanceArtifactId": "asset-gw-poor-modern-imagery-aerial",
       "provenanceLabel": "Synthetic demonstration",

@@ -44,9 +44,9 @@
       "confidence": 0.79
     },
     "gate": {
-      "disposition": "DESK_REVIEW",
-      "safeSummary": "Specialist disagreement, low resolver quality, and a plausible utility alternative require desk review.",
-      "ruleIds": ["SPECIALIST_DISAGREEMENT", "REGISTRY_AMBIGUOUS"]
+      "disposition": "REJECTED",
+      "safeSummary": "The historical score is below the required threshold, so deterministic policy rejects escalation despite unresolved specialist disagreement.",
+      "ruleIds": ["HISTORY_BELOW_THRESHOLD"]
     }
   }
 }

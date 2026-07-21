@@ -28,8 +28,8 @@
     {
       "id": "gw-strong-candidate-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-strong-candidate-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-strong-candidate-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic sepia parcel map with a prominent circular archive mark.",
       "provenanceArtifactId": "asset-gw-strong-candidate-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -38,8 +38,8 @@
     {
       "id": "gw-strong-candidate-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-strong-candidate-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-strong-candidate-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style illustration with a small circular clearing.",
       "provenanceArtifactId": "asset-gw-strong-candidate-aerial",
       "provenanceLabel": "Synthetic demonstration",

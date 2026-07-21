@@ -28,8 +28,8 @@
     {
       "id": "gw-negative-control-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-negative-control-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-negative-control-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic historical-style control map containing parcel lines and no well symbol.",
       "provenanceArtifactId": "asset-gw-negative-control-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -38,8 +38,8 @@
     {
       "id": "gw-negative-control-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-negative-control-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-negative-control-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style control illustration with ordinary field boundaries.",
       "provenanceArtifactId": "asset-gw-negative-control-aerial",
       "provenanceLabel": "Synthetic demonstration",

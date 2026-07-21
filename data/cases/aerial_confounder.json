@@ -28,8 +28,8 @@
     {
       "id": "gw-aerial-confounder-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-aerial-confounder-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-aerial-confounder-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic faded map with an incomplete mark and low archive legibility.",
       "provenanceArtifactId": "asset-gw-aerial-confounder-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -38,8 +38,8 @@
     {
       "id": "gw-aerial-confounder-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-aerial-confounder-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-aerial-confounder-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style illustration of a circular water or utility feature.",
       "provenanceArtifactId": "asset-gw-aerial-confounder-aerial",
       "provenanceLabel": "Synthetic demonstration",

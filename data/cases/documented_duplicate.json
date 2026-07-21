@@ -38,8 +38,8 @@
     {
       "id": "gw-documented-duplicate-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-documented-duplicate-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-documented-duplicate-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic historical-style map with an archive symbol near a parcel edge.",
       "provenanceArtifactId": "asset-gw-documented-duplicate-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -48,8 +48,8 @@
     {
       "id": "gw-documented-duplicate-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-documented-duplicate-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-documented-duplicate-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style illustration of a maintained pad and access trace.",
       "provenanceArtifactId": "asset-gw-documented-duplicate-aerial",
       "provenanceLabel": "Synthetic demonstration",

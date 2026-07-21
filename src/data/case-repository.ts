@@ -51,7 +51,7 @@ export type PublicAssetReference = {
   sourceId: string;
   assetType: "historical_map" | "aerial";
   uri: string;
-  mediaType: "image/svg+xml";
+  mediaType: "image/png" | "image/jpeg" | "image/webp" | "image/gif";
   altText: string;
   provenanceArtifactId: string;
   provenanceLabel: ProvenanceLabel;

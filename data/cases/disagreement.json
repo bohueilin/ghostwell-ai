@@ -23,13 +23,13 @@
     }
   ],
   "provenanceNotice": "All scene imagery is a Synthetic demonstration; no real field site is depicted.",
-  "expectedDisposition": "DESK_REVIEW",
+  "expectedDisposition": "REJECTED",
   "assets": [
     {
       "id": "gw-disagreement-historical",
       "assetType": "historical_map",
-      "uri": "/demo/cases/gw-disagreement-historical.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-disagreement-historical.png",
+      "mediaType": "image/png",
       "altText": "Synthetic historical-style map with an offset circular annotation.",
       "provenanceArtifactId": "asset-gw-disagreement-historical",
       "provenanceLabel": "Synthetic demonstration",
@@ -38,8 +38,8 @@
     {
       "id": "gw-disagreement-aerial",
       "assetType": "aerial",
-      "uri": "/demo/cases/gw-disagreement-aerial.svg",
-      "mediaType": "image/svg+xml",
+      "uri": "/demo/cases/gw-disagreement-aerial.png",
+      "mediaType": "image/png",
       "altText": "Synthetic aerial-style illustration with a circular cue intersected by a utility line.",
       "provenanceArtifactId": "asset-gw-disagreement-aerial",
       "provenanceLabel": "Synthetic demonstration",
