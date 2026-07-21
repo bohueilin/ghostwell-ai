@@ -20,9 +20,13 @@ hazard claim, or model-authorized field action.
 | `src/domain/services.ts`      | Define ports for repositories, AI providers, registry resolution, gate evaluation, and public event streaming         | Select infrastructure implementations                             |
 | `src/lib/audit/events.ts`     | Create bounded public-safe audit events                                                                               | Store prompts, reasoning, coordinates, or arbitrary caller fields |
 
-Recorded Demo and Live mode implement the same ports and produce identical
-domain outputs. `RunMode` records which implementation produced the result; it
-does not change the schema or authorization path.
+Recorded Demo and Live mode implement the same ports and produce the same typed
+domain shapes. `RunMode` records which implementation produced the result. It
+also selects the required authority source at the gate-to-mission edge:
+`recorded_demo` for the credential-free walkthrough and
+`authenticated_reviewer` for Live. This difference is deliberate and
+server-enforced; it does not let either mode bypass the gate, approval linkage,
+or mission schema.
 
 ## Public and server case separation
 
@@ -74,7 +78,7 @@ stateDiagram-v2
     EVIDENCE_VALIDATED --> SKEPTIC_COMPLETE: RECORD_SKEPTIC_FINDING
     SKEPTIC_COMPLETE --> GATE_EVALUATED: rejected or desk review
     SKEPTIC_COMPLETE --> AWAITING_APPROVAL: field verification recommended
-    AWAITING_APPROVAL --> APPROVED: server-recorded human approval
+    AWAITING_APPROVAL --> APPROVED: matching server-recorded approval
     APPROVED --> MISSION_READY: mission references gate and approval
     INITIALIZED --> FAILED
     SPECIALISTS_RUNNING --> FAILED
@@ -97,15 +101,29 @@ identity, and case identity. A client disposition string is insufficient. Only
 disposition closes the mission path at `GATE_EVALUATED`.
 
 An approval must be explicitly marked `recordedBy: "server"`, match the run and
-case, and reference that run's gate result. A mission must then reference both
-the same gate and the same approval. `InvestigationRunSchema` rechecks these
-invariants, so neither a transition nor a reconstructed snapshot can produce
-`MISSION_READY` without gate plus approval.
+case, and reference that run's gate result. The runtime store also binds it to
+an authority source. Recorded Demo accepts only the server-authored
+`recorded_demo` source; this is a transparent simulation of the approval
+boundary, not authenticated reviewer identity. Live accepts only
+`authenticated_reviewer`, and the current prototype refuses Live approval
+until a trusted server-side identity integration can supply it. The approval
+request never accepts a client role or reviewer identifier.
+
+A mission must reference the same gate and approval. `InvestigationRunSchema`
+rechecks those domain invariants, while `generateAuthorizedMission()` also
+checks the stored authority source. Neither a transition nor a reconstructed
+snapshot can produce `MISSION_READY` without the matching chain.
 
 The server remains the authorization boundary. The literal provenance markers
 and fingerprint are auditable domain evidence, not cryptographic capabilities;
 the mission API must reload server state, recompute policy, and reject an
 unauthorized request with `409`.
+
+The dossier route applies the same rule. A case ID by itself renders a locked
+evidence dossier. Mission content appears only when `runId` and `missionId`
+resolve to stored server state whose case, gate, approval, authority source, and
+mission references still match. Query parameters are references, not bearer
+authorization: a forged or stale combination remains locked.
 
 ## Service ports
 
@@ -148,6 +166,7 @@ the authoritative public trace.
 | Skeptic unavailable                      | Do not evaluate the gate                                                                    |
 | Gate is rejected or desk review          | End at `GATE_EVALUATED`; approval and mission transitions remain closed                     |
 | Approval missing or mismatched           | Remain at `AWAITING_APPROVAL`; mission transition throws                                    |
+| Live reviewer authority unavailable      | Return `403`; never accept browser-authored identity or role                                |
 | Unsafe audit summary                     | Reject the event; do not truncate or silently redact it into a misleading statement         |
 | Public serialization fails               | Return an error; never fall back to a spread of server data                                 |
 

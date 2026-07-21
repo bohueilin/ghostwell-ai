@@ -13,7 +13,10 @@ GhostWell exposes one closed investigation lifecycle in two implementations:
   and only then executes ordinary TypeScript policy.
 
 Both modes implement the same `AiProvider` port and commit the same Agent A
-domain contracts. A live failure cannot change or disable Recorded Demo.
+finding, gate, and mission contracts. Their authority sources intentionally
+differ: Recorded Demo can use a labeled server-authored demonstration approval,
+while Live mode requires authenticated server-side reviewer authority. A live
+failure cannot change or disable Recorded Demo.
 
 The runtime follows the seven-node topology in `src/agents/topology.ts`:
 orchestrator, Map Archaeologist, Aerial Analyst, deterministic Registry
@@ -121,16 +124,24 @@ safe instruction to use Recorded Demo. Recorded mode remains available.
 ```json
 {
   "runId": "recorded:gw-strong-candidate:v1",
-  "humanConfirmed": true,
-  "actorRole": "authorized_program_reviewer",
-  "approvedBy": "demo-reviewer"
+  "humanConfirmed": true
 }
 ```
 
 The server reloads the run, recomputes policy from persisted findings, compares
-the input fingerprint, requires `FIELD_VERIFICATION_RECOMMENDED`, and records a
-server-owned approval scoped to the case, run, gate, and authorized role. A
-non-recommended or stale run returns `409`; an unauthorized role returns `403`.
+the input fingerprint, and requires `FIELD_VERIFICATION_RECOMMENDED`. The
+request schema is strict: browser-supplied `actorRole`, `approvedBy`, gate, or
+disposition fields are rejected with `400`.
+
+For Recorded Demo, the server authors the identity
+`recorded-demo-reviewer` and stores `authoritySource: "recorded_demo"`. This is
+a deterministic demonstration event used to exercise the authorization
+contract; it does not authenticate a real person or program role. For Live
+mode, the current prototype has no authenticated reviewer integration, so the
+same request returns `403` and cannot advance to mission generation. A future
+Live deployment must derive `authoritySource: "authenticated_reviewer"` from a
+trusted server session or identity provider, never from request JSON. A
+non-recommended or stale run returns `409`.
 
 ### Generate a mission
 
@@ -145,12 +156,25 @@ non-recommended or stale run returns `409`; an unauthorized role returns `403`.
 
 This request accepts only `runId` and `approvalId`. Client dispositions and gate
 objects are rejected as unknown fields. The server again reloads state,
-recomputes the gate, and verifies the stored approval identity, role, case, run,
-and gate reference. Missing or mismatched authority returns `409`.
+recomputes the gate, and verifies the stored approval identity, authority
+source, case, run, gate reference, and `recordedBy: "server"` marker. Recorded
+runs require `recorded_demo` authority; Live runs require
+`authenticated_reviewer` authority. Missing or mismatched authority returns
+`409`.
 
 The current demonstration store is process-local memory. It is sufficient for
-the deterministic Build Week walkthrough but is not a production persistence or
-identity system.
+the deterministic Build Week walkthrough within one runtime process but is not
+durable across process restarts and is not a production persistence, identity,
+or authorization system.
+
+### Read an authorized dossier
+
+After mission generation, the client opens the canonical case route with the
+returned `runId` and `missionId`. The server treats both as references and calls
+`readAuthorizedMission()` before rendering mission content. It rechecks stored
+run stage, case, mission, approval, gate, authority source, and the recomputed
+disposition. A direct, forged, stale, or cross-case URL renders the dossier in a
+locked state rather than claiming authorization.
 
 ## Optional live smoke test
 

@@ -6,9 +6,9 @@ GhostWell is an evidence-first multimodal investigation workspace for authorized
 
 > Model proposes. Specialists inspect. A skeptic challenges. Policy gates. A human authorizes. The trace proves.
 
-GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`, and a field brief remains blocked until an authorized human records approval for that case and run.
+GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`. In production use, a field brief must remain blocked until an authenticated, authorized reviewer approves that case and run; the credential-free Recorded Demo uses a clearly identified server-authored demonstration approval event to exercise this boundary without pretending to authenticate a real program reviewer.
 
-**Live checkpoint:** [Open GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai)
+**Private deployment checkpoint:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) (final public promotion pending) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai)
 
 ## Why this problem
 
@@ -23,18 +23,18 @@ GhostWell turns that fragmented review into an auditable workflow. The intended 
 3. **Resolve records deterministically.** TypeScript computes Haversine distances against the case's local registry subset. A model cannot invent the nearest-record distance.
 4. **Challenge the candidate.** The Skeptic receives validated specialist outputs and sources, then identifies the strongest non-well explanation, contradictions, and missing evidence.
 5. **Apply explicit policy.** A six-rule evidence gate returns only `REJECTED`, `DESK_REVIEW`, or `FIELD_VERIFICATION_RECOMMENDED`, with an observed value and rationale for every rule.
-6. **Require human authorization.** A mission brief is unavailable unless the server recomputes the recommended disposition and finds a positive approval event scoped to the same case/run and an authorized role.
+6. **Require human authorization.** A mission brief is unavailable unless the server recomputes the recommended disposition and finds a matching server-recorded approval scoped to the same case, run, and gate. The Recorded Demo supplies only a labeled demonstration authority; Live mode fails closed until authenticated server-side reviewer identity is integrated.
 7. **Preserve the trace.** The dossier connects every observation, source, challenge, rule, and approval event without publishing exact coordinates.
 
 ## Two reliable runtime modes
 
 ### Recorded Demo — default
 
-The complete deterministic path runs without credentials. It replays validated typed specialist outputs through the same state and policy contracts used by the live path. The interface labels the replay `Recorded Demo`; it never suggests that prerecorded findings were generated live.
+The complete deterministic path runs without credentials. It replays validated typed specialist outputs through the same state and policy contracts used by the live path. The interface labels the replay `Recorded Demo`; it never suggests that prerecorded findings were generated live. When the user confirms the walkthrough's approval step, the server records `recorded-demo-reviewer` with `authoritySource: "recorded_demo"`. That event demonstrates the gate-to-mission contract; it is not an authenticated human identity or evidence of production authorization.
 
 ### Live GPT-5.6 — opt-in
 
-When both `OPENAI_API_KEY` and `LIVE_AI_ENABLED=true` are present, the server-only provider uses `gpt-5.6-sol` with image and text inputs and schema-constrained outputs. Map, aerial, and Skeptic calls remain separate. The provider enforces a timeout, attempts one schema repair, and then records a typed abstention rather than fabricating a finding. Deterministic code still owns registry distance, disposition, location redaction, and mission authorization.
+When both `OPENAI_API_KEY` and `LIVE_AI_ENABLED=true` are present, the server-only provider uses `gpt-5.6-sol` with image and text inputs and schema-constrained outputs. Map, aerial, and Skeptic calls remain separate. The provider enforces a timeout, attempts one schema repair, and then records a typed abstention rather than fabricating a finding. Deterministic code still owns registry distance, disposition, location redaction, and mission authorization. The current prototype deliberately refuses Live approval because authenticated server-side reviewer identity is not yet integrated; it does not accept a role or reviewer identifier from the browser.
 
 No key is sent to the browser. Recorded Demo remains available if the live provider is unconfigured or unavailable.
 
@@ -61,7 +61,7 @@ server-owned case + coordinates
 ```
 
 - **Web:** Next.js App Router, React, TypeScript, Motion, Vinext/Vite deployment runtime.
-- **AI:** OpenAI JavaScript SDK and OpenAI Agents SDK for typed specialist orchestration.
+- **AI:** OpenAI JavaScript SDK with a typed Responses API execution adapter. The seven-node topology and `AiProvider` port preserve Agents SDK-compatible boundaries; the Agents SDK is included, but it is not the current execution path.
 - **Contracts:** Zod schemas shared by recorded fixtures, live outputs, state, and public serialization.
 - **Policy:** ordinary TypeScript gate and authorization logic; no model-controlled permissions.
 - **Testing:** Vitest unit/integration tests and Playwright browser checks.
@@ -137,7 +137,7 @@ Read the complete [safety and residual-risk boundary](docs/SAFETY.md).
 
 ## Sample data and provenance
 
-The repository contains six small, validated cases rather than a bulk dataset. Each case declares source URL/publisher, snapshot or access date, use basis, asset type, synthetic/real status, generalized public location, and expected deterministic relationship. Original synthetic demonstration imagery is labeled in the product and must not be interpreted as documentary evidence. See [data provenance](docs/DATA_PROVENANCE.md) for the case-by-case manifest and limitations.
+The repository contains six small, validated cases rather than a bulk dataset. Each case declares source URL/publisher, snapshot or access date, use basis, asset type, synthetic/real status, generalized public location, and expected deterministic relationship. The evidence pack includes 12 original 1600×1040 PNG scenes—one historical-style and one aerial-style image per case—plus their checked-in SVG sources. Every scene is labeled as a synthetic demonstration and must not be interpreted as documentary evidence. See [data provenance](docs/DATA_PROVENANCE.md) for the case-by-case manifest and limitations.
 
 ## How Codex and GPT-5.6 were used
 

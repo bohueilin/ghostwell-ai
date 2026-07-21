@@ -6,14 +6,14 @@
 - **Tagline:** Find what the map forgot.
 - **Category:** Work & Productivity
 - **Repository:** https://github.com/bohueilin/ghostwell-ai
-- **Live project:** https://ghostwell-ai.bohueilin.chatgpt.site
+- **Live project:** https://ghostwell-ai.bohueilin.chatgpt.site — private checkpoint; replace this note only after final public/signed-out verification
 - **Public YouTube demo:** `[YOUTUBE_URL]`
 - **Codex /feedback Session ID:** `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`
 - **License:** MIT for code and original project assets; source context retains its listed terms.
 
 ## Short description
 
-GhostWell AI helps authorized U.S. orphan-well teams reconcile historical maps, modern aerial imagery, and public records. Independent GPT-5.6 specialists inspect separate evidence, a Skeptic searches for the strongest alternative explanation, and deterministic policy plus human approval controls whether field verification can be recommended. Every conclusion remains traceable to its source.
+GhostWell AI helps authorized U.S. orphan-well teams reconcile historical maps, modern aerial imagery, and public records. In Live mode, independent GPT-5.6 specialists inspect separate evidence; a Skeptic searches for the strongest alternative explanation; and deterministic policy plus a server-enforced approval boundary controls whether field verification can be recommended. A credential-free Recorded Demo exercises the same typed evidence and policy contracts without pretending that replayed output is Live.
 
 ## Inspiration
 
@@ -32,18 +32,18 @@ For each candidate case:
 3. A deterministic **Registry Resolver** computes nearby record relationships.
 4. A **Skeptic** tries to disprove the candidate and identifies missing evidence.
 5. A deterministic **Evidence Gate** returns rejected, desk review, or field verification recommended.
-6. A human approval event is required before GhostWell can generate a field-verification brief.
+6. A matching server-recorded approval is required before GhostWell can generate a field-verification brief. Recorded Demo uses an explicit demonstration authority; Live mode refuses approval until authenticated server-side reviewer identity exists.
 7. The complete evidence and decision trace remains visible in the case dossier.
 
 GhostWell never calls an unverified candidate a confirmed well, never infers methane or site safety from ordinary imagery, and never publishes exact candidate coordinates.
 
 ## How we built it
 
-The live path uses **GPT-5.6 Sol** for bounded image-and-text reasoning over separate historical-map, aerial-image, and Skeptic tasks. Structured Outputs constrain each result. The **OpenAI Agents SDK** and typed server orchestration preserve specialist boundaries, tools, guardrails, and trace metadata. Deterministic TypeScript handles geospatial distance, policy gating, redaction, and mission authorization.
+The live path uses **GPT-5.6 Sol** for bounded image-and-text reasoning over separate historical-map, aerial-image, Skeptic, and gated mission-brief tasks. Structured Outputs constrain each result. The current execution path is a typed **OpenAI Responses API** adapter with independent prompt envelopes, cancellation, one schema-repair attempt, and typed abstention. The repository also includes the **OpenAI Agents SDK**, while the seven-node topology and `AiProvider` port keep orchestration replaceable without moving policy or permission into a model. Deterministic TypeScript handles geospatial distance, policy gating, redaction, and mission authorization.
 
 The credential-free **Recorded Demo** replays validated typed outputs through the same state and policy contracts and is always labeled as recorded.
 
-**Codex** acted as the integration command center. Parallel agents in isolated worktrees owned architecture, runtime, visual design, data/provenance, safety/evaluation, and release materials. The primary integration task reviewed each diff, ran quality and browser gates, deployed the result, and maintained dated build and decision records. An independent Art Director/Critic reviewed actual screenshots in three rounds so the UI implementation did not grade itself.
+**Codex** acted as the integration command center. Parallel agents in isolated worktrees owned architecture, runtime, visual design, data/provenance, safety/evaluation, release materials, and independent visual critique. The primary integration task reviewed each diff, ran quality and browser gates, deployed checkpoints, and maintained dated build and decision records. The Art Director/Critic reviewed actual screenshots rather than source code; two recorded reject-and-fix rounds are complete, and this draft must not be finalized until the third round passes the binding visual gate.
 
 ## Challenges
 
@@ -60,10 +60,10 @@ The hardest work was designing boundaries rather than maximizing model confidenc
 - A complete cross-era evidence workflow rather than a single detector.
 - Meaningfully separated multimodal specialists.
 - A deliberately adversarial Skeptic step.
-- Deterministic policy and scoped human approval boundaries.
+- Deterministic policy and scoped approval boundaries that reject browser-authored identity.
 - An original **Forensic Cartography** experience: archive by daylight, operations after dark.
 - Structured provenance and an audit trace.
-- Credential-free Recorded Demo plus a substantive live GPT-5.6 path.
+- Credential-free Recorded Demo plus a substantive, feature-flagged live GPT-5.6 path.
 - Automated policy, safety, integration, accessibility, and browser checks.
 
 ## What we learned
@@ -76,4 +76,4 @@ The orphan-well workflow is a wedge for a broader **Civic Field Intelligence Lay
 
 ## Technologies
 
-GPT-5.6 Sol, Codex, OpenAI Agents SDK, OpenAI Responses API, Structured Outputs, Next.js, React, TypeScript, Zod, Motion, Vinext, Vitest, Playwright, multimodal AI, geospatial analysis, human-in-the-loop safety.
+GPT-5.6 Sol, Codex, OpenAI Responses API, Structured Outputs, OpenAI Agents SDK (installed; replaceable runner boundary), Next.js, React, TypeScript, Zod, Motion, Vinext, Vitest, Playwright, multimodal AI, geospatial analysis, human-in-the-loop safety.
