@@ -8,6 +8,8 @@ GhostWell is an evidence-first multimodal investigation workspace for authorized
 
 GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`, and a field brief remains blocked until an authorized human records approval for that case and run.
 
+**Live checkpoint:** [Open GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai)
+
 ## Why this problem
 
 Orphan-well programs work across records created in different eras, coordinate systems, and institutional contexts. A symbol on a scanned map, a shape in modern imagery, and the absence of a nearby registry record are individually weak signals. Reviewing them is slow, specialized work—and a plausible candidate still is not proof of a well or proof of environmental harm.

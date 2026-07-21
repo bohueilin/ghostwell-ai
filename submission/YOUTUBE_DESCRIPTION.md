@@ -12,8 +12,8 @@ Independent GPT-5.6 specialists inspect historical maps and modern aerial imager
 
 Built with GPT-5.6 Sol, Codex, the OpenAI Agents SDK, Next.js, and TypeScript for OpenAI Build Week 2026.
 
-Live demo: `[LIVE_URL]`  
-Repository: https://github.com/bohueilin/ghostwell-ai
+- Live demo: https://ghostwell-ai.bohueilin.chatgpt.site
+- Repository: https://github.com/bohueilin/ghostwell-ai
 
 GhostWell is a prototype for authorized professional workflows. It does not confirm physical wells, detect methane from RGB imagery, establish site safety, or replace field inspection and safety procedures. Public locations are generalized.
 

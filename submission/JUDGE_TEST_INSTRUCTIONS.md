@@ -2,7 +2,7 @@
 
 ## Fast path — no credentials (under three minutes)
 
-1. Open `[LIVE_URL]` in a clean browser window.
+1. Open https://ghostwell-ai.bohueilin.chatgpt.site in a clean browser window.
 2. Select **Open Recorded Demo**.
 3. Keep **Recorded Demo** selected and choose the featured case.
 4. Select **Run Investigation**.
@@ -35,6 +35,6 @@ GhostWell is a decision-support prototype for authorized program reviewers. It d
 
 ## Links
 
-- Live: `[LIVE_URL]`
+- Live: https://ghostwell-ai.bohueilin.chatgpt.site
 - Repository: https://github.com/bohueilin/ghostwell-ai
 - Demo video: `[YOUTUBE_URL]`
