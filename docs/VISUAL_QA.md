@@ -28,18 +28,29 @@ Do not treat the reference score as a product score; no runnable interface exist
 
 ## Screenshot matrix
 
-| Screen                | Viewport                    | Round | Status  | Artifact |
-| --------------------- | --------------------------- | ----: | ------- | -------- |
-| Homepage              | 1440x900                    |     1 | Pending | —        |
-| Homepage              | 390x844                     |     1 | Pending | —        |
-| Investigation initial | 1440x900                    |     1 | Pending | —        |
-| Specialists complete  | 1440x900                    |     2 | Pending | —        |
-| Skeptic challenge     | 1440x900                    |     2 | Pending | —        |
-| Gate result           | 1440x900                    |     2 | Pending | —        |
-| Case dossier          | 1440x900 / 390x844          |   2/3 | Pending | —        |
-| Presentation stages   | 1280x720                    |     3 | Pending | —        |
-| No-key / error        | desktop / mobile            |     3 | Pending | —        |
-| Video thumbnail       | 1280x720 and 320 px preview |     3 | Pending | —        |
+| Screen                | Viewport                    | Round | Status           | Artifact                                                             |
+| --------------------- | --------------------------- | ----: | ---------------- | -------------------------------------------------------------------- |
+| Homepage              | 1440x900                    |     1 | Captured         | [Artifact](visual-reviews/round-1/home-1440x900.png)                 |
+| Homepage              | 390x844                     |     1 | Captured         | [Artifact](visual-reviews/round-1/home-390x844.png)                  |
+| Investigation initial | 1440x900                    |     1 | Captured         | [Artifact](visual-reviews/round-1/investigate-initial-1440x900.png)  |
+| Specialists complete  | 1440x900                    |     2 | Pending          | —                                                                    |
+| Skeptic challenge     | 1440x900                    |     2 | Pending          | —                                                                    |
+| Gate result           | 1440x900                    |     2 | Pending          | —                                                                    |
+| Case dossier          | 1440x900 / 390x844          |   2/3 | Pending          | —                                                                    |
+| Presentation stages   | 1280x720                    |   1/3 | Stage 1 captured | [Round 1 artifact](visual-reviews/round-1/presentation-1280x720.png) |
+| No-key / error        | desktop / mobile            |     3 | Pending          | —                                                                    |
+| Video thumbnail       | 1280x720 and 320 px preview |     3 | Pending          | —                                                                    |
+
+## Round 1 — Composition and five-second comprehension
+
+- **Reviewed build:** `c8f50cfecf47`
+- **Score:** **80/100**
+- **Verdict:** **REJECT**
+- **Release state:** below 88/100; three categories below 8/10; two P0 defects open
+- **Formal review:** [Round 1 review](visual-reviews/round-1/review.md)
+- **P0 tickets:** G-VIS-01 hero policy/human-boundary collision; G-VIS-02 ambiguous initial investigation action hierarchy
+
+Round 2 must begin only after the two P0 tickets are corrected in the integrated UI and exact target screenshots are recaptured.
 
 ## Round template
 
