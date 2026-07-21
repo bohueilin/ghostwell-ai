@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Record Echo 12 synthetic historical scene</title>
+  <desc id="desc">An original historical-style parcel illustration with an archive mark near a boundary. It is not documentary evidence.</desc>
+  <rect width="800" height="520" fill="#e5d7b8" />
+  <path d="M34 86h732M34 236h732M34 402h732M142 46v426M356 46v426M594 46v426" fill="none" stroke="#685d47" stroke-width="2" />
+  <path d="M594 46v426" stroke="#243d61" stroke-dasharray="8 7" stroke-width="6" /><text x="610" y="78" fill="#243d61" font-family="monospace" font-size="15">SHEET EDGE</text>
+  <g transform="translate(566 236)" fill="none" stroke="#1d6259"><circle r="25" stroke-width="7"/><path d="M-34 0h68M0-34v68" stroke-width="2"/></g>
+  <path d="M540 204l-72-57" stroke="#1d6259" stroke-width="2" /><text x="310" y="142" fill="#1d6259" font-family="monospace" font-size="16">ARCHIVE MARK</text>
+  <g fill="#514733" font-family="Georgia,serif" font-size="16"><text x="58" y="76">LOT 9</text><text x="170" y="226">RECORD ECHO</text><text x="620" y="392">12-A</text></g>
+  <rect x="20" y="18" width="330" height="34" fill="#2c2922" /><text x="34" y="41" fill="#f6e9c8" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#2c2922" /><text x="34" y="493" fill="#f6e9c8" font-family="monospace" font-size="14">ORIGINAL VECTOR SCENE • NOT A USGS MAP CROP • NO SOURCE POSITION REPRODUCED</text>
+</svg>

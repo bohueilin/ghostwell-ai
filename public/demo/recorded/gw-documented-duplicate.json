@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-documented-duplicate",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-documented-duplicate",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "The synthetic archive sheet contains a clear circular mark near the parcel boundary.",
+      "strength": "strong",
+      "confidence": 0.88,
+      "sourceIds": ["gw-documented-duplicate-historical"]
+    },
+    "aerial": {
+      "status": "complete",
+      "observation": "A maintained pad and access trace are visible in the synthetic scene; this does not establish undocumented status.",
+      "strength": "moderate",
+      "confidence": 0.78,
+      "sourceIds": ["gw-documented-duplicate-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": 50,
+      "recordsWithin100M": 1,
+      "recordsWithin500M": 2,
+      "coordinateQuality": "high",
+      "relationship": "POSSIBLE_DUPLICATE"
+    },
+    "skeptic": {
+      "verdict": "UNRESOLVED",
+      "strongestAlternative": "Already documented registry record",
+      "contradictoryEvidence": [
+        "A synthetic registry record falls inside the 100 meter duplicate band"
+      ],
+      "missingEvidence": ["Authoritative record reconciliation"],
+      "recommendedNextCheck": "Reconcile identifiers and source dates at the desk before any action",
+      "confidence": 0.9
+    },
+    "gate": {
+      "disposition": "DESK_REVIEW",
+      "safeSummary": "The deterministic resolver found a possible documented duplicate, so the case remains in desk review.",
+      "ruleIds": ["POSSIBLE_DUPLICATE_HOLD"]
+    }
+  }
+}

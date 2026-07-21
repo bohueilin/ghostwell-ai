@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Control Parcel 02 synthetic historical control</title>
+  <desc id="desc">An original historical-style control illustration with parcel lines and no well-like symbol. It is not documentary evidence.</desc>
+  <rect width="800" height="520" fill="#e6d8bb" />
+  <path d="M40 100h720M40 238h720M40 382h720M180 48v424M420 48v424M638 48v424" fill="none" stroke="#70644d" stroke-width="2" />
+  <path d="M0 338c114 18 190-22 290-7s168 63 260 37 162-6 250 42" fill="none" stroke="#978964" stroke-width="11" opacity=".46"/>
+  <g fill="#514733" font-family="Georgia,serif" font-size="17"><text x="68" y="88">CONTROL</text><text x="202" y="228">PARCEL 02</text><text x="660" y="372">NO MARK</text></g>
+  <g fill="none" stroke="#1d6259" stroke-width="2"><rect x="300" y="154" width="235" height="156"/><path d="M300 154l235 156M535 154L300 310"/></g>
+  <text x="324" y="337" fill="#1d6259" font-family="monospace" font-size="15">CONTROL REGION</text>
+  <rect x="20" y="18" width="330" height="34" fill="#2c2922" /><text x="34" y="41" fill="#f6e9c8" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#2c2922" /><text x="34" y="493" fill="#f6e9c8" font-family="monospace" font-size="14">ORIGINAL VECTOR CONTROL • NO CANDIDATE MARK • NOT DOCUMENTARY MAP EVIDENCE</text>
+</svg>

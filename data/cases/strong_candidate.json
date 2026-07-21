@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "gw-strong-candidate",
+  "archetype": "strong_candidate",
+  "title": "Ledger Gap 07",
+  "summary": "Synthetic workflow scenario with a strong archive mark, a plausible modern surface cue, and no documented registry record inside 500 meters.",
+  "publicLocation": {
+    "county": "Allegheny County",
+    "state": "Pennsylvania",
+    "country": "United States"
+  },
+  "provenance": [
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "Original project artwork; reusable with repository attribution.",
+      "assetType": "synthetic",
+      "provenanceLabel": "Synthetic demonstration",
+      "disclosure": "Original vector illustration created for workflow demonstration; not documentary evidence and not a real field site."
+    }
+  ],
+  "provenanceNotice": "All scene imagery is a Synthetic demonstration; no real field site is depicted.",
+  "expectedDisposition": "FIELD_VERIFICATION_RECOMMENDED",
+  "assets": [
+    {
+      "id": "gw-strong-candidate-historical",
+      "assetType": "historical_map",
+      "uri": "/demo/cases/gw-strong-candidate-historical.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic sepia parcel map with a prominent circular archive mark.",
+      "provenanceArtifactId": "asset-gw-strong-candidate-historical",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    },
+    {
+      "id": "gw-strong-candidate-aerial",
+      "assetType": "aerial",
+      "uri": "/demo/cases/gw-strong-candidate-aerial.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic aerial-style illustration with a small circular clearing.",
+      "provenanceArtifactId": "asset-gw-strong-candidate-aerial",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    }
+  ],
+  "recordedOutput": {
+    "path": "/demo/recorded/gw-strong-candidate.json",
+    "provenanceArtifactId": "recorded-gw-strong-candidate",
+    "provenanceLabel": "Recorded model output",
+    "sourceId": "ghostwell-recorded-fixtures"
+  },
+  "contextSourceIds": []
+}

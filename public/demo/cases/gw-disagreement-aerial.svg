@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Split Signal 15 synthetic aerial disagreement scene</title>
+  <desc id="desc">An original aerial-style illustration where a circular cue intersects a utility line. It is not documentary imagery.</desc>
+  <rect width="800" height="520" fill="#30473a" />
+  <path d="M0 0h382l-42 520H0z" fill="#465a3e"/><path d="M382 0h418v520H340z" fill="#364b38"/>
+  <path d="M30 412L770 96" stroke="#958463" stroke-width="16"/><path d="M30 412L770 96" stroke="#292f2d" stroke-dasharray="22 14" stroke-width="4"/>
+  <g fill="#252c2b"><circle cx="174" cy="350" r="10"/><circle cx="366" cy="268" r="10"/><circle cx="560" cy="186" r="10"/></g>
+  <ellipse cx="442" cy="236" rx="48" ry="38" fill="#847a58"/><ellipse cx="442" cy="236" rx="25" ry="18" fill="#3c503b"/>
+  <circle cx="442" cy="236" r="65" fill="none" stroke="#bd5b45" stroke-width="4"/><path d="M492 190l75-58" stroke="#bd5b45" stroke-width="2"/><text x="575" y="129" fill="#ffd7ce" font-family="monospace" font-size="15">UTILITY ALTERNATIVE</text>
+  <rect x="20" y="18" width="330" height="34" fill="#101a16" /><text x="34" y="41" fill="#d7efe7" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#101a16" /><text x="34" y="493" fill="#d7efe7" font-family="monospace" font-size="14">ORIGINAL VECTOR SCENE • UTILITY-FEATURE ALTERNATIVE • RGB CANNOT RESOLVE STATUS</text>
+</svg>

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-disagreement",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-disagreement",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "The offset synthetic archive mark is plausible but its alignment to the parcel is uncertain.",
+      "strength": "moderate",
+      "confidence": 0.71,
+      "sourceIds": ["gw-disagreement-historical"]
+    },
+    "aerial": {
+      "status": "complete",
+      "observation": "A circular cue intersects a linear utility trace, making an ordinary infrastructure explanation plausible.",
+      "strength": "moderate",
+      "confidence": 0.67,
+      "sourceIds": ["gw-disagreement-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": 300.2,
+      "recordsWithin100M": 0,
+      "recordsWithin500M": 1,
+      "coordinateQuality": "low",
+      "relationship": "AMBIGUOUS"
+    },
+    "skeptic": {
+      "verdict": "UNRESOLVED",
+      "strongestAlternative": "Utility junction or service feature",
+      "contradictoryEvidence": [
+        "Specialists favor different explanations",
+        "Resolver quality is low"
+      ],
+      "missingEvidence": [
+        "Better alignment control",
+        "Independent record review"
+      ],
+      "recommendedNextCheck": "Resolve map alignment and utility records at the desk",
+      "confidence": 0.79
+    },
+    "gate": {
+      "disposition": "DESK_REVIEW",
+      "safeSummary": "Specialist disagreement, low resolver quality, and a plausible utility alternative require desk review.",
+      "ruleIds": ["SPECIALIST_DISAGREEMENT", "REGISTRY_AMBIGUOUS"]
+    }
+  }
+}

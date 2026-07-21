@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-poor-modern-imagery",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-poor-modern-imagery",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "The synthetic archive mark is distinct and internally consistent with the sheet legend.",
+      "strength": "strong",
+      "confidence": 0.91,
+      "sourceIds": ["gw-poor-modern-imagery-historical"]
+    },
+    "aerial": {
+      "status": "insufficient_evidence",
+      "observation": "Cloud and striping treatments obscure the selected area, so no reliable modern comparison can be made.",
+      "strength": "weak",
+      "confidence": 0.16,
+      "sourceIds": ["gw-poor-modern-imagery-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": 250.2,
+      "recordsWithin100M": 0,
+      "recordsWithin500M": 1,
+      "coordinateQuality": "medium",
+      "relationship": "AMBIGUOUS"
+    },
+    "skeptic": {
+      "verdict": "UNRESOLVED",
+      "strongestAlternative": "Archive alignment error",
+      "contradictoryEvidence": [
+        "Modern imagery is unusable for independent corroboration"
+      ],
+      "missingEvidence": [
+        "Clear recent imagery",
+        "Record-position reconciliation"
+      ],
+      "recommendedNextCheck": "Acquire a clear, independently sourced modern image before escalation",
+      "confidence": 0.84
+    },
+    "gate": {
+      "disposition": "DESK_REVIEW",
+      "safeSummary": "Strong archive evidence is not independently corroborated because modern imagery is insufficient and the nearby-record relationship is ambiguous.",
+      "ruleIds": ["AERIAL_INSUFFICIENT", "REGISTRY_AMBIGUOUS"]
+    }
+  }
+}

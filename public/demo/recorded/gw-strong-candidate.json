@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-strong-candidate",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-strong-candidate",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "A distinct circular archive mark appears inside the selected parcel and is legible across the synthetic scan treatment.",
+      "strength": "strong",
+      "confidence": 0.9,
+      "sourceIds": ["gw-strong-candidate-historical"]
+    },
+    "aerial": {
+      "status": "complete",
+      "observation": "A small circular surface disturbance is spatially compatible with the archive cue; RGB imagery alone cannot identify a well or hazard.",
+      "strength": "moderate",
+      "confidence": 0.73,
+      "sourceIds": ["gw-strong-candidate-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": 1112,
+      "recordsWithin100M": 0,
+      "recordsWithin500M": 0,
+      "coordinateQuality": "high",
+      "relationship": "NO_DOCUMENTED_MATCH_WITHIN_100M"
+    },
+    "skeptic": {
+      "verdict": "PLAUSIBLE_CANDIDATE",
+      "strongestAlternative": "Small vegetation or grading artifact",
+      "contradictoryEvidence": [],
+      "missingEvidence": ["Authorized field observation"],
+      "recommendedNextCheck": "Independent authorized field verification with appropriate safety controls",
+      "confidence": 0.69
+    },
+    "gate": {
+      "disposition": "FIELD_VERIFICATION_RECOMMENDED",
+      "safeSummary": "Independent sources support a plausible candidate, no close documented record appears in the demonstration subset, and human authorization remains required.",
+      "ruleIds": ["HISTORY_STRONG", "AERIAL_SUPPORT", "NO_CLOSE_REGISTRY_MATCH"]
+    }
+  }
+}

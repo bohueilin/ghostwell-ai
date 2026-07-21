@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Tank Shadow 04 synthetic historical scene</title>
+  <desc id="desc">An original faded map illustration with an incomplete ambiguous mark. It is not documentary evidence.</desc>
+  <rect width="800" height="520" fill="#dfd3b8" />
+  <path d="M44 102h712M44 252h712M44 392h712M164 48v424M402 48v424M650 48v424" fill="none" stroke="#877b60" stroke-width="2" opacity=".63" />
+  <g opacity=".35" fill="#625843" font-family="Georgia,serif" font-size="17"><text x="74" y="91">TRACT 4</text><text x="426" y="242">FADED COPY</text><text x="674" y="382">SEC.</text></g>
+  <g transform="translate(510 300)" fill="none" stroke="#685b45" opacity=".44"><path d="M-22-12a27 27 0 1 1-7 23" stroke-width="7"/><path d="M-34 0h21M0-34v18" stroke-width="2"/></g>
+  <path d="M538 281l76-48" stroke="#9b4e3e" stroke-width="2"/><text x="620" y="231" fill="#9b4e3e" font-family="monospace" font-size="15">INCOMPLETE MARK</text>
+  <path d="M0 150l800 62M0 329l800-49" stroke="#f3ead6" stroke-width="20" opacity=".48"/>
+  <rect x="20" y="18" width="330" height="34" fill="#2c2922" /><text x="34" y="41" fill="#f6e9c8" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#2c2922" /><text x="34" y="493" fill="#f6e9c8" font-family="monospace" font-size="14">ORIGINAL VECTOR SCENE • DELIBERATELY WEAK ARCHIVE SIGNAL • NOT DOCUMENTARY EVIDENCE</text>
+</svg>

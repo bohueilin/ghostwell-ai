@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Ledger Gap 07 synthetic aerial scene</title>
+  <desc id="desc">An original aerial-style illustration with a small circular clearing. It is not satellite or aircraft imagery.</desc>
+  <rect width="800" height="520" fill="#273e35" />
+  <path d="M0 48L330 0l92 520L0 484z" fill="#385344" /><path d="M330 0h470v246L390 322z" fill="#4a5c3f" /><path d="M390 322l410-76v274H422z" fill="#304838" />
+  <path d="M94-20c66 116 90 196 74 274s-1 165 76 286" fill="none" stroke="#9a8b66" stroke-width="18" /><path d="M94-20c66 116 90 196 74 274s-1 165 76 286" fill="none" stroke="#d2c49e" stroke-dasharray="18 13" stroke-width="2" />
+  <g fill="#20332b" opacity=".8"><circle cx="522" cy="94" r="48"/><circle cx="675" cy="146" r="34"/><circle cx="603" cy="411" r="52"/><circle cx="309" cy="372" r="39"/></g>
+  <ellipse cx="478" cy="278" rx="38" ry="31" fill="#a89a70" /><ellipse cx="478" cy="278" rx="22" ry="17" fill="#4d6044" /><path d="M456 301l-62 72" stroke="#b9a67c" stroke-width="9" />
+  <g fill="none" stroke="#60a99b"><ellipse cx="478" cy="278" rx="54" ry="46" stroke-width="3"/><path d="M478 218v-18M478 338v18M410 278h-18M546 278h18" stroke-width="2"/></g>
+  <rect x="20" y="18" width="330" height="34" fill="#101a16" /><text x="34" y="41" fill="#d7efe7" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#101a16" /><text x="34" y="493" fill="#d7efe7" font-family="monospace" font-size="14">ORIGINAL VECTOR SCENE • NOT SATELLITE IMAGERY • RGB CANNOT ESTABLISH A WELL OR HAZARD</text>
+</svg>

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-20",
+  "allowedLabels": [
+    "Real public source",
+    "Curated derivative",
+    "Synthetic demonstration",
+    "Recorded model output"
+  ],
+  "sources": [
+    {
+      "sourceId": "usgs-dow-2022",
+      "sourceName": "United States Documented Unplugged Orphaned Oil and Gas Well Dataset",
+      "sourceUrl": "https://doi.org/10.5066/P91PJETI",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "USGS data release marked CC0 1.0 Universal; credit Grove and Merrill (2022), U.S. Geological Survey.",
+      "transformationNote": "Used only for registry vocabulary and documented-record context. No source row or source coordinate is reproduced; no dataset file was downloaded.",
+      "label": "Real public source",
+      "assetType": "registry"
+    },
+    {
+      "sourceId": "usgs-dow-viewer",
+      "sourceName": "USGS DOW Dataset Viewer",
+      "sourceUrl": "https://www.usgs.gov/tools/united-states-documented-unplugged-orphaned-oil-and-gas-well-dataset-viewer",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "Official USGS page used as factual context; no viewer imagery or downloadable data is redistributed.",
+      "transformationNote": "The page supports the statement that the release compiles documented unplugged orphaned-well records. GhostWell uses no site-level viewer content.",
+      "label": "Real public source",
+      "assetType": "registry"
+    },
+    {
+      "sourceId": "usgs-public-domain-policy",
+      "sourceName": "USGS copyright and attribution FAQ",
+      "sourceUrl": "https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "Official USGS policy says USGS-authored data and information are generally U.S. public-domain works and requests source acknowledgment; third-party items require separate review.",
+      "transformationNote": "Used only to document the general usage policy. The data release's explicit CC0 rights statement remains the controlling note for the DOW source.",
+      "label": "Real public source",
+      "assetType": "synthetic"
+    },
+    {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "sourceUrl": "https://doi.org/10.5066/P91PJETI",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "Original GhostWell demonstration fixture informed by the CC0 USGS DOW field vocabulary; it is not a source-data extract.",
+      "transformationNote": "Identifiers and server-only positions are invented or shifted for threshold testing. No source record, identifier, or position is reproduced. Public JSON exposes only county/state regions.",
+      "label": "Curated derivative",
+      "assetType": "registry"
+    },
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "Original project SVG artwork; reusable with repository attribution.",
+      "transformationNote": "Authored from geometric primitives for this demonstration. Each image visibly states that it is synthetic and not field evidence; no real map or aerial crop is incorporated.",
+      "label": "Synthetic demonstration",
+      "assetType": "synthetic"
+    },
+    {
+      "sourceId": "ghostwell-recorded-fixtures",
+      "sourceName": "GhostWell deterministic recorded investigation fixtures",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/recorded",
+      "accessDate": "2026-07-20",
+      "licenseOrUsageNote": "Original project fixture data; reusable with repository attribution.",
+      "transformationNote": "Manually authored structured outputs for deterministic replay. They contain concise observations and policy summaries only, no private chain of thought, and are not live model responses.",
+      "label": "Recorded model output",
+      "assetType": "synthetic"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifactId": "asset-gw-strong-candidate-historical",
+      "path": "/demo/cases/gw-strong-candidate-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Historical-style evidence scene for the strong candidate case.",
+      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-strong-candidate-aerial",
+      "path": "/demo/cases/gw-strong-candidate-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Aerial-style evidence scene for the strong candidate case.",
+      "transformationNote": "Original vector illustration; not derived from satellite or aircraft imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "asset-gw-documented-duplicate-historical",
+      "path": "/demo/cases/gw-documented-duplicate-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Historical-style evidence scene for the documented duplicate case.",
+      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-documented-duplicate-aerial",
+      "path": "/demo/cases/gw-documented-duplicate-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Aerial-style evidence scene for the documented duplicate case.",
+      "transformationNote": "Original vector illustration; not derived from satellite or aircraft imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "asset-gw-aerial-confounder-historical",
+      "path": "/demo/cases/gw-aerial-confounder-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Weak historical-style evidence scene for the aerial confounder case.",
+      "transformationNote": "Original vector illustration with deliberate scan degradation; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-aerial-confounder-aerial",
+      "path": "/demo/cases/gw-aerial-confounder-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Aerial-style non-well confounder scene.",
+      "transformationNote": "Original vector illustration of an ordinary circular feature; not documentary imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "asset-gw-poor-modern-imagery-historical",
+      "path": "/demo/cases/gw-poor-modern-imagery-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Historical-style evidence scene for the poor modern imagery case.",
+      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-poor-modern-imagery-aerial",
+      "path": "/demo/cases/gw-poor-modern-imagery-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Deliberately obscured aerial-style scene for insufficient-evidence handling.",
+      "transformationNote": "Original vector illustration with synthetic cloud and striping overlays; not documentary imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "asset-gw-negative-control-historical",
+      "path": "/demo/cases/gw-negative-control-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Historical-style negative control without a candidate mark.",
+      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-negative-control-aerial",
+      "path": "/demo/cases/gw-negative-control-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Aerial-style negative control with ordinary field texture.",
+      "transformationNote": "Original vector illustration; not documentary imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "asset-gw-disagreement-historical",
+      "path": "/demo/cases/gw-disagreement-historical.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Historical-style evidence scene with an uncertain alignment cue.",
+      "transformationNote": "Original vector illustration; not derived from a documentary map.",
+      "assetType": "historical_map"
+    },
+    {
+      "artifactId": "asset-gw-disagreement-aerial",
+      "path": "/demo/cases/gw-disagreement-aerial.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Aerial-style evidence scene with a utility-feature alternative.",
+      "transformationNote": "Original vector illustration; not documentary imagery.",
+      "assetType": "aerial"
+    },
+    {
+      "artifactId": "recorded-gw-strong-candidate",
+      "path": "/demo/recorded/gw-strong-candidate.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the strong candidate case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "recorded-gw-documented-duplicate",
+      "path": "/demo/recorded/gw-documented-duplicate.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the documented duplicate case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "recorded-gw-aerial-confounder",
+      "path": "/demo/recorded/gw-aerial-confounder.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the aerial confounder case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "recorded-gw-poor-modern-imagery",
+      "path": "/demo/recorded/gw-poor-modern-imagery.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the poor modern imagery case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "recorded-gw-negative-control",
+      "path": "/demo/recorded/gw-negative-control.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the negative control case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "recorded-gw-disagreement",
+      "path": "/demo/recorded/gw-disagreement.json",
+      "sourceId": "ghostwell-recorded-fixtures",
+      "label": "Recorded model output",
+      "description": "Deterministic recorded output for the disagreement case.",
+      "transformationNote": "Manually authored safe structured fixture; no private reasoning.",
+      "assetType": "synthetic"
+    },
+    {
+      "artifactId": "registry-sanitized-index",
+      "path": "data/registry/records.json",
+      "sourceId": "ghostwell-curated-registry",
+      "label": "Curated derivative",
+      "description": "Public-safe registry index with generalized regions and relationship fixtures.",
+      "transformationNote": "All identifiers and threshold scenarios are synthetic; resolver positions remain server-only.",
+      "assetType": "registry"
+    },
+    {
+      "artifactId": "reference-gw-strong-candidate-mask",
+      "path": "data/reference/gw-strong-candidate-mask.svg",
+      "sourceId": "ghostwell-synthetic-assets",
+      "label": "Synthetic demonstration",
+      "description": "Hidden binary mask for evaluation-plumbing tests.",
+      "transformationNote": "Original synthetic geometry; not model-visible and not tied to a real site.",
+      "assetType": "synthetic"
+    }
+  ]
+}

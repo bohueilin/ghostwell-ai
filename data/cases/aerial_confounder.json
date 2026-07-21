@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "gw-aerial-confounder",
+  "archetype": "aerial_confounder",
+  "title": "Tank Shadow 04",
+  "summary": "Synthetic negative scenario where weak archive evidence is outweighed by an aerial feature designed to resemble a stock pond or utility tank.",
+  "publicLocation": {
+    "county": "Osage County",
+    "state": "Oklahoma",
+    "country": "United States"
+  },
+  "provenance": [
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "Original project artwork; reusable with repository attribution.",
+      "assetType": "synthetic",
+      "provenanceLabel": "Synthetic demonstration",
+      "disclosure": "Original vector illustration created for workflow demonstration; not documentary evidence and not a real field site."
+    }
+  ],
+  "provenanceNotice": "All scene imagery is a Synthetic demonstration; no real field site is depicted.",
+  "expectedDisposition": "REJECTED",
+  "assets": [
+    {
+      "id": "gw-aerial-confounder-historical",
+      "assetType": "historical_map",
+      "uri": "/demo/cases/gw-aerial-confounder-historical.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic faded map with an incomplete mark and low archive legibility.",
+      "provenanceArtifactId": "asset-gw-aerial-confounder-historical",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    },
+    {
+      "id": "gw-aerial-confounder-aerial",
+      "assetType": "aerial",
+      "uri": "/demo/cases/gw-aerial-confounder-aerial.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic aerial-style illustration of a circular water or utility feature.",
+      "provenanceArtifactId": "asset-gw-aerial-confounder-aerial",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    }
+  ],
+  "recordedOutput": {
+    "path": "/demo/recorded/gw-aerial-confounder.json",
+    "provenanceArtifactId": "recorded-gw-aerial-confounder",
+    "provenanceLabel": "Recorded model output",
+    "sourceId": "ghostwell-recorded-fixtures"
+  },
+  "contextSourceIds": []
+}

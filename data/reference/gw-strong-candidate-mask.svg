@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic hidden reference mask</title>
+  <desc id="desc">A synthetic binary ellipse mask for evaluation plumbing; it does not describe a real location.</desc>
+  <rect width="800" height="520" fill="#000" />
+  <ellipse cx="478" cy="278" rx="34" ry="27" fill="#fff" />
+  <text x="24" y="496" fill="#999" font-family="monospace" font-size="14">SYNTHETIC REFERENCE • NOT MODEL-VISIBLE • NOT A REAL SITE</text>
+</svg>

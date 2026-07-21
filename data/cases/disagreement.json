@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "gw-disagreement",
+  "archetype": "disagreement",
+  "title": "Split Signal 15",
+  "summary": "Synthetic disagreement scenario where the archive specialist sees a plausible mark while the aerial specialist favors a utility-feature alternative.",
+  "publicLocation": {
+    "county": "Campbell County",
+    "state": "Wyoming",
+    "country": "United States"
+  },
+  "provenance": [
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "Original project artwork; reusable with repository attribution.",
+      "assetType": "synthetic",
+      "provenanceLabel": "Synthetic demonstration",
+      "disclosure": "Original vector illustration created for workflow demonstration; not documentary evidence and not a real field site."
+    }
+  ],
+  "provenanceNotice": "All scene imagery is a Synthetic demonstration; no real field site is depicted.",
+  "expectedDisposition": "DESK_REVIEW",
+  "assets": [
+    {
+      "id": "gw-disagreement-historical",
+      "assetType": "historical_map",
+      "uri": "/demo/cases/gw-disagreement-historical.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic historical-style map with an offset circular annotation.",
+      "provenanceArtifactId": "asset-gw-disagreement-historical",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    },
+    {
+      "id": "gw-disagreement-aerial",
+      "assetType": "aerial",
+      "uri": "/demo/cases/gw-disagreement-aerial.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic aerial-style illustration with a circular cue intersected by a utility line.",
+      "provenanceArtifactId": "asset-gw-disagreement-aerial",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    }
+  ],
+  "recordedOutput": {
+    "path": "/demo/recorded/gw-disagreement.json",
+    "provenanceArtifactId": "recorded-gw-disagreement",
+    "provenanceLabel": "Recorded model output",
+    "sourceId": "ghostwell-recorded-fixtures"
+  },
+  "contextSourceIds": []
+}

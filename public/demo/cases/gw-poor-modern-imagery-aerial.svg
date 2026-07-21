@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Cloud Deck 09 synthetic obscured aerial scene</title>
+  <desc id="desc">An original aerial-style illustration deliberately obscured by synthetic cloud and striping. It is not documentary imagery.</desc>
+  <rect width="800" height="520" fill="#31483a" />
+  <path d="M0 0h360l84 520H0z" fill="#4a5c3f"/><path d="M360 0h440v520H444z" fill="#2b4035"/>
+  <path d="M100 0l58 520M288 0l58 520M476 0l58 520M664 0l58 520" stroke="#d8ded7" stroke-width="44" opacity=".32"/>
+  <g fill="#d8ded7" opacity=".72"><ellipse cx="448" cy="225" rx="154" ry="78"/><ellipse cx="548" cy="282" rx="166" ry="92"/><ellipse cx="339" cy="290" rx="142" ry="76"/></g>
+  <rect x="246" y="170" width="384" height="206" fill="none" stroke="#d99a45" stroke-dasharray="12 10" stroke-width="4"/>
+  <text x="302" y="399" fill="#ffe2b7" font-family="monospace" font-size="18">IMAGE QUALITY INSUFFICIENT</text>
+  <rect x="20" y="18" width="330" height="34" fill="#101a16" /><text x="34" y="41" fill="#d7efe7" font-family="monospace" font-size="16">SYNTHETIC DEMONSTRATION</text>
+  <rect x="20" y="474" width="760" height="28" fill="#101a16" /><text x="34" y="493" fill="#d7efe7" font-family="monospace" font-size="14">ORIGINAL VECTOR SCENE • SYNTHETIC CLOUD/STRIPING • NO RELIABLE MODERN COMPARISON</text>
+</svg>

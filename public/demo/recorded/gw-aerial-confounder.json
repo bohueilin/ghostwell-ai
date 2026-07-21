@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-aerial-confounder",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-aerial-confounder",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "The faded synthetic archive mark is incomplete and cannot be distinguished reliably from a print artifact.",
+      "strength": "weak",
+      "confidence": 0.38,
+      "sourceIds": ["gw-aerial-confounder-historical"]
+    },
+    "aerial": {
+      "status": "complete",
+      "observation": "The circular feature has a bright rim and dark center consistent with a stock pond or utility tank alternative.",
+      "strength": "strong",
+      "confidence": 0.87,
+      "sourceIds": ["gw-aerial-confounder-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": null,
+      "recordsWithin100M": 0,
+      "recordsWithin500M": 0,
+      "coordinateQuality": "medium",
+      "relationship": "NO_DATA"
+    },
+    "skeptic": {
+      "verdict": "LIKELY_FALSE_POSITIVE",
+      "strongestAlternative": "Stock pond or utility tank",
+      "contradictoryEvidence": [
+        "Aerial morphology supports a common non-well feature"
+      ],
+      "missingEvidence": ["Higher-quality archive scan"],
+      "recommendedNextCheck": "Retain only if a materially better archive source becomes available",
+      "confidence": 0.88
+    },
+    "gate": {
+      "disposition": "REJECTED",
+      "safeSummary": "Weak historical evidence and a strong ordinary-feature alternative do not support escalation.",
+      "ruleIds": ["HISTORY_WEAK", "CONFOUNDER_STRONG"]
+    }
+  }
+}

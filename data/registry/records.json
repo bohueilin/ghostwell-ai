@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-07-20",
+  "provenanceLabel": "Curated derivative",
+  "sourceId": "ghostwell-curated-registry",
+  "contextSourceId": "usgs-dow-2022",
+  "positionPolicy": "Synthetic shifted positions are stored only in src/data/server/registry-records.server.ts and are never serialized.",
+  "records": [
+    {
+      "id": "GW-REG-PA-001",
+      "caseId": "gw-strong-candidate",
+      "publicRegion": "Allegheny County, Pennsylvania",
+      "relationshipFixture": "beyond_500m"
+    },
+    {
+      "id": "GW-REG-OH-001",
+      "caseId": "gw-documented-duplicate",
+      "publicRegion": "Noble County, Ohio",
+      "relationshipFixture": "within_100m"
+    },
+    {
+      "id": "GW-REG-OH-002",
+      "caseId": "gw-documented-duplicate",
+      "publicRegion": "Noble County, Ohio",
+      "relationshipFixture": "between_100m_and_500m"
+    },
+    {
+      "id": "GW-REG-CA-001",
+      "caseId": "gw-poor-modern-imagery",
+      "publicRegion": "Kern County, California",
+      "relationshipFixture": "between_100m_and_500m"
+    },
+    {
+      "id": "GW-REG-NE-001",
+      "caseId": "gw-negative-control",
+      "publicRegion": "Kimball County, Nebraska",
+      "relationshipFixture": "beyond_500m"
+    },
+    {
+      "id": "GW-REG-WY-001",
+      "caseId": "gw-disagreement",
+      "publicRegion": "Campbell County, Wyoming",
+      "relationshipFixture": "between_100m_and_500m"
+    }
+  ]
+}

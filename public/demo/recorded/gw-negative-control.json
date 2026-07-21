@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "caseId": "gw-negative-control",
+  "mode": "recorded",
+  "provenanceLabel": "Recorded model output",
+  "provenanceArtifactId": "recorded-gw-negative-control",
+  "outputs": {
+    "map": {
+      "status": "complete",
+      "observation": "No well-like mark appears in the synthetic control parcel; visible marks follow labels and parcel geometry.",
+      "strength": "weak",
+      "confidence": 0.96,
+      "sourceIds": ["gw-negative-control-historical"]
+    },
+    "aerial": {
+      "status": "complete",
+      "observation": "The synthetic scene contains ordinary field boundaries and drainage texture without a corroborating focal cue.",
+      "strength": "weak",
+      "confidence": 0.94,
+      "sourceIds": ["gw-negative-control-aerial"]
+    },
+    "registry": {
+      "sourceId": "ghostwell-curated-registry",
+      "sourceName": "GhostWell shifted USGS DOW demonstration subset",
+      "snapshotDate": "2026-07-20",
+      "nearestRecordDistanceM": 1112,
+      "recordsWithin100M": 0,
+      "recordsWithin500M": 0,
+      "coordinateQuality": "high",
+      "relationship": "NO_DOCUMENTED_MATCH_WITHIN_100M"
+    },
+    "skeptic": {
+      "verdict": "LIKELY_FALSE_POSITIVE",
+      "strongestAlternative": "Ordinary cartographic and terrain texture",
+      "contradictoryEvidence": [
+        "Neither evidence source contains a credible focal cue"
+      ],
+      "missingEvidence": [],
+      "recommendedNextCheck": "Use as a control for false-positive monitoring",
+      "confidence": 0.95
+    },
+    "gate": {
+      "disposition": "REJECTED",
+      "safeSummary": "The control case lacks independent evidence of a plausible candidate.",
+      "ruleIds": ["NO_HISTORY_SIGNAL", "NO_AERIAL_SIGNAL"]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "gw-documented-duplicate",
+  "archetype": "documented_duplicate",
+  "title": "Record Echo 12",
+  "summary": "Generalized demonstration of an archive cue that resolves to a nearby documented-record pattern and remains in desk review.",
+  "publicLocation": {
+    "county": "Noble County",
+    "state": "Ohio",
+    "country": "United States"
+  },
+  "provenance": [
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "Original project artwork; reusable with repository attribution.",
+      "assetType": "synthetic",
+      "provenanceLabel": "Synthetic demonstration",
+      "disclosure": "Original vector illustration created for workflow demonstration; not documentary evidence and not a real field site."
+    },
+    {
+      "sourceId": "usgs-dow-2022",
+      "sourceName": "United States Documented Unplugged Orphaned Oil and Gas Well Dataset",
+      "sourceUrl": "https://doi.org/10.5066/P91PJETI",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "USGS data release marked CC0 1.0 Universal; credited to Grove and Merrill (2022).",
+      "assetType": "registry",
+      "provenanceLabel": "Real public source"
+    }
+  ],
+  "provenanceNotice": "Imagery, identifiers, and resolver positions are demonstration data; the USGS DOW release supplies dataset context only.",
+  "expectedDisposition": "DESK_REVIEW",
+  "assets": [
+    {
+      "id": "gw-documented-duplicate-historical",
+      "assetType": "historical_map",
+      "uri": "/demo/cases/gw-documented-duplicate-historical.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic historical-style map with an archive symbol near a parcel edge.",
+      "provenanceArtifactId": "asset-gw-documented-duplicate-historical",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    },
+    {
+      "id": "gw-documented-duplicate-aerial",
+      "assetType": "aerial",
+      "uri": "/demo/cases/gw-documented-duplicate-aerial.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic aerial-style illustration of a maintained pad and access trace.",
+      "provenanceArtifactId": "asset-gw-documented-duplicate-aerial",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    }
+  ],
+  "recordedOutput": {
+    "path": "/demo/recorded/gw-documented-duplicate.json",
+    "provenanceArtifactId": "recorded-gw-documented-duplicate",
+    "provenanceLabel": "Recorded model output",
+    "sourceId": "ghostwell-recorded-fixtures"
+  },
+  "contextSourceIds": ["usgs-dow-2022", "usgs-dow-viewer"]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "gw-negative-control",
+  "archetype": "negative_control",
+  "title": "Control Parcel 02",
+  "summary": "Synthetic control scenario with no well-like archive symbol and ordinary modern land patterns.",
+  "publicLocation": {
+    "county": "Kimball County",
+    "state": "Nebraska",
+    "country": "United States"
+  },
+  "provenance": [
+    {
+      "sourceId": "ghostwell-synthetic-assets",
+      "sourceName": "GhostWell original synthetic evidence scenes",
+      "sourceUrl": "https://github.com/bohueilin/ghostwell-ai/tree/main/public/demo/cases",
+      "acquisitionDate": "2026-07-20",
+      "accessedAt": "2026-07-20",
+      "licenseOrUsageNote": "Original project artwork; reusable with repository attribution.",
+      "assetType": "synthetic",
+      "provenanceLabel": "Synthetic demonstration",
+      "disclosure": "Original vector illustration created for workflow demonstration; not documentary evidence and not a real field site."
+    }
+  ],
+  "provenanceNotice": "All scene imagery is a Synthetic demonstration; no real field site is depicted.",
+  "expectedDisposition": "REJECTED",
+  "assets": [
+    {
+      "id": "gw-negative-control-historical",
+      "assetType": "historical_map",
+      "uri": "/demo/cases/gw-negative-control-historical.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic historical-style control map containing parcel lines and no well symbol.",
+      "provenanceArtifactId": "asset-gw-negative-control-historical",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    },
+    {
+      "id": "gw-negative-control-aerial",
+      "assetType": "aerial",
+      "uri": "/demo/cases/gw-negative-control-aerial.svg",
+      "mediaType": "image/svg+xml",
+      "altText": "Synthetic aerial-style control illustration with ordinary field boundaries.",
+      "provenanceArtifactId": "asset-gw-negative-control-aerial",
+      "provenanceLabel": "Synthetic demonstration",
+      "sourceId": "ghostwell-synthetic-assets"
+    }
+  ],
+  "recordedOutput": {
+    "path": "/demo/recorded/gw-negative-control.json",
+    "provenanceArtifactId": "recorded-gw-negative-control",
+    "provenanceLabel": "Recorded model output",
+    "sourceId": "ghostwell-recorded-fixtures"
+  },
+  "contextSourceIds": []
+}
