@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { EvidenceLens } from "@/components/evidence/EvidenceLens";
 import { HumanAuthorization } from "@/components/investigation/HumanAuthorization";
@@ -133,7 +134,13 @@ export function PresentationController() {
     <main className="presentation-shell">
       <header className="presentation-topline">
         <div className="presentation-brand">
-          <span className="presentation-registration" aria-hidden="true" />
+          <Image
+            className="presentation-registration"
+            src="/visuals/ghostwell-registration-mark.svg"
+            width={40}
+            height={40}
+            alt=""
+          />
           <b>GHOSTWELL AI</b>
         </div>
         <ModeBadge mode="recorded" detailed={showDetails} />

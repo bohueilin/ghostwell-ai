@@ -893,11 +893,17 @@ svg {
 
 .hero-lens {
   position: relative;
+  display: grid;
   min-width: 0;
 }
 
-.hero-lens::before,
-.hero-lens::after {
+.hero-lens__frame {
+  position: relative;
+  min-width: 0;
+}
+
+.hero-lens__frame::before,
+.hero-lens__frame::after {
   position: absolute;
   z-index: 5;
   width: 20px;
@@ -907,14 +913,14 @@ svg {
   pointer-events: none;
 }
 
-.hero-lens::before {
+.hero-lens__frame::before {
   top: -9px;
   left: -9px;
   border-top: 2px solid;
   border-left: 2px solid;
 }
 
-.hero-lens::after {
+.hero-lens__frame::after {
   right: -9px;
   bottom: -9px;
   border-right: 2px solid;
@@ -922,13 +928,14 @@ svg {
 }
 
 .hero-case-note {
-  position: absolute;
+  position: relative;
   z-index: 8;
-  right: 4%;
-  bottom: -24px;
   display: grid;
+  width: min(100%, 360px);
   min-width: 228px;
+  margin-top: 10px;
   padding: 12px 15px;
+  justify-self: end;
   background: var(--limestone-50);
   border: 1px solid var(--hairline-light);
   border-radius: var(--radius-field);
@@ -951,6 +958,10 @@ svg {
 }
 .hero-case-note small {
   color: #69645a;
+}
+
+.mobile-lens-guide {
+  display: none;
 }
 
 .territory-section,
@@ -2111,7 +2122,22 @@ svg {
   font-size: 0.59rem;
 }
 .agent-finding.is-pending {
-  opacity: 0.46;
+  opacity: 1;
+}
+
+.agent-finding.is-pending h3 {
+  color: #ddd8ce;
+}
+
+.agent-finding.is-pending header p,
+.agent-finding.is-pending header > b {
+  color: #7bd4c4;
+}
+
+.agent-finding.is-pending .finding-pending {
+  padding: 7px 9px;
+  color: #aeb8b4;
+  border-left: 2px solid var(--slate-600);
 }
 
 .skeptic-finding {
@@ -2168,7 +2194,7 @@ svg {
   font-size: 0.6rem;
 }
 .skeptic-finding.is-pending {
-  opacity: 0.38;
+  opacity: 0.72;
 }
 .skeptic-locked {
   color: #c39588;
@@ -2226,6 +2252,7 @@ svg {
 }
 .control-primary,
 .control-secondary,
+.control-tertiary,
 .authorization-control {
   display: inline-flex;
   min-height: 44px;
@@ -2240,6 +2267,7 @@ svg {
 .control-primary {
   background: var(--limestone-100);
   color: var(--ink-on-paper);
+  border: 1px solid var(--limestone-100);
 }
 .control-secondary {
   background: transparent;
@@ -2249,6 +2277,45 @@ svg {
 .control-secondary:disabled {
   cursor: not-allowed;
   opacity: 0.36;
+}
+
+.control-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.control-tertiary {
+  background: transparent;
+  color: var(--fog);
+  border: 1px solid transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--slate-600);
+  text-underline-offset: 4px;
+}
+
+.control-tertiary:disabled {
+  cursor: not-allowed;
+  opacity: 0.28;
+  text-decoration: none;
+}
+
+.decision-boundary {
+  display: flex;
+  min-height: 118px;
+  margin: 0 18px;
+  align-items: center;
+  gap: 14px;
+  color: var(--fog);
+  font-family: var(--font-evidence), monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.decision-boundary i {
+  height: 1px;
+  background: var(--hairline-dark);
+  flex: 1;
 }
 
 .decision-sequence {
@@ -3848,42 +3915,10 @@ svg {
   letter-spacing: 0.08em;
 }
 .presentation-registration {
-  position: relative;
   display: block;
-  width: 30px;
-  height: 30px;
-  border: 2px solid var(--limestone-100);
-  border-radius: var(--radius-field);
-  clip-path: polygon(
-    0 0,
-    40% 0,
-    40% 8%,
-    8% 8%,
-    8% 40%,
-    0 40%,
-    0 0,
-    100% 0,
-    100% 40%,
-    92% 40%,
-    92% 8%,
-    60% 8%,
-    60% 0,
-    100% 0,
-    100% 100%,
-    60% 100%,
-    60% 92%,
-    92% 92%,
-    92% 60%,
-    100% 60%,
-    100% 100%,
-    0 100%,
-    0 60%,
-    8% 60%,
-    8% 92%,
-    40% 92%,
-    40% 100%,
-    0 100%
-  );
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 .presentation-topline > span {
   justify-self: end;
@@ -3947,6 +3982,22 @@ svg {
 .presentation-visual > * {
   width: 100%;
   height: 100%;
+}
+
+.presentation-visual .lens-source b {
+  font-size: 18px;
+}
+
+.presentation-visual .lens-source small {
+  font-size: 12px;
+}
+
+.presentation-visual .lens-footnote {
+  font-size: 13px;
+}
+
+.presentation-topline > span {
+  font-size: 12px;
 }
 .presentation-visual .policy-ledger {
   display: grid;
@@ -4385,7 +4436,7 @@ kbd {
     padding-top: 15px;
     padding-bottom: 20px;
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(175px, 240px);
+    grid-template-rows: auto auto;
     align-content: start;
     gap: 14px;
   }
@@ -4432,17 +4483,20 @@ kbd {
     min-height: 0;
     align-self: start;
   }
-  .hero-lens .evidence-lens {
+  .hero-lens__frame {
+    height: clamp(175px, 46vw, 205px);
+  }
+  .hero-lens__frame .evidence-lens {
     height: 100%;
     min-height: 175px;
-    max-height: 240px;
+    max-height: 205px;
     aspect-ratio: auto;
   }
   .hero-case-note {
     display: none;
   }
-  .hero-lens::before,
-  .hero-lens::after {
+  .hero-lens__frame::before,
+  .hero-lens__frame::after {
     width: 14px;
     height: 14px;
   }
@@ -4462,7 +4516,38 @@ kbd {
     top: 47%;
   }
   .hero-lens .lens-footnote {
-    font-size: 0.39rem;
+    display: none;
+  }
+  .mobile-lens-guide {
+    display: grid;
+    margin: 8px 0 0;
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--hairline-light);
+    list-style: none;
+  }
+  .mobile-lens-guide li {
+    display: flex;
+    min-height: 32px;
+    padding: 7px 8px;
+    align-items: center;
+    color: #3f3c35;
+    border-right: 1px solid var(--hairline-light);
+    border-bottom: 1px solid var(--hairline-light);
+    font-family: var(--font-evidence), monospace;
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mobile-lens-guide li:nth-child(2n) {
+    border-right: 0;
+  }
+  .mobile-lens-guide li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .mobile-lens-guide li:last-child {
+    color: #6b4c0f;
   }
 
   .territory-section,
@@ -4750,6 +4835,10 @@ kbd {
   }
   .run-controls .control-primary {
     grid-column: 1 / -1;
+  }
+  .decision-boundary {
+    min-height: 72px;
+    margin: 0 12px;
   }
   .decision-sequence {
     margin: 0 12px;

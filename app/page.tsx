@@ -54,12 +54,23 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-lens">
-            <EvidenceLens variant="hero" stage="gate" />
+            <div className="hero-lens__frame">
+              <EvidenceLens variant="hero" stage="gate" />
+            </div>
             <div className="hero-case-note">
               <span>FEATURED CASE / GW-041</span>
               <b>Monroe County, Ohio</b>
               <small>Synthetic demonstration · public view generalized</small>
             </div>
+            <ol
+              className="mobile-lens-guide"
+              aria-label="Mobile evidence sequence"
+            >
+              <li>Historical map</li>
+              <li>Current aerial</li>
+              <li>Public registry</li>
+              <li>Perception ≠ permission</li>
+            </ol>
           </div>
         </div>
       </section>

@@ -360,7 +360,7 @@ export function InvestigationWorkspace() {
         </div>
         <div className="run-controls">
           <button
-            className="control-secondary"
+            className="control-primary"
             type="button"
             onClick={() => setIsRunning((current) => !current)}
             disabled={
@@ -374,10 +374,14 @@ export function InvestigationWorkspace() {
                 : "Resume replay"}
           </button>
           <button
-            className="control-secondary"
+            className="control-tertiary"
             type="button"
             onClick={nextStage}
-            disabled={stage === "dossier" || (stage === "gate" && !approved)}
+            disabled={
+              (!isRunning && stage === "sources") ||
+              stage === "dossier" ||
+              (stage === "gate" && !approved)
+            }
           >
             Next stage
           </button>
@@ -389,6 +393,10 @@ export function InvestigationWorkspace() {
         </div>
       </section>
 
+      <div className="decision-boundary" aria-hidden="true">
+        <span>Decision surfaces follow validated evidence</span>
+        <i />
+      </div>
       <div className="decision-sequence">
         <PolicyLedger stage={stage} />
         <HumanAuthorization

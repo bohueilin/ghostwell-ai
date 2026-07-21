@@ -27,7 +27,7 @@ export function AgentRail({ stage }: AgentRailProps) {
     <aside className="agent-rail" aria-label="Structured specialist outputs">
       <div className="rail-heading">
         <span>REASONING BOUNDARIES</span>
-        <b>{specialistsVisible ? "VALIDATED" : "WAITING"}</b>
+        <b>{specialistsVisible ? "VALIDATED" : "QUEUED — RUN NOT STARTED"}</b>
       </div>
 
       <div className="specialist-stack">
@@ -87,7 +87,7 @@ export function AgentRail({ stage }: AgentRailProps) {
           </div>
         ) : (
           <p className="skeptic-locked">
-            Locked until all specialist outputs validate.
+            QUEUED — locked until all specialist outputs validate.
           </p>
         )}
       </article>
