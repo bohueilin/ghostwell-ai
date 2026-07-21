@@ -188,6 +188,77 @@ test("presentation exposes eight descriptive chapters and complete transport con
   ).toBeVisible();
 });
 
+test("tour transport edges never wrap or rewind completion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+
+  const time = page.getByTestId("presentation-time");
+  const progress = page.getByRole("progressbar", {
+    name: "90-second tour progress",
+  });
+  const back = page.getByRole("button", { name: "Back one chapter" });
+  const next = page.getByRole("button", { name: "Next chapter" });
+
+  await back.click();
+  await expect(time).toHaveText("00:00 / 01:30");
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "The forgotten record",
+  );
+
+  await page.getByRole("button", { name: /Trace and outcome/i }).click();
+  await expect(time).toHaveText("01:16 / 01:30");
+  await expect(next).toBeEnabled();
+
+  await next.click();
+  await expect(time).toHaveText("01:30 / 01:30");
+  await expect(progress).toHaveAttribute("value", "90000");
+  await expect(next).toBeDisabled();
+
+  await page.locator("main").focus();
+  await page.keyboard.press("n");
+  await expect(progress).toHaveAttribute("value", "90000");
+
+  await page.getByRole("button", { name: "Restart tour" }).click();
+  await expect(time).toHaveText("00:00 / 01:30");
+  await expect(next).toBeEnabled();
+});
+
+test("completion reveals only safe governed closing actions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+
+  await expect(
+    page.getByRole("link", { name: "View a worked case" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Start a governed investigation" }),
+  ).toHaveCount(0);
+
+  await page.getByRole("button", { name: /Trace and outcome/i }).click();
+  await page.getByRole("button", { name: "Next chapter" }).click();
+
+  await expect(
+    page.getByRole("link", { name: "View a worked case" }),
+  ).toHaveAttribute("href", "/case/gw-strong-candidate");
+  await expect(
+    page.getByRole("link", { name: "Start a governed investigation" }),
+  ).toHaveAttribute("href", "/investigate");
+
+  const closingActions = page.locator(".presentation-closing-actions");
+  await expect(closingActions).toContainText("Authorization remains pending");
+  await expect(closingActions).not.toContainText("Approval recorded");
+  await expect(closingActions).not.toContainText("Mission created");
+
+  await page.getByRole("button", { name: "Restart tour" }).click();
+  await expect(closingActions).toHaveCount(0);
+});
+
 test("manual selection pauses and pause-resume retains intra-chapter elapsed time", async ({
   page,
 }) => {
@@ -307,6 +378,55 @@ test("public presentation keeps Recorded Demo authorization pending and mission-
   await expect(shell).not.toContainText("mission ID");
   await expect(shell).not.toContainText("mission-linked");
 });
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 390, height: 664 },
+]) {
+  test(`human authorization stays inside the ${viewport.width}x${viewport.height} presentation frame`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/present");
+    await waitForPresentationReady(page);
+    await page.getByRole("button", { name: /Human authorization/i }).click();
+
+    const visual = page.locator(".presentation-visual");
+    const authorization = visual.locator(".human-authorization");
+    const boundary = visual.locator(".presentation-boundary-note");
+    await expect(authorization).toBeVisible();
+    await expect(boundary).toBeVisible();
+
+    const [visualBox, authorizationBox, boundaryBox] = await Promise.all([
+      visual.boundingBox(),
+      authorization.boundingBox(),
+      boundary.boundingBox(),
+    ]);
+    expect(visualBox).not.toBeNull();
+    expect(authorizationBox).not.toBeNull();
+    expect(boundaryBox).not.toBeNull();
+
+    for (const box of [authorizationBox!, boundaryBox!]) {
+      expect(box.x).toBeGreaterThanOrEqual(visualBox!.x);
+      expect(box.x + box.width).toBeLessThanOrEqual(
+        visualBox!.x + visualBox!.width,
+      );
+      expect(box.y).toBeGreaterThanOrEqual(visualBox!.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(
+        visualBox!.y + visualBox!.height,
+      );
+    }
+
+    expect(
+      await authorization.evaluate(
+        (element) =>
+          element.scrollWidth <= element.clientWidth + 1 &&
+          element.scrollHeight <= element.clientHeight + 1,
+      ),
+    ).toBe(true);
+  });
+}
 
 test("mobile presentation evidence labels stay inside the frame without collisions", async ({
   page,

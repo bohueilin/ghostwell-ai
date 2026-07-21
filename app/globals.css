@@ -5002,6 +5002,45 @@ svg {
   color: var(--ink-on-paper);
   border-color: var(--limestone-100);
 }
+.presentation-closing-actions {
+  display: flex;
+  min-width: 0;
+  min-height: 44px;
+  grid-area: legend;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.presentation-closing-actions p {
+  display: flex;
+  min-width: 0;
+  margin: 0 8px 0 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--fog);
+  font-family: var(--font-evidence), monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+}
+.presentation-closing-actions p b {
+  color: var(--verdigris-400);
+}
+.presentation-closing-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 7px 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--limestone-100);
+  border: 1px solid var(--slate-600);
+  border-radius: var(--radius-field);
+  font-size: 0.62rem;
+}
+.presentation-closing-actions a:last-child {
+  background: var(--limestone-100);
+  color: var(--ink-on-paper);
+  border-color: var(--limestone-100);
+}
 .keyboard-legend {
   display: flex;
   min-height: 26px;
@@ -6307,6 +6346,7 @@ kbd {
     font-size: 0.62rem;
   }
   .presentation-visual .human-authorization {
+    min-height: 0;
     padding: 24px;
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 14px;
@@ -6387,6 +6427,22 @@ kbd {
     min-height: 40px;
     padding: 5px 8px;
     font-size: 0.58rem;
+  }
+  .presentation-closing-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .presentation-closing-actions p {
+    margin: 0;
+    grid-column: 1 / -1;
+    justify-content: center;
+    font-size: 0.48rem;
+  }
+  .presentation-closing-actions a {
+    padding: 5px 7px;
+    font-size: 0.54rem;
+    text-align: center;
   }
   .keyboard-legend {
     flex-wrap: wrap;

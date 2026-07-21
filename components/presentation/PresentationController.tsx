@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EvidenceLens } from "@/components/evidence/EvidenceLens";
 import { HumanAuthorization } from "@/components/investigation/HumanAuthorization";
@@ -169,9 +170,17 @@ export function PresentationController() {
   }, [currentElapsed, openChapter]);
 
   const next = useCallback(() => {
-    const active = getPresentationState(currentElapsed()).chapterIndex;
-    openChapter(active + 1);
-  }, [currentElapsed, openChapter]);
+    const state = getPresentationState(currentElapsed());
+    if (state.complete) return;
+
+    if (state.chapterIndex === PRESENTATION_CHAPTERS.length - 1) {
+      pausePlayback();
+      commitElapsed(TOTAL_PRESENTATION_MS);
+      return;
+    }
+
+    openChapter(state.chapterIndex + 1);
+  }, [commitElapsed, currentElapsed, openChapter, pausePlayback]);
 
   const restart = useCallback(() => {
     openChapter(0);
@@ -463,7 +472,7 @@ export function PresentationController() {
             type="button"
             onClick={next}
             aria-label="Next chapter"
-            disabled={!isReady}
+            disabled={!isReady || timelineState.complete}
           >
             Next
           </button>
@@ -477,7 +486,19 @@ export function PresentationController() {
           </button>
         </div>
 
-        {!isPlaying && (
+        {timelineState.complete ? (
+          <div
+            className="presentation-closing-actions"
+            aria-label="Tour complete"
+          >
+            <p>
+              <b>TOUR COMPLETE</b>
+              <span>Authorization remains pending.</span>
+            </p>
+            <Link href="/case/gw-strong-candidate">View a worked case</Link>
+            <Link href="/investigate">Start a governed investigation</Link>
+          </div>
+        ) : !isPlaying ? (
           <div className="keyboard-legend" aria-label="Keyboard controls">
             <span>
               <kbd>Space</kbd> Play / pause
@@ -503,7 +524,7 @@ export function PresentationController() {
               <kbd>D</kbd> {showDetails ? "Hide detail" : "Show detail"}
             </button>
           </div>
-        )}
+        ) : null}
       </footer>
 
       {fullscreenHint && (
