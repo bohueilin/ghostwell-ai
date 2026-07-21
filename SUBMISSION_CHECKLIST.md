@@ -21,8 +21,8 @@
 - [ ] Specialist evidence separation is enforced and demonstrated.
 - [ ] Registry distance is deterministic.
 - [ ] Skeptic challenges validated specialist output.
-- [ ] Gate returns only the three allowed dispositions.
-- [ ] Mission endpoint fails closed before gate + human approval.
+- [x] Gate returns only the three allowed dispositions.
+- [ ] Mission endpoint fails closed before gate + human approval (policy core passes; endpoint pending).
 - [ ] Dossier, provenance, audit trace, no-key, timeout, and error states render.
 
 ## Quality proof
