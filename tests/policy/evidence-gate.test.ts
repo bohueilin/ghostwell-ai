@@ -16,6 +16,17 @@ const recommendedInput: GateInput = {
 };
 
 describe("evaluateEvidence", () => {
+  it("preserves the authoritative v3 policy configuration", () => {
+    expect(GATE_CONFIG).toEqual({
+      minHistoricalSymbolScore: 0.75,
+      minModernVisualScore: 0.55,
+      documentedMatchRadiusM: 100,
+      minIndependentSourceTypes: 2,
+      allowLowCoordinateQualityForFieldRecommendation: false,
+      rejectOnLikelyFalsePositive: true,
+    });
+  });
+
   it("recommends only when independent evidence clears every policy boundary", () => {
     const result = evaluateEvidence(recommendedInput);
 

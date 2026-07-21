@@ -1,7 +1,10 @@
 export const GATE_CONFIG = {
   minIndependentSourceTypes: 2,
-  minHistoricalSymbolScore: 0.65,
+  minHistoricalSymbolScore: 0.75,
   minModernVisualScore: 0.55,
+  documentedMatchRadiusM: 100,
+  allowLowCoordinateQualityForFieldRecommendation: false,
+  rejectOnLikelyFalsePositive: true,
 } as const;
 
 export type GateDisposition =
