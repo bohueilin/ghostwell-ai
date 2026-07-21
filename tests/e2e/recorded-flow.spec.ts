@@ -53,7 +53,7 @@ test("Recorded Demo preserves the human boundary through the evidence dossier", 
   await expect(dossier).toBeVisible();
   await dossier.click();
 
-  await expect(page).toHaveURL(/\/case\/GW-041$/);
+  await expect(page).toHaveURL(/\/case\/gw-strong-candidate$/);
   await expect(
     page.getByRole("heading", { name: "Evidence dossier" }),
   ).toBeVisible();
