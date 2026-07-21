@@ -28,19 +28,24 @@ Do not treat the reference score as a product score; no runnable interface exist
 
 ## Screenshot matrix
 
-| Screen                | Viewport                    | Round | Status           | Artifact                                                                  |
-| --------------------- | --------------------------- | ----: | ---------------- | ------------------------------------------------------------------------- |
-| Homepage              | 1440x900                    |   1/2 | Round 2 captured | [Artifact](visual-reviews/round-2/home-1440x900.png)                      |
-| Homepage              | 390x844                     |   1/2 | Round 2 captured | [Artifact](visual-reviews/round-2/home-390x844.png)                       |
-| Investigation initial | 1440x900                    |   1/2 | Round 2 captured | [Artifact](visual-reviews/round-2/investigate-initial-1440x900.png)       |
-| Specialists complete  | 1440x900                    |     2 | Captured         | [Artifact](visual-reviews/round-2/investigate-specialists-1440x900.png)   |
-| Skeptic challenge     | 1440x900                    |     2 | Captured · P0    | [Artifact](visual-reviews/round-2/investigate-skeptic-1440x900.png)       |
-| Gate result           | 1440x900                    |     2 | Captured         | [Artifact](visual-reviews/round-2/investigate-gate-decision-1440x900.png) |
-| Case dossier desktop  | 1440x900                    |     2 | Captured         | [Artifact](visual-reviews/round-2/dossier-1440x900.png)                   |
-| Case dossier mobile   | 390x844                     |     3 | Pending          | —                                                                         |
-| Presentation stages   | 1280x720                    |   1/2 | Stage 1 captured | [Round 2 artifact](visual-reviews/round-2/presentation-1280x720.png)      |
-| No-key / error        | desktop / mobile            |     3 | Pending          | —                                                                         |
-| Video thumbnail       | 1280x720 and 320 px preview |     3 | Pending          | —                                                                         |
+| Screen / state          | Viewport                     | Round | Status              | Artifact                                                                           |
+| ----------------------- | ---------------------------- | ----: | ------------------- | ---------------------------------------------------------------------------------- |
+| Homepage                | 1440x1000                    |     3 | Pass                | [Desktop](visual-reviews/round-3/home-desktop-1440x1000.png)                       |
+| Homepage                | 390x844                      |     3 | Pass                | [Mobile](visual-reviews/round-3/home-mobile-390x844.png)                           |
+| Homepage 200% reflow    | 195x422 CSS px at DPR 2      |     3 | Pass                | [Zoom](visual-reviews/round-3/home-mobile-zoom200-390x844.png)                     |
+| Investigation initial   | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-initial-desktop-1440x1000.png)        |
+| Specialists complete    | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-specialists-desktop-1440x1000.png)    |
+| Skeptic challenge       | desktop / mobile             |     3 | Pass · P0 closed    | [Desktop](visual-reviews/round-3/investigate-skeptic-desktop-1440x1000.png)        |
+| Gate result             | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-gate-overview-desktop-1440x1000.png)  |
+| Human approval          | 1440x1000                    |     3 | Pass · P0 closed    | [Artifact](visual-reviews/round-3/investigate-post-approval-desktop-1440x1000.png) |
+| Dossier direct / locked | 390x844                      |     3 | Pass                | [Mobile](visual-reviews/round-3/dossier-locked-mobile-390x844.png)                 |
+| Dossier authorized      | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/dossier-authorized-mission-desktop-1440x1000.png) |
+| Presentation            | 1280x720                     |     3 | Settled frames pass | [Stage 1](visual-reviews/round-3/present-stage1-native-1280x720.png)               |
+| Presentation policy     | desktop / tablet / mobile    |     3 | Pass · mobile P1    | [Mobile](visual-reviews/round-3/present-stage5-mobile-390x844.png)                 |
+| Presentation trace      | 1280x720 / responsive        |     3 | Pass · spacing P1   | [720p](visual-reviews/round-3/present-stage7-native-1280x720.png)                  |
+| No-key fallback         | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png)         |
+| Video thumbnail         | 1280x720 and 320x180 preview |     3 | Pass                | [Preview](visual-reviews/round-3/present-stage1-preview-320x180.png)               |
+| Codex build story       | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/build-trace-desktop-1440x1000.png)                |
 
 ## Round 1 — Composition and five-second comprehension
 
@@ -64,6 +69,23 @@ Round 2 must begin only after the two P0 tickets are corrected in the integrated
 - **P0 tickets:** G2-VIS-01 clipped default Skeptic frame; G2-VIS-02 misleading dead post-approval replay control
 
 Round 3 must recapture the corrected Skeptic and authorization states, then complete the seven presentation stages, mobile dossier, no-key/error states, and final thumbnail audit.
+
+## Round 3 — Presentation and video finish
+
+- **Reviewed build:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
+- **Score:** **92/100**
+- **Verdict:** **PASS**
+- **Release state:** Above 88/100; every category at least 8/10; no P0 visual defect; first-five-seconds test passes
+- **Formal review:** [Round 3 review](visual-reviews/round-3/review.md)
+- **Evidence manifest:** [Round 3 manifest](visual-reviews/round-3/manifest.md)
+- **Round-2 retest:** G2-VIS-01 through G2-VIS-04 pass; G2-VIS-05 passes the usability and reflow requirement
+- **P0 tickets:** None
+- **Accepted P1s:** mobile presentation policy microtype; 720p trace-row spacing; mobile gate scroll affordance
+
+Two native presentation capture files caught in-progress slide motion and are
+excluded from paused-frame proof. The settled 720p proof uses Stages 1, 3, 4,
+5, and 7, with the deterministic sequence and responsive checks covering the
+full seven-stage controller.
 
 ## Round template
 
