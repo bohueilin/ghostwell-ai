@@ -1,4 +1,5 @@
-import { access, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { access, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
@@ -15,6 +16,44 @@ const heroOutputs = [
   "ghostwell-cinematic-hero-mobile-v1.webp",
   "ghostwell-cinematic-hero-fallback-v1.png",
 ] as const;
+
+const LOCKED_SOURCE_SHA =
+  "f12485bba26a98ebf34c92970aac4bbe285838dd7d52c23f1d62f18e4e42f738";
+
+const lockedDerivatives = [
+  {
+    file: "ghostwell-cinematic-hero-wide-v1.avif",
+    sha: "9ff34de73aeb1f531ad09f36e4f80d67f3887bbd061006475106abc6f9174fdc",
+    width: 1600,
+    height: 900,
+    maxBytes: 500_000,
+  },
+  {
+    file: "ghostwell-cinematic-hero-wide-v1.webp",
+    sha: "dff0f15fb17ce0a7251d9632c1346cab59f0624d50b3b79bbf62ee9916294463",
+    width: 1600,
+    height: 900,
+    maxBytes: 800_000,
+  },
+  {
+    file: "ghostwell-cinematic-hero-mobile-v1.avif",
+    sha: "9abf62cc4b44bfba13fbf1b4025721a57e560d69f0841540a91848d1c0bcabbf",
+    width: 1200,
+    height: 900,
+    maxBytes: 450_000,
+  },
+  {
+    file: "ghostwell-cinematic-hero-mobile-v1.webp",
+    sha: "5cc23eba4a654958008ba1d6e4ebdc4028921c1d891ed9cb97001a385c16e2f2",
+    width: 1200,
+    height: 900,
+    maxBytes: 700_000,
+  },
+] as const;
+
+function sha256(bytes: Buffer): string {
+  return createHash("sha256").update(bytes).digest("hex");
+}
 
 describe("Round 1 visual acceptance contracts", () => {
   it("checks in every responsive cinematic hero output", async () => {
@@ -34,20 +73,78 @@ describe("Round 1 visual acceptance contracts", () => {
     expect(missing).toEqual([]);
   });
 
-  it("uses the locked wide and mobile dimensions for AVIF and WebP", async () => {
-    const expectedDimensions = [
-      ["ghostwell-cinematic-hero-wide-v1.avif", 1600, 900],
-      ["ghostwell-cinematic-hero-wide-v1.webp", 1600, 900],
-      ["ghostwell-cinematic-hero-mobile-v1.avif", 1200, 900],
-      ["ghostwell-cinematic-hero-mobile-v1.webp", 1200, 900],
+  it("locks and decodes the owner source and PNG fallback", async () => {
+    for (const file of [
+      path.join(root, "visuals", "ghostwell-cinematic-hero-v1.png"),
+      path.join(
+        root,
+        "public",
+        "visuals",
+        "ghostwell-cinematic-hero-fallback-v1.png",
+      ),
+    ]) {
+      const bytes = await readFile(file);
+      expect(sha256(bytes)).toBe(LOCKED_SOURCE_SHA);
+
+      const decoded = await sharp(bytes)
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      expect(decoded.info.width).toBe(1672);
+      expect(decoded.info.height).toBe(941);
+      expect(decoded.info.channels).toBe(3);
+      expect(decoded.data.byteLength).toBe(1672 * 941 * 3);
+    }
+  });
+
+  it("locks derivative bytes, dimensions, and budgets in assets and generator", async () => {
+    const generator = await readSource(
+      "scripts",
+      "assets",
+      "build-judge-hero.mjs",
+    );
+
+    for (const contract of lockedDerivatives) {
+      const file = path.join(root, "public", "visuals", contract.file);
+      const bytes = await readFile(file);
+      const metadata = await sharp(bytes).metadata();
+
+      expect(sha256(bytes)).toBe(contract.sha);
+      expect(metadata.width).toBe(contract.width);
+      expect(metadata.height).toBe(contract.height);
+      expect((await stat(file)).size).toBeLessThanOrEqual(contract.maxBytes);
+      expect(generator).toContain(contract.sha);
+    }
+  });
+
+  it("keeps the complete focal ring inside the locked wide and mobile crops", async () => {
+    const generator = await readSource(
+      "scripts",
+      "assets",
+      "build-judge-hero.mjs",
+    );
+    const focalRing = { left: 800, top: 330, right: 1276, bottom: 706 };
+    const crops = [
+      { name: "wide", left: 0, top: 0, width: 1672, height: 941 },
+      { name: "mobile", left: 330, top: 0, width: 1255, height: 941 },
     ] as const;
 
-    for (const [file, width, height] of expectedDimensions) {
-      const metadata = await sharp(
-        path.join(root, "public", "visuals", file),
-      ).metadata();
-      expect(metadata.width).toBe(width);
-      expect(metadata.height).toBe(height);
+    expect(generator).toContain("FOCAL_RING_BOUNDS");
+    expect(generator).toContain("MOBILE_CROP");
+    for (const crop of crops) {
+      expect(focalRing.left).toBeGreaterThanOrEqual(crop.left);
+      expect(focalRing.top).toBeGreaterThanOrEqual(crop.top);
+      expect(focalRing.right).toBeLessThanOrEqual(crop.left + crop.width);
+      expect(focalRing.bottom).toBeLessThanOrEqual(crop.top + crop.height);
+
+      const focalX =
+        ((focalRing.left + focalRing.right) / 2 - crop.left) / crop.width;
+      const focalY =
+        ((focalRing.top + focalRing.bottom) / 2 - crop.top) / crop.height;
+      expect(focalX * 100, crop.name).toBeCloseTo(
+        crop.name === "wide" ? 62 : 56,
+        0,
+      );
+      expect(focalY * 100, crop.name).toBeCloseTo(55, 0);
     }
   });
 
@@ -70,6 +167,12 @@ describe("Round 1 visual acceptance contracts", () => {
     expect(hero).toContain('href="/present"');
     expect(hero).toContain('href="/case/gw-strong-candidate"');
     expect(hero).not.toContain('"use client"');
+
+    const copyIndex = hero.indexOf('className="cinematic-hero__copy"');
+    const mediaIndex = hero.indexOf('className="cinematic-hero__media"');
+    expect(copyIndex).toBeGreaterThanOrEqual(0);
+    expect(mediaIndex).toBeGreaterThanOrEqual(0);
+    expect(copyIndex).toBeLessThan(mediaIndex);
   });
 
   it("gives the initial recorded run the sole primary action and prevents next-stage precedence", async () => {

@@ -107,6 +107,40 @@ test("homepage reflows without horizontal clipping at 200 percent zoom", async (
   }
 });
 
+test("worked-case eyebrow meets WCAG AA contrast on the dark surface", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const ratio = await page
+    .locator(".worked-case-preview__heading > p:first-child")
+    .evaluate((element) => {
+      const parseRgb = (value: string) =>
+        (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+      const luminance = (value: string) => {
+        const [red = 0, green = 0, blue = 0] = parseRgb(value).map(
+          (channel) => {
+            const normalized = channel / 255;
+            return normalized <= 0.04045
+              ? normalized / 12.92
+              : ((normalized + 0.055) / 1.055) ** 2.4;
+          },
+        );
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      };
+      const foreground = luminance(getComputedStyle(element).color);
+      const surface = element.closest(".worked-case-preview");
+      if (!surface) throw new Error("Worked-case surface is missing.");
+      const background = luminance(getComputedStyle(surface).backgroundColor);
+      return (
+        (Math.max(foreground, background) + 0.05) /
+        (Math.min(foreground, background) + 0.05)
+      );
+    });
+
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
+
 test("mobile presentation evidence labels stay inside the frame without collisions", async ({
   page,
 }) => {
