@@ -43,6 +43,8 @@ Therefore, branching from `9ac0d76` preserves approved attestation evidence with
 15. Do not replace the verified video with equal or worse synthetic narration.
 16. Do not replace the public deployment unless the exact candidate passes every release gate in this specification.
 17. Proceed autonomously. Ask only for legal, credential, destructive, or unrecoverable blockers.
+18. In the locked trust line, `Specialists verify` means verifying bounded evidence observations and source integrity, not verifying a physical well or site condition.
+19. In the locked trust line, `Policy decides` means deciding the bounded machine disposition only; it never means permission, authorization, or field action.
 
 ## 4. Priority and scope
 
@@ -100,6 +102,8 @@ The first viewport uses the following text verbatim:
 
 The primary CTA routes to `/present`. The secondary CTA routes to `/case/gw-strong-candidate`. Both remain visible and usable at desktop and mobile widths.
 
+The locked trust line is an executive compression of the fuller invariant already preserved on the Method route. Supporting copy and accessibility text must make its authority boundaries explicit: specialists inspect and validate evidence against typed contracts; the Skeptic challenges; policy decides only the machine disposition; a human separately authorizes any action.
+
 The first viewport must answer, without scroll:
 
 1. **What:** an AI evidence system for orphan-well review.
@@ -112,12 +116,26 @@ The first viewport must answer, without scroll:
 
 The owner-supplied `Ghostwell_web.png` is the dominant hero image. It is not a dashboard background and does not sit beneath dense controls or multiple floating panels.
 
+### Canonical source and provenance
+
+- Owner-supplied source path: `/Users/bohueilin/Documents/GitHub/Ghostwell/Ghostwell_web.png`
+- Source dimensions: 1672×941 RGB PNG
+- Source SHA-256: `f12485bba26a98ebf34c92970aac4bbe285838dd7d52c23f1d62f18e4e42f738`
+- Ownership/provenance: user-supplied conceptual composite for this GhostWell retrofit; no documentary or field-evidence provenance is asserted
+- Checked-in source copy: `visuals/ghostwell-cinematic-hero-v1.png`
+- Wide outputs: `public/visuals/ghostwell-cinematic-hero-wide-v1.avif` and `.webp`, 1600×900
+- Mobile outputs: `public/visuals/ghostwell-cinematic-hero-mobile-v1.avif` and `.webp`, 1200×900
+- PNG fallback: `public/visuals/ghostwell-cinematic-hero-fallback-v1.png`, source dimensions preserved
+
 ### Asset processing
 
 - Preserve the source unchanged outside the immutable release.
 - Copy it into the improvement worktree as a versioned source asset.
-- Produce responsive AVIF and WebP derivatives from the source with deterministic local tooling.
-- Include at least a wide desktop derivative and a mobile-focused derivative.
+- Produce responsive AVIF and WebP derivatives from the source with a checked-in deterministic script using the already installed Sharp toolchain; no new runtime dependency is introduced.
+- Wide derivative: resize the full composition to 1600×900.
+- Mobile derivative: extract `{ left: 330, top: 0, width: 1255, height: 941 }`, then resize to 1200×900.
+- Encode AVIF at quality 58 / effort 6 and WebP at quality 82.
+- Size budgets: wide AVIF ≤ 500 KB, wide WebP ≤ 800 KB, mobile AVIF ≤ 450 KB, mobile WebP ≤ 700 KB.
 - Preserve the central evidence ring and the historical-map-to-aerial transition.
 - Use `<picture>`/responsive source selection or the established framework image component with explicit format sources.
 - Retain a PNG fallback only where required.
@@ -131,6 +149,8 @@ The owner-supplied `Ghostwell_web.png` is the dominant hero image. It is not a d
 - No dashboard widgets, confidence badges, policy ledgers, or faux live markers are layered over the image.
 - The focal evidence ring remains visible across desktop, tablet, and mobile crops.
 - Mobile crop rules use an explicit focal position rather than the browser default.
+- At 390×844, the H1 is at least 44 px, definition at least 16 px, metadata at least 11 px, both CTAs at least 44 px tall, and no required element overlaps or clips.
+- At 390×844, the first viewport visibly contains the eyebrow, headline, definition, trust line, both CTAs, disclosure, conceptual-art label, and the focal evidence ring.
 
 ### Truthful labeling
 
@@ -153,7 +173,7 @@ Existing long-form material should be compressed rather than duplicated. `/metho
 ## 8. Four-step operating model
 
 1. **Reconcile evidence** — align historical maps, aerial imagery, and public records.
-2. **Verify and challenge** — bounded specialists inspect independently; the Skeptic must produce the strongest alternative.
+2. **Inspect and challenge** — bounded specialists inspect independently; typed validation verifies evidence integrity, and the Skeptic must produce the strongest alternative.
 3. **Apply policy** — deterministic rules expose inputs, thresholds, rationales, and disposition.
 4. **Authorize and prove** — a human records a separate scoped event; the trace preserves the sequence.
 
@@ -189,7 +209,11 @@ The model does not become a decision-maker through condensed homepage language.
 - Timing derives from an explicit stage-duration table, not one uniform timer.
 - The final stage completes at 90 seconds and exposes closing actions.
 - Advancing manually uses stage boundaries and never produces impossible negative or over-90 progress.
-- Pausing preserves the current stage.
+- A monotonic elapsed-time value is the source of truth. `performance.now()` measures active playback; wall-clock time does not advance a hidden or paused presentation.
+- Pausing stores the elapsed position inside the current chapter. Resume uses the remaining chapter duration rather than restarting it.
+- `visibilitychange` pauses playback when the page becomes hidden. Returning to the page never skips chapters.
+- Manual Back, Next, Restart, and direct stage selection snap to explicit chapter boundaries and pause autoplay.
+- Pure timeline helpers receive elapsed milliseconds and return chapter, chapter progress, and total progress; fake-clock tests cover 0 ms, every boundary, pause/resume, delayed timers, and exactly 90,000 ms.
 
 ### Reduced motion
 
@@ -200,8 +224,17 @@ The model does not become a decision-maker through condensed homepage language.
 ### Recorded Demo boundary
 
 - The presentation retains a visible Recorded Demo badge and generalized-location context.
-- The authorization stage may show an approved demonstration event only when labeled as a server-authored Recorded Demo authority.
-- It must not imply authenticated production identity, public permission, site confirmation, or Live approval.
+- `/present` shows the separate human-authorization boundary but does not show a completed approval event, approval identity, or mission. The visual remains explicitly unapproved.
+- The final presentation trace stops at policy and marks authorization as required/pending. It must not mark authorization, mission, or a mission-linked dossier event complete.
+- A completed Recorded Demo approval remains visible only in the full governed investigation after the server creates and binds the event to the same case, run, gate result, authority source, and event ID.
+- The presentation must not imply authenticated production identity, public permission, site confirmation, or Live approval.
+
+### Keyboard and focus behavior
+
+- Global shortcuts ignore events originating from buttons, links, inputs, text areas, selects, or editable content.
+- Space toggles autoplay only when focus is outside an interactive element; activating the Play/Pause button toggles once.
+- Left Arrow moves Back, Right Arrow or `N` moves Next, `R` restarts, and `D` toggles optional detail.
+- Manual navigation moves focus only when the user activates a control; autoplay does not steal focus.
 
 ## 10. Direct worked case
 
@@ -231,6 +264,10 @@ The direct route `/case/gw-strong-candidate` must be understandable without a mi
 - Full mission-linked trace
 
 Direct navigation, absent identifiers, forged identifiers, mismatched run/case/mission references, and stale references must never grant or imply the server-gated content.
+
+`CaseDossier` must not accept a URL-derived or client-derived authorization boolean. The route resolves the mission through `readAuthorizedMission` and passes either `null` or a typed, public-safe authorized-mission view derived from that validated server result. The case component renders gated content only when that object exists and matches the selected case.
+
+The public trace preview contains no completed `authorize`, `mission`, or mission-linked event and contains no approval identity or authority source.
 
 ## 11. Canonical discovery content
 
@@ -262,6 +299,7 @@ This prevents discoverability copy from drifting away from visible product claim
 - FAQ schema answers must match the visible answers.
 - Serialize safely so user-controlled or case content cannot terminate the script element.
 - Do not add unsupported ratings, offers, awards, customers, or field results.
+- An adversarial fixture containing `</script>`, `<`, `>`, `&`, U+2028, and U+2029 must remain inert inside one structured-data script and must not create another executable element.
 
 ### Discovery endpoints
 
@@ -314,6 +352,16 @@ Conditional deliverable:
 
 Generate and recommend the V2 MP4 only if a convincingly natural human narration is available. Local synthetic narration may be used for timing experiments but must not ship. If natural narration is unavailable, retain the verified V1 MP4 and deliver the complete V2 production package for later recording.
 
+If a human narration becomes available, V2 replacement additionally requires:
+
+- release-owner and independent-reviewer A/B preference for V2 on naturalness, comprehension, pacing, and emotional credibility;
+- 90–100 second runtime, H.264 High/yuv420p, AAC 48 kHz, `+faststart`;
+- integrated loudness between −17 and −15 LUFS and true peak no higher than −1.5 dBTP;
+- subtitle cue drift no greater than 250 ms in manual spot checks at the opening, registry, authorization, and close;
+- full decode, black-frame, silence, secret, coordinate, claim, and signed-out playback checks.
+
+Failure of any video criterion retains V1.
+
 ## 14. Test strategy
 
 Every behavior change follows red-green-refactor.
@@ -354,6 +402,10 @@ Every behavior change follows red-green-refactor.
 - Forged mission and direct-case negative paths
 - Policy precedence and exact disposition set
 - Coordinate redaction and public-copy guardrails
+- Presentation timeline fake-clock tests, including retained intra-stage elapsed time
+- Keyboard-focus tests proving Space does not double-toggle focused controls
+- Negative public-trace tests proving authorization, approval identity, authority source, mission, and mission-linked events are absent without a validated mission
+- Server-resolved authorized-mission object tests; no URL/client boolean can reveal gated content
 
 ## 15. Visual and accessibility gates
 
@@ -364,18 +416,7 @@ Capture matched before/after evidence at:
 - Worked case: 1440×1000 and 390×844
 - 200% zoom/reflow checks for homepage, presentation, and worked case
 
-The independent review scores:
-
-- First-viewport comprehension
-- Visual hierarchy
-- Cinematic asset use
-- Responsive focal crop
-- Typography and contrast
-- Interaction clarity
-- Trust/provenance clarity
-- Accessibility and reflow
-- Presentation readability
-- Overall polish
+The independent review uses the unchanged categories and weights in `09_VISUAL_CRITIQUE_SCORECARD.md` so the candidate remains directly comparable to the verified Round 3 baseline. Retrofit-specific checks—first-viewport comprehension, conceptual-art labeling, focal crop, truthful CTA wording, presentation controls, and direct-case trust—are additional pass/fail gates, not replacement scoring categories.
 
 Release threshold:
 
@@ -383,6 +424,7 @@ Release threshold:
 - Every category at least 8/10
 - No P0 defect
 - No regression against the verified Round 3 baseline
+- Matched baseline and candidate viewports/states scored with the same rubric
 
 ## 16. Explicit release gates
 
@@ -412,7 +454,18 @@ The exact candidate must pass:
 22. Signed-out candidate smoke
 23. Independent visual review at or above baseline
 
-Any failed gate results in `RETAIN BASELINE`. A passing candidate earns a deployment recommendation; public replacement still uses a reversible, exact-SHA deployment and signed-out post-deployment readback.
+The release system uses a versioned `ghostwell-judge-first-release-gate-v1` evidence schema and executable harness. Each gate records status, evidence tied to the candidate SHA, command or artifact, and timestamp. Missing evidence is `FAIL`, not accepted risk. No new gate supports `ACCEPTED DEADLINE RISK`.
+
+Candidate deployment sequence:
+
+1. Freeze and commit the exact candidate SHA after all local gates pass.
+2. Package and deploy that SHA to an isolated candidate URL without changing the public baseline.
+3. Run uncredentialed/signed-out candidate smoke against homepage, tour, worked case, discovery endpoints, health, Recorded Demo, authorization, and mission boundaries.
+4. Run the independent visual review against that same candidate SHA and URL.
+5. Promote only if every gate passes.
+6. Retain `66d6540` as the rollback target. Any promotion error or failed signed-out post-promotion readback triggers immediate rollback and a `RETAIN BASELINE` verdict.
+
+Any failed gate results in `RETAIN BASELINE`.
 
 ## 17. Error and failure behavior
 
@@ -438,6 +491,8 @@ Final handoff includes:
 - V1 versus V2 video recommendation
 - Deploy-candidate or retain-baseline decision
 - Exact disclosure of any unrun credential-bound or account-bound action
+- Candidate-SHA release-gate JSON and Markdown reports
+- Updated `CODEX_BUILD_LOG.md`, judge instructions, screenshot manifest, status, release record, and relevant submission copy distinguishing the retrofit from the immutable baseline
 
 ## 19. Self-review
 
