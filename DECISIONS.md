@@ -41,3 +41,21 @@
 - **Time:** 2026-07-20 22:59 PDT
 - **Decision:** Remove the starter D1/Drizzle sample and keep case/run state file-backed and ephemeral.
 - **Why:** Authentication, persistence, and multi-user state are explicitly out of scope. The unused sample also referenced a nonexistent binding and weakened the strict type gate.
+
+## D-008 — Treat the complete v3 gate configuration as a tested contract
+
+- **Time:** 2026-07-20 23:16 PDT
+- **Decision:** Pin the historical threshold at `0.75`, modern threshold at `0.55`, documented-match radius at `100 m`, minimum independent source types at `2`, low-coordinate field recommendation disabled, and likely-false-positive rejection enabled. Preserve the full configuration in an exact regression test.
+- **Why:** A working note carried a stale `0.65` historical value. Policy thresholds are authority boundaries and must not drift silently from the authoritative v3 PRD.
+
+## D-009 — Deploy the first real GhostWell surface, not the disposable starter
+
+- **Time:** 2026-07-20 23:20 PDT
+- **Decision:** Reserve the Sites project immediately but publish only after the first production-identity UI commit passes unit, type, build, and browser smoke checks.
+- **Why:** The ninety-minute deployment gate is evidence of delivery, not a reason to expose a generic starter that could be mistaken for the product.
+
+## D-010 — Accept only the current moderate transitive build advisory
+
+- **Time:** 2026-07-20 23:24 PDT
+- **Decision:** Pin the direct `ws` remediation and require no high/critical production dependency finding. Record the remaining moderate PostCSS advisory inherited through Next.js rather than running `npm audit fix --force`, which proposes a breaking downgrade to Next 9.
+- **Why:** The forced remediation would damage the runtime without resolving the dependency safely. Recheck before final release and update when a compatible upstream patch exists.
