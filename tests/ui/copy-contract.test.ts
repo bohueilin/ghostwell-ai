@@ -94,6 +94,19 @@ describe("GhostWell public copy contract", () => {
     );
   });
 
+  it("makes the direct worked case a complete public proof without implying permission", async () => {
+    const caseUi = await readTree(path.join(componentsRoot, "case"));
+
+    expect(caseUi).toContain("Synthetic, generalized demonstration");
+    expect(caseUi).toContain("Recorded evidence chain");
+    expect(caseUi).toContain("Registry coverage may be incomplete.");
+    expect(caseUi).toContain("Strongest alternative");
+    expect(caseUi).toContain("Recorded policy disposition");
+    expect(caseUi).toContain("Recommendation is not authorization");
+    expect(caseUi).toContain("Trace preview");
+    expect(caseUi).toContain("Run the governed investigation");
+  });
+
   it("states every field-verification prerequisite in one visible disclaimer", async () => {
     const ui = `${await readTree(appRoot)}\n${await readTree(componentsRoot)}`;
 

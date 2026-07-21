@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseDossier } from "@/components/case/CaseDossier";
+import type { AuthorizedMissionView } from "@/components/case/types";
 import { CASES } from "@/components/investigation/presentation-models";
 import { readAuthorizedMission } from "../../../src/server/runs/mission-service";
 
@@ -28,15 +29,27 @@ export default async function CasePage({
   const runId = typeof query.runId === "string" ? query.runId : null;
   const missionId =
     typeof query.missionId === "string" ? query.missionId : null;
-  let missionAuthorized = false;
+  let authorizedMission: AuthorizedMissionView | null = null;
   if (runId !== null && missionId !== null) {
     try {
       const result = readAuthorizedMission({ runId, missionId, caseId: id });
-      missionAuthorized = result.run.caseId === id;
+      const disposition = result.run.gateResult?.disposition;
+      if (disposition === "FIELD_VERIFICATION_RECOMMENDED") {
+        authorizedMission = {
+          caseId: result.run.caseId,
+          runId: result.run.id,
+          missionId: result.mission.id,
+          disposition,
+          authoritySource:
+            result.run.mode === "recorded"
+              ? "recorded_demo"
+              : "authenticated_reviewer",
+        };
+      }
     } catch {
-      missionAuthorized = false;
+      authorizedMission = null;
     }
   }
 
-  return <CaseDossier caseId={id} missionAuthorized={missionAuthorized} />;
+  return <CaseDossier caseId={id} authorizedMission={authorizedMission} />;
 }

@@ -48,4 +48,57 @@ describe("public case presentation adapter", () => {
     expect(featuredCase?.location).toBe("Allegheny County, Pennsylvania");
     expect(source).not.toMatch(/GW-041|Monroe County/);
   });
+
+  it("exposes the complete recorded proof while keeping mission authorization typed and server-bound", async () => {
+    const [dossierSource, pageSource, traceSource, typeSource] =
+      await Promise.all(
+        [
+          ["components", "case", "CaseDossier.tsx"],
+          ["app", "case", "[id]", "page.tsx"],
+          ["components", "case", "PublicTracePreview.tsx"],
+          ["components", "case", "types.ts"],
+        ].map((segments) =>
+          readFile(path.join(process.cwd(), ...segments), "utf8"),
+        ),
+      );
+    const caseSource = `${dossierSource}\n${pageSource}\n${traceSource}\n${typeSource}`;
+
+    expect(caseSource).toContain("Synthetic, generalized demonstration");
+    expect(caseSource).toContain("Recorded evidence chain");
+    expect(caseSource).toContain("Strongest alternative");
+    expect(caseSource).toContain("Recorded policy disposition");
+    expect(caseSource).toContain("Recommendation is not authorization");
+    expect(caseSource).toContain("Trace preview");
+    expect(caseSource).toContain("Run the governed investigation");
+    expect(caseSource).toContain(
+      "readonly authorizedMission: AuthorizedMissionView | null",
+    );
+    expect(caseSource).not.toContain("missionAuthorized?: boolean");
+    expect(pageSource).toContain(
+      "readAuthorizedMission({ runId, missionId, caseId: id })",
+    );
+    expect(pageSource).not.toMatch(
+      /query\.(?:disposition|approvedBy|authoritySource|authorization)/,
+    );
+  });
+
+  it("limits the public trace preview to five non-authorizing events", async () => {
+    const traceSource = await readFile(
+      path.join(process.cwd(), "components", "case", "PublicTracePreview.tsx"),
+      "utf8",
+    );
+    const safeLabels = [
+      "Historical source inspected",
+      "Aerial source inspected",
+      "Registry relationship computed",
+      "Skeptic challenge recorded",
+      "Policy disposition recorded",
+    ];
+
+    for (const label of safeLabels) expect(traceSource).toContain(label);
+    expect(traceSource.match(/label:/g)).toHaveLength(5);
+    expect(traceSource).not.toMatch(
+      /(?:Authorization recorded|Mission generated|approval identity|authority source)/i,
+    );
+  });
 });

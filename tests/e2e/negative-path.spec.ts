@@ -1,4 +1,63 @@
-import { expect, test } from "@playwright/test";
+import {
+  expect,
+  test,
+  type APIRequestContext,
+  type Page,
+} from "@playwright/test";
+
+async function expectPublicWorkedCaseLocked(page: Page) {
+  await expect(
+    page.getByText("Synthetic, generalized demonstration", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Recorded evidence chain" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Strongest alternative", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Recorded policy disposition" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Recommendation is not authorization", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Trace preview" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Run the governed investigation/ }),
+  ).toBeVisible();
+  await expect(page.getByText("Mission brief locked")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Authorization recorded." }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Governed field verification" }),
+  ).toHaveCount(0);
+
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/recorded-demo-reviewer|authenticated_reviewer/i);
+  expect(text).not.toMatch(/Mission ID|Approval ID|Authority source/i);
+}
+
+async function createRecordedMission(request: APIRequestContext) {
+  const startResponse = await request.post("/api/investigations", {
+    data: { caseId: "gw-strong-candidate", mode: "recorded" },
+  });
+  const start = (await startResponse.json()) as { run: { id: string } };
+  const approvalResponse = await request.post("/api/missions/approvals", {
+    data: { runId: start.run.id, humanConfirmed: true },
+  });
+  const approval = (await approvalResponse.json()) as {
+    approval: { id: string };
+  };
+  const missionResponse = await request.post("/api/missions", {
+    data: { runId: start.run.id, approvalId: approval.approval.id },
+  });
+  const mission = (await missionResponse.json()) as { mission: { id: string } };
+
+  return { runId: start.run.id, missionId: mission.mission.id };
+}
 
 test("mission and reference artifacts stay locked before policy and approval", async ({
   page,
@@ -44,13 +103,36 @@ test("a direct dossier URL cannot claim authorization or reveal a mission brief"
 }) => {
   await page.goto("/case/gw-strong-candidate");
 
-  await expect(page.getByText("Mission brief locked")).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Authorization recorded." }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { name: "Governed field verification" }),
-  ).toHaveCount(0);
+  await expectPublicWorkedCaseLocked(page);
+});
+
+test("missing and forged mission references keep the worked case public-only", async ({
+  page,
+}) => {
+  for (const suffix of [
+    "?runId=run%3Aonly",
+    "?missionId=mission%3Aonly",
+    "?runId=run%3Aforged&missionId=mission%3Aforged",
+  ]) {
+    await page.goto(`/case/gw-strong-candidate${suffix}`);
+    await expectPublicWorkedCaseLocked(page);
+  }
+});
+
+test("a valid run cannot borrow another valid mission reference", async ({
+  page,
+  request,
+}) => {
+  const authorized = await createRecordedMission(request);
+  const otherRunResponse = await request.post("/api/investigations", {
+    data: { caseId: "gw-documented-duplicate", mode: "recorded" },
+  });
+  const otherRun = (await otherRunResponse.json()) as { run: { id: string } };
+
+  await page.goto(
+    `/case/gw-strong-candidate?runId=${encodeURIComponent(otherRun.run.id)}&missionId=${encodeURIComponent(authorized.missionId)}`,
+  );
+  await expectPublicWorkedCaseLocked(page);
 });
 
 test("Live mode never impersonates a configured model when the key is absent", async ({

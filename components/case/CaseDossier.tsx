@@ -1,24 +1,50 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
+import { PublicTracePreview } from "@/components/case/PublicTracePreview";
+import type { AuthorizedMissionView } from "@/components/case/types";
 import { EvidenceLens } from "@/components/evidence/EvidenceLens";
 import { HumanAuthorization } from "@/components/investigation/HumanAuthorization";
-import { PolicyLedger } from "@/components/investigation/PolicyLedger";
 import { TraceLedger } from "@/components/investigation/TraceLedger";
-import { CASES } from "@/components/investigation/presentation-models";
+import {
+  CASES,
+  POLICY_RULES,
+  SPECIALIST_FINDINGS,
+} from "@/components/investigation/presentation-models";
 
 type CaseDossierProps = {
   readonly caseId: string;
-  readonly missionAuthorized?: boolean;
+  readonly authorizedMission: AuthorizedMissionView | null;
 };
 
 const FIELD_SAFETY_DISCLAIMER =
   "Field verification requires authorized personnel, documented land access, safety training, PPE, calibrated gas monitoring, and human approval.";
 
-export function CaseDossier({
-  caseId,
-  missionAuthorized = false,
-}: CaseDossierProps) {
+const EVIDENCE_SOURCES = [
+  {
+    label: "Historical map",
+    reliability: "Legible transformed crop",
+    additionalLimitation: null,
+  },
+  {
+    label: "Current aerial",
+    reliability: "Recent generalized imagery",
+    additionalLimitation: null,
+  },
+  {
+    label: "Public records",
+    reliability: "Deterministic computation",
+    additionalLimitation: "Registry coverage may be incomplete.",
+  },
+] as const;
+
+export function CaseDossier({ caseId, authorizedMission }: CaseDossierProps) {
   const selected = CASES.find((item) => item.id === caseId) ?? CASES[0];
+  const isWorkedCase = selected.id === "gw-strong-candidate";
+  const hasAuthorizedMission =
+    authorizedMission !== null &&
+    authorizedMission.caseId === selected.id &&
+    authorizedMission.disposition === "FIELD_VERIFICATION_RECOMMENDED" &&
+    selected.disposition === authorizedMission.disposition;
 
   return (
     <main className="dossier-page">
@@ -33,7 +59,7 @@ export function CaseDossier({
       <section className="dossier-cover">
         <div className="dossier-cover__index">
           <p>EVIDENCE DOSSIER / {selected.id}</p>
-          <span>{selected.provenance}</span>
+          <span>Synthetic, generalized demonstration</span>
         </div>
         <div className="dossier-cover__title">
           <div>
@@ -41,49 +67,25 @@ export function CaseDossier({
             <h1>Evidence dossier</h1>
           </div>
           <div className="dossier-disposition">
-            <span>
-              {missionAuthorized
-                ? "MACHINE DISPOSITION"
-                : "RECORDED FIXTURE OUTCOME"}
-            </span>
+            <span>RECORDED FIXTURE OUTCOME</span>
             <strong>{selected.disposition}</strong>
             <small>
-              {missionAuthorized
-                ? "Human authorization recorded separately"
+              {hasAuthorizedMission
+                ? "A separate server-validated human event opened the mission view"
                 : "No authorization is asserted by this direct view"}
             </small>
           </div>
         </div>
         <div className="dossier-cover__summary">
-          {missionAuthorized ? (
-            <>
-              <p>
-                Two independent image sources support a review candidate; a
-                deterministic records search finds no documented match inside
-                the configured radius.
-              </p>
-              <p>
-                The strongest competing explanation remains removed agricultural
-                equipment aligned to a reused access path.
-              </p>
-              <p>
-                Next step: authorized field personnel may evaluate the candidate
-                under access, instrumentation, and stop-condition controls.
-              </p>
-            </>
-          ) : (
-            <>
-              <p>{selected.summary}</p>
-              <p>
-                The recorded fixture outcome is visible for transparent demo
-                review. It is not an authorization event.
-              </p>
-              <p>
-                Run the investigation, satisfy the deterministic gate, and
-                record the separate human event to generate a mission brief.
-              </p>
-            </>
-          )}
+          <p>{selected.summary}</p>
+          <p>
+            Historical, aerial, and public-record evidence is reconciled for
+            review. Each source keeps its own limitation.
+          </p>
+          <p>
+            The recorded policy outcome prioritizes verification; it does not
+            grant land access, dispatch, or permission.
+          </p>
         </div>
       </section>
 
@@ -93,58 +95,45 @@ export function CaseDossier({
       >
         <header>
           <div>
-            <p>PLATE 01 / CROSS-ERA REGISTRATION</p>
-            <h2 id="evidence-plate-title">
-              What the sources suggest—and what they cannot prove.
-            </h2>
+            <p>RECORDED EVIDENCE CHAIN / SYNTHETIC FIXTURE</p>
+            <h2 id="evidence-plate-title">Recorded evidence chain</h2>
           </div>
           <span>PUBLIC LOCATION GENERALIZED</span>
         </header>
         <EvidenceLens
           variant="dossier"
-          stage={missionAuthorized ? "dossier" : "sources"}
+          stage={hasAuthorizedMission ? "dossier" : "sources"}
           historicalAsset={selected.historicalAsset}
           currentAsset={selected.currentAsset}
         />
-        {missionAuthorized && (
+        {isWorkedCase && (
           <ol className="evidence-callouts">
-            <li>
-              <span>01</span>
-              <p>
-                <b>Historical notation</b>
-                Circular mark intersects an archived access line. Asset type
-                remains unresolved.
-              </p>
-            </li>
-            <li>
-              <span>02</span>
-              <p>
-                <b>Current surface cue</b>
-                Bounded disturbance persists near the modern path. RGB imagery
-                cannot establish cause.
-              </p>
-            </li>
-            <li>
-              <span>03</span>
-              <p>
-                <b>Registry relationship</b>
-                Deterministic lookup returns no documented match inside the
-                review radius.
-              </p>
-            </li>
+            {SPECIALIST_FINDINGS.map((finding, index) => (
+              <li key={finding.role}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>
+                  <b>{finding.role}</b>
+                  {finding.finding}{" "}
+                  <em>
+                    {finding.limitation}{" "}
+                    {EVIDENCE_SOURCES[index]?.additionalLimitation}
+                  </em>
+                </p>
+              </li>
+            ))}
           </ol>
         )}
       </section>
 
-      {missionAuthorized ? (
+      {isWorkedCase && (
         <>
           <section className="dossier-challenge">
             <div>
-              <p>ADVERSARIAL CHALLENGE</p>
+              <p>RECORDED SKEPTIC CHALLENGE</p>
               <h2>Disagreement is part of the evidence.</h2>
             </div>
             <article>
-              <span>STRONGEST ALTERNATIVE</span>
+              <span>Strongest alternative</span>
               <h3>Removed agricultural equipment</h3>
               <p>
                 A historical equipment pad and a later surface disturbance could
@@ -166,7 +155,7 @@ export function CaseDossier({
           <section className="evidence-matrix" aria-labelledby="matrix-title">
             <header>
               <p>STRUCTURED EVIDENCE</p>
-              <h2 id="matrix-title">Evidence matrix</h2>
+              <h2 id="matrix-title">Observations stay bounded.</h2>
             </header>
             <div className="evidence-matrix__table" role="table">
               <div className="matrix-row matrix-row--header" role="row">
@@ -175,35 +164,70 @@ export function CaseDossier({
                 <span role="columnheader">Reliability</span>
                 <span role="columnheader">Limitation</span>
               </div>
-              <div className="matrix-row" role="row">
-                <span role="cell">Historical map</span>
-                <span role="cell">
-                  Circular notation near archived access line
-                </span>
-                <span role="cell">Legible transformed crop</span>
-                <span role="cell">
-                  Symbol meaning is not independently established
-                </span>
-              </div>
-              <div className="matrix-row" role="row">
-                <span role="cell">Current aerial</span>
-                <span role="cell">Persistent bounded surface cue</span>
-                <span role="cell">Recent generalized imagery</span>
-                <span role="cell">No subsurface or material inference</span>
-              </div>
-              <div className="matrix-row" role="row">
-                <span role="cell">Public records</span>
-                <span role="cell">No documented match in review radius</span>
-                <span role="cell">Deterministic computation</span>
-                <span role="cell">Registry coverage may be incomplete</span>
-              </div>
+              {SPECIALIST_FINDINGS.map((finding, index) => (
+                <div className="matrix-row" role="row" key={finding.role}>
+                  <span role="cell">{EVIDENCE_SOURCES[index]?.label}</span>
+                  <span role="cell">{finding.finding}</span>
+                  <span role="cell">
+                    {EVIDENCE_SOURCES[index]?.reliability}
+                  </span>
+                  <span role="cell">
+                    {finding.limitation}{" "}
+                    {EVIDENCE_SOURCES[index]?.additionalLimitation}
+                  </span>
+                </div>
+              ))}
             </div>
           </section>
 
-          <div className="dossier-policy" id="policy">
-            <PolicyLedger stage="dossier" />
-          </div>
+          <section
+            className="recorded-policy"
+            aria-labelledby="recorded-policy-title"
+          >
+            <header>
+              <div>
+                <p>DETERMINISTIC POLICY RECORD</p>
+                <h2 id="recorded-policy-title">Recorded policy disposition</h2>
+              </div>
+              <div className="recorded-policy__outcome">
+                <strong>{selected.disposition}</strong>
+                <span>Recommendation is not authorization</span>
+              </div>
+            </header>
+            <ol aria-label="Recorded policy rule summary">
+              {POLICY_RULES.map((rule) => (
+                <li key={rule.id}>
+                  <span>{rule.id}</span>
+                  <strong>{rule.rule}</strong>
+                  <small>{rule.result}</small>
+                </li>
+              ))}
+            </ol>
+            <p className="recorded-policy__boundary">
+              Policy records the bounded machine disposition only. A human
+              separately authorizes any field action.
+            </p>
+          </section>
 
+          <PublicTracePreview />
+
+          <section
+            className="public-case-action"
+            aria-label="Worked case action"
+          >
+            <p>
+              Continue into the governed workflow to create a new recorded run.
+              The direct case never grants a mission.
+            </p>
+            <Link className="button button--primary" href="/investigate">
+              Run the governed investigation <span aria-hidden="true">↗</span>
+            </Link>
+          </section>
+        </>
+      )}
+
+      {hasAuthorizedMission ? (
+        <>
           <section className="mission-brief" aria-labelledby="mission-title">
             <header>
               <p>MISSION BRIEF / HUMAN-AUTHORIZED DEMO EVENT</p>
@@ -260,9 +284,11 @@ export function CaseDossier({
             navigation cannot assert approval or reveal an authorized field
             brief.
           </p>
-          <Link className="button button--primary" href="/investigate">
-            Run the governed investigation <span aria-hidden="true">↗</span>
-          </Link>
+          {!isWorkedCase && (
+            <Link className="button button--primary" href="/investigate">
+              Run the governed investigation <span aria-hidden="true">↗</span>
+            </Link>
+          )}
         </section>
       )}
 

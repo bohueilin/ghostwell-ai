@@ -42,4 +42,28 @@ describe("GhostWell App Router contract", () => {
     expect(controller).toMatch(/case "d"/);
     expect(controller).toMatch(/restart/i);
   });
+
+  it("resolves authorized mission state on the server instead of accepting a boolean prop", async () => {
+    const [page, dossier, types] = await Promise.all([
+      readFile(path.join(root, "app/case/[id]/page.tsx"), "utf8"),
+      readFile(path.join(root, "components/case/CaseDossier.tsx"), "utf8"),
+      readFile(path.join(root, "components/case/types.ts"), "utf8"),
+    ]);
+
+    expect(types).toContain("export type AuthorizedMissionView");
+    expect(types).toContain(
+      'readonly disposition: "FIELD_VERIFICATION_RECOMMENDED"',
+    );
+    expect(types).toContain(
+      'readonly authoritySource: "recorded_demo" | "authenticated_reviewer"',
+    );
+    expect(page).toContain(
+      "readAuthorizedMission({ runId, missionId, caseId: id })",
+    );
+    expect(page).toContain("authorizedMission={authorizedMission}");
+    expect(dossier).toContain(
+      "readonly authorizedMission: AuthorizedMissionView | null",
+    );
+    expect(`${page}\n${dossier}`).not.toMatch(/missionAuthorized/);
+  });
 });

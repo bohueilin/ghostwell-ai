@@ -64,6 +64,9 @@ test("Recorded Demo preserves the human boundary through the evidence dossier", 
     page.getByRole("heading", { name: "Governed field verification" }),
   ).toBeVisible();
   await expect(
+    page.getByRole("link", { name: /Run the governed investigation/ }),
+  ).toBeVisible();
+  await expect(
     page.getByText(/This dossier is not site confirmation/i),
   ).toBeVisible();
 
