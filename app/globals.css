@@ -3742,7 +3742,7 @@ svg {
   display: grid;
   width: min(100%, 1320px);
   margin: 24px auto 0;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   border-top: 1px solid var(--hairline-dark);
 }
 .worktree-ledger article {
@@ -4480,6 +4480,12 @@ kbd {
   }
   .worktree-ledger article:nth-child(3) {
     border-right: 0;
+  }
+  .worktree-ledger article:nth-child(6) {
+    border-right: 0;
+  }
+  .worktree-ledger article:last-child {
+    grid-column: 1 / -1;
   }
 }
 

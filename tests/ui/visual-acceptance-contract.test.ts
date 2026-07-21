@@ -56,4 +56,21 @@ describe("Round 1 visual acceptance contracts", () => {
       "/visuals/ghostwell-registration-mark-light.svg",
     );
   });
+
+  it("shows all seven bounded workstreams, including the independent visual critic", async () => {
+    const [buildPage, worktreeMap, styles] = await Promise.all([
+      readSource("app", "build-with-codex", "page.tsx"),
+      readSource("public", "visuals", "codex-worktree-map-v3.svg"),
+      readSource("app", "globals.css"),
+    ]);
+
+    expect(buildPage).toContain('["G", "Visual critic"');
+    expect(buildPage).toContain("Seven bounded workstreams");
+    expect(buildPage).not.toContain("Six bounded agents");
+    expect(worktreeMap).toContain("Seven isolated worktrees");
+    expect(worktreeMap).toContain("AGENT G");
+    expect(styles).toMatch(
+      /\.worktree-ledger\s*\{[\s\S]*?grid-template-columns:\s*repeat\(7, 1fr\)/,
+    );
+  });
 });

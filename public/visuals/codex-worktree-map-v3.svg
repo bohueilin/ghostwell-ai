@@ -3,7 +3,7 @@
   <defs><pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#56C2AF" stroke-opacity="0.05"/></pattern></defs>
   <rect width="1600" height="900" rx="8" fill="url(#g)"/>
   <text x="80" y="90" fill="#F4EFE4" font-family="Arial" font-size="34" font-weight="700">Built as a coordinated Codex agent system.</text>
-  <text x="80" y="132" fill="#9FA8B2" font-family="Arial" font-size="18">Six isolated worktrees · one integration supervisor · tests and visual review after every merge wave</text>
+  <text x="80" y="132" fill="#9FA8B2" font-family="Arial" font-size="18">Seven isolated worktrees · one integration supervisor · tests and visual review after every merge wave</text>
 
   <!-- main line -->
   <path d="M170 450H1430" stroke="#F4EFE4" stroke-opacity="0.28" stroke-width="4"/>
@@ -18,10 +18,15 @@
   <!-- branches top -->
   <path d="M250 450C250 320 350 300 430 270" stroke="#56C2AF" stroke-width="3"/>
   <path d="M325 450C325 250 430 205 540 190" stroke="#56C2AF" stroke-width="3"/>
-  <path d="M410 450C410 180 540 120 680 125" stroke="#56C2AF" stroke-width="3"/>
+  <path d="M410 450C410 240 610 155 780 175" stroke="#56C2AF" stroke-width="3"/>
   <g transform="translate(315 218)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">A · Architecture</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">types · state · audit</text></g>
   <g transform="translate(490 137)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">B · OpenAI Runtime</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">agents · tools · schemas</text></g>
-  <g transform="translate(670 78)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">C · Experience</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">visuals · motion · UI</text></g>
+  <g transform="translate(780 140)"><rect width="230" height="92" rx="8" fill="#111820" stroke="#56C2AF" stroke-opacity="0.55"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="18" font-weight="700">C · Experience</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">visuals · motion · UI</text></g>
+
+  <!-- independent visual critic -->
+  <path d="M1070 450C1070 354 1120 328 1162 298" stroke="#B98AD5" stroke-width="3"/>
+  <g transform="translate(1040 205)"><rect width="250" height="92" rx="8" fill="#111820" stroke="#B98AD5" stroke-opacity="0.65"/><text x="20" y="35" fill="#F4EFE4" font-family="Arial" font-size="17" font-weight="700">AGENT G · Visual Critic</text><text x="20" y="64" fill="#9FA8B2" font-family="monospace" font-size="13">render · score · reject/pass</text></g>
+  <path d="M1168 297C1178 334 1190 362 1200 392" stroke="#B98AD5" stroke-width="3" stroke-dasharray="8 9"/>
 
   <!-- branches bottom -->
   <path d="M250 450C250 580 360 600 450 635" stroke="#7393B3" stroke-width="3"/>
@@ -34,7 +39,7 @@
   <!-- merges -->
   <path d="M545 264C610 300 630 355 630 436" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
   <path d="M720 183C710 272 665 330 636 438" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
-  <path d="M900 124C990 214 1030 327 1068 436" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
+  <path d="M900 232C990 280 1030 340 1068 436" stroke="#56C2AF" stroke-width="3" stroke-dasharray="8 9"/>
   <path d="M580 636C728 599 845 531 1056 455" stroke="#7393B3" stroke-width="3" stroke-dasharray="8 9"/>
   <path d="M765 718C891 634 981 544 1062 459" stroke="#D9684A" stroke-width="3" stroke-dasharray="8 9"/>
   <path d="M955 781C1145 700 1330 600 1422 468" stroke="#E9B44C" stroke-width="3" stroke-dasharray="8 9"/>

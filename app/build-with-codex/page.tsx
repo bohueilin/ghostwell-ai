@@ -18,6 +18,7 @@ const WORKTREES = [
   ["D", "Evidence data", "Cases · provenance · registry"],
   ["E", "Safety + QA", "Guardrails · evals · red team"],
   ["F", "Release", "Deploy · video · submission"],
+  ["G", "Visual critic", "Rendered review · art direction"],
 ] as const;
 
 export default function BuildWithCodexPage() {
@@ -53,7 +54,7 @@ export default function BuildWithCodexPage() {
         <header>
           <div>
             <p>FIGURE 01 / COORDINATION MODEL</p>
-            <h2>Six bounded agents. One integration supervisor.</h2>
+            <h2>Seven bounded workstreams. One integration supervisor.</h2>
           </div>
           <span>WORKTREE ISOLATION</span>
         </header>
@@ -61,7 +62,7 @@ export default function BuildWithCodexPage() {
           src="/visuals/codex-worktree-map-v3.svg"
           width={1600}
           height={900}
-          alt="Six Codex worktrees merge through integration and release gates"
+          alt="Seven Codex worktrees merge through integration and release gates"
         />
         <div className="worktree-ledger">
           {WORKTREES.map(([id, title, scope]) => (
@@ -192,10 +193,10 @@ export default function BuildWithCodexPage() {
             <p>Owned paths implemented in isolated worktrees.</p>
           </li>
           <li>
-            <time dateTime="2026-07-21">NEXT</time>
-            <span>PLANNED GATE</span>
+            <time dateTime="2026-07-21">21 JUL</time>
+            <span>RELEASE GATE</span>
             <p>
-              Merge waves run through functional and rendered-product gates.
+              Merge waves passed through functional and rendered-product gates.
             </p>
           </li>
         </ol>
