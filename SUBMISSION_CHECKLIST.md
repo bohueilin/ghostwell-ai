@@ -1,0 +1,68 @@
+# GhostWell AI Submission Checklist
+
+## Competition compliance
+
+- [x] Category selected: Work & Productivity.
+- [x] Supplied prior package separated from implementation in Git history.
+- [ ] Project built and tested with Codex and GPT-5.6.
+- [ ] Public or judge-accessible repository with license.
+- [ ] Live/testable project free through judging.
+- [ ] Publicly visible YouTube demo under 3:00 with audio.
+- [ ] Video explains both the product and Codex/GPT-5.6 use.
+- [ ] `/feedback` Codex Session ID captured from this primary task.
+- [ ] Devpost submitted before 16:30 PDT target.
+
+## Product proof
+
+- [ ] Homepage passes five-second test at 1440x900 and 390x844.
+- [ ] Six provenance-complete cases load.
+- [ ] Recorded Demo completes without credentials.
+- [ ] Live GPT-5.6 image+text path is substantive when configured.
+- [ ] Specialist evidence separation is enforced and demonstrated.
+- [ ] Registry distance is deterministic.
+- [ ] Skeptic challenges validated specialist output.
+- [ ] Gate returns only the three allowed dispositions.
+- [ ] Mission endpoint fails closed before gate + human approval.
+- [ ] Dossier, provenance, audit trace, no-key, timeout, and error states render.
+
+## Quality proof
+
+- [ ] `npm run format:check`
+- [ ] `npm run lint`
+- [ ] `npm run typecheck`
+- [ ] `npm test`
+- [ ] `npm run test:e2e`
+- [ ] `npm run build`
+- [ ] No secrets or private information in files/history/screenshots.
+- [ ] Three independent visual critique rounds recorded.
+- [ ] Final visual score >=88/100 and every category >=8/10.
+- [ ] Accessibility, reduced motion, keyboard, and 200% zoom checks complete.
+
+## Submission artifacts
+
+- [ ] `README.md`
+- [ ] `LICENSE`
+- [ ] `.env.example`
+- [ ] `docs/ARCHITECTURE.md`
+- [ ] `docs/SAFETY.md`
+- [ ] `docs/EVALUATION.md`
+- [ ] `docs/DATA_PROVENANCE.md`
+- [x] `docs/DESIGN_RATIONALE.md`
+- [x] `docs/VISUAL_QA.md`
+- [ ] `submission/DEVPOST.md`
+- [ ] `submission/VIDEO_SCRIPT.md`
+- [ ] `submission/YOUTUBE_DESCRIPTION.md`
+- [ ] `submission/JUDGE_TEST_INSTRUCTIONS.md`
+- [ ] `submission/SCREENSHOT_MANIFEST.md`
+- [ ] `submission/VIDEO_THUMBNAIL.png`
+- [ ] `public/og-image.png`
+- [ ] `submission/FINAL_RELEASE_RECORD.md`
+
+## External links
+
+- Live deployment: pending
+- Repository: pending
+- YouTube: pending
+- Devpost draft/submission: pending
+- `/feedback` Session ID: pending owner capture from this task
+
