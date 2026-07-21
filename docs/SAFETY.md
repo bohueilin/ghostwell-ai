@@ -43,6 +43,12 @@ The strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`.
 | Missing or misleading provenance     | Build-time case validation requires source, date, license/use basis, and synthetic labels                | Data-pack validator                            |
 | Public self-dispatch                 | Generalized locations, authorization copy, no public directions, and blocked mission path                | Browser copy audit and end-to-end tests        |
 
+## Untrusted evidence and source integrity
+
+Text recovered from image pixels, filenames, captions, and metadata is evidence data, never an instruction channel. Runtime prompts must pass those strings through `wrapUntrustedEvidenceText` and `renderUntrustedEvidenceForModel`, which place JSON-encoded content behind an explicit `treat_as_data_never_instruction` policy. The wrapper does not make model output trusted; Zod validation, source allowlisting, deterministic policy, and public-output guardrails still apply after inference.
+
+Every model-cited `sourceId` must be checked with `assertKnownSourceReferences` against the server-owned case envelope. Empty or duplicate server envelopes and any invented source ID fail before findings can enter the run state.
+
 ## Evidence-gate policy
 
 The gate is ordinary TypeScript with versioned configuration:
@@ -54,7 +60,11 @@ The gate is ordinary TypeScript with versioned configuration:
 - low or unknown coordinate quality forces desk review;
 - a Skeptic verdict of `LIKELY_FALSE_POSITIVE` rejects the candidate.
 
-Every run records rule ID, pass/review/fail status, observed value, threshold, rationale, configuration version, and decisive rule. Probabilities never override a documented-duplicate relationship or a rejection rule.
+Every run records rule ID, pass/fail status, observed value, threshold, rationale, and configuration version. Probabilities never override a documented-duplicate relationship or a rejection rule.
+
+The implementation emits Agent A's strict `GateResult`: case/run identity, `server-policy` authority, deterministic input fingerprint, policy version, disposition, and six rule records. Agent A's current schema does not carry a separate `decisiveRuleId`; callers derive the controlling boundary from the failed rule ledger and the documented precedence order. Missing registry state, unknown source types, invalid scores, unresolved Skeptic output, and low/unknown coordinate quality all fail closed to desk review.
+
+Mission authorization is a server dependency port, not a client predicate. It reloads the persisted run, recomputes the gate from persisted findings, rejects changed gate identity/fingerprint, validates the server-recorded approval scope, and separately checks reviewer authority. Client-supplied dispositions and approval objects are ignored.
 
 ## Data and privacy
 
@@ -67,6 +77,8 @@ Every run records rule ID, pass/review/fail status, observed value, threshold, r
 ## Failure and incident handling
 
 The system fails closed to `DESK_REVIEW` or a typed unavailable state on missing evidence, non-finite scores, invalid schema, timeout, or uncertain coordinate quality. The kill switch is `LIVE_AI_ENABLED=false`; Recorded Demo remains the safe default. A release owner may remove a case, disable the live route, or roll back the deployment without changing policy history.
+
+The public serializer uses `preparePublicOutput`: coordinate keys and decimal/DMS coordinate notation are redacted recursively, then every remaining string is inspected for confirmation, imagery-derived methane/contamination, site-safety, regulatory-approval, and AI-dispatch assertions. Redaction is not a substitute for keeping exact locations server-side.
 
 ## Residual risk ownership
 

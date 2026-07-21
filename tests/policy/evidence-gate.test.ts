@@ -1,19 +1,104 @@
 import { describe, expect, it } from "vitest";
 
+import { GateResultSchema } from "../../src/domain/schemas";
+import type {
+  AerialFinding,
+  MapFinding,
+  RegistryResult,
+  SkepticFinding,
+} from "../../src/domain/types";
 import {
   GATE_CONFIG,
   evaluateEvidence,
   type GateInput,
 } from "../../src/policy/evidence-gate";
 
-const recommendedInput: GateInput = {
-  historicalSymbolScore: 0.88,
-  modernVisualScore: 0.72,
-  registryRelationship: "NO_DOCUMENTED_MATCH_WITHIN_100M",
-  independentSourceTypes: 3,
-  coordinateQuality: "high",
-  skepticVerdict: "PLAUSIBLE_CANDIDATE",
+const mapFinding: MapFinding = {
+  status: "completed",
+  imageQuality: "good",
+  symbolClassification: "LIKELY_WELL_SYMBOL",
+  confidenceScore: 0.88,
+  symbolDescription: "A mapped circular symbol is visible.",
+  adjacentMapContext: "The symbol is near a historical access track.",
+  strongestAmbiguity: "The mark may represent another mapped utility.",
+  abstentionReason: null,
+  evidence: [
+    {
+      id: "evidence-map",
+      sourceId: "source-map",
+      observation: "A symbol is visible in the assigned historical crop.",
+      strength: "strong",
+    },
+  ],
 };
+
+const aerialFinding: AerialFinding = {
+  status: "completed",
+  imageQuality: "fair",
+  candidateScore: 0.72,
+  visibleSurfaceCues: ["A compact circular surface feature is visible."],
+  landUseContext: "Mixed rural land use.",
+  confounders: ["Drainage feature", "Utility cover"],
+  strongestAlternativeExplanation: "A utility or drainage feature.",
+  abstentionReason: null,
+  evidence: [
+    {
+      id: "evidence-aerial",
+      sourceId: "source-aerial",
+      observation: "A compact feature is visible in the modern crop.",
+      strength: "moderate",
+    },
+  ],
+};
+
+const registryResult: RegistryResult = {
+  sourceId: "source-registry",
+  sourceName: "Generalized registry test subset",
+  snapshotDate: "2026-07-20",
+  nearestRecordDistanceM: 312,
+  recordsWithin100M: 0,
+  recordsWithin500M: 1,
+  coordinateQuality: "high",
+  relationship: "NO_DOCUMENTED_MATCH_WITHIN_100M",
+};
+
+const skepticFinding: SkepticFinding = {
+  status: "completed",
+  verdict: "PLAUSIBLE_CANDIDATE",
+  strongestNonWellAlternative: "A utility access point.",
+  contradictoryEvidence: [],
+  missingEvidence: ["No authorized field observation is available."],
+  anchoringRisk: "Reviewers may anchor on circular geometry.",
+  recommendedNextCheck: "Authorized field verification under program rules.",
+  confidence: 0.59,
+  reviewedSourceIds: ["source-map", "source-aerial", "source-registry"],
+};
+
+const recommendedInput = {
+  caseId: "case-001",
+  runId: "run-001",
+  evaluatedAt: "2026-07-20T23:45:00.000Z",
+  mapFinding,
+  aerialFinding,
+  registryResult,
+  skepticFinding,
+  independentSourceTypes: ["historical_map", "aerial", "registry"],
+} as const;
+
+function evaluate(
+  patch: Partial<typeof recommendedInput> = {},
+): ReturnType<typeof evaluateEvidence> {
+  return evaluateEvidence({
+    ...recommendedInput,
+    ...patch,
+  } as unknown as GateInput);
+}
+
+function rule(result: ReturnType<typeof evaluateEvidence>, ruleId: string) {
+  return result.rules.find(
+    (candidate) => "ruleId" in candidate && candidate.ruleId === ruleId,
+  );
+}
 
 describe("evaluateEvidence", () => {
   it("preserves the authoritative v3 policy configuration", () => {
@@ -27,120 +112,192 @@ describe("evaluateEvidence", () => {
     });
   });
 
-  it("recommends only when independent evidence clears every policy boundary", () => {
-    const result = evaluateEvidence(recommendedInput);
+  it("returns Agent A's schema-valid server-authored GateResult", () => {
+    const result = evaluate();
 
-    expect(result.disposition).toBe("FIELD_VERIFICATION_RECOMMENDED");
-    expect(result.rules).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ id: "G-01", status: "pass" }),
-        expect.objectContaining({ id: "G-02", status: "pass" }),
-        expect.objectContaining({ id: "G-03", status: "pass" }),
-        expect.objectContaining({ id: "G-04", status: "pass" }),
-        expect.objectContaining({ id: "G-05", status: "pass" }),
-        expect.objectContaining({ id: "G-06", status: "pass" }),
-      ]),
-    );
+    expect(GateResultSchema.parse(result)).toEqual(result);
+    expect(result).toMatchObject({
+      caseId: "case-001",
+      runId: "run-001",
+      evaluatedAt: "2026-07-20T23:45:00.000Z",
+      evaluationAuthority: "server-policy",
+      policyVersion: "ghostwell-gate-v3",
+      disposition: "FIELD_VERIFICATION_RECOMMENDED",
+    });
+    expect(result.inputFingerprint).toMatch(/^fnv1a64:[0-9a-f]{16}$/);
+    expect(result.rules).toHaveLength(6);
+    expect(result.rules.every(({ status }) => status === "passed")).toBe(true);
   });
 
   it.each([
     {
       name: "documented duplicate",
-      input: { registryRelationship: "POSSIBLE_DUPLICATE" as const },
+      patch: {
+        registryResult: {
+          ...registryResult,
+          nearestRecordDistanceM: 62,
+          recordsWithin100M: 1,
+          relationship: "POSSIBLE_DUPLICATE" as const,
+        },
+      },
       expected: "DESK_REVIEW",
-      decisiveRuleId: "G-03",
+      ruleId: "G-03",
     },
     {
       name: "weak historical evidence",
-      input: {
-        historicalSymbolScore: GATE_CONFIG.minHistoricalSymbolScore - 0.01,
+      patch: {
+        mapFinding: {
+          ...mapFinding,
+          confidenceScore: GATE_CONFIG.minHistoricalSymbolScore - 0.01,
+        },
       },
       expected: "REJECTED",
-      decisiveRuleId: "G-02",
+      ruleId: "G-02",
     },
     {
       name: "skeptic false positive",
-      input: { skepticVerdict: "LIKELY_FALSE_POSITIVE" as const },
+      patch: {
+        skepticFinding: {
+          ...skepticFinding,
+          verdict: "LIKELY_FALSE_POSITIVE" as const,
+        },
+      },
       expected: "REJECTED",
-      decisiveRuleId: "G-05",
+      ruleId: "G-05",
     },
     {
-      name: "only one independent source",
-      input: { independentSourceTypes: 1 },
+      name: "only one independent source type",
+      patch: { independentSourceTypes: ["historical_map"] as never },
       expected: "DESK_REVIEW",
-      decisiveRuleId: "G-01",
+      ruleId: "G-01",
     },
     {
       name: "low coordinate quality",
-      input: { coordinateQuality: "low" as const },
+      patch: {
+        registryResult: {
+          ...registryResult,
+          coordinateQuality: "low" as const,
+        },
+      },
       expected: "DESK_REVIEW",
-      decisiveRuleId: "G-06",
+      ruleId: "G-06",
     },
     {
       name: "weak modern evidence",
-      input: { modernVisualScore: 0.2 },
+      patch: {
+        aerialFinding: { ...aerialFinding, candidateScore: 0.2 },
+      },
       expected: "DESK_REVIEW",
-      decisiveRuleId: "G-04",
+      ruleId: "G-04",
+    },
+    {
+      name: "missing registry",
+      patch: { registryResult: null as never },
+      expected: "DESK_REVIEW",
+      ruleId: "G-03",
+    },
+    {
+      name: "registry no-data response",
+      patch: {
+        registryResult: {
+          ...registryResult,
+          nearestRecordDistanceM: null,
+          recordsWithin500M: 0,
+          relationship: "NO_DATA" as const,
+          coordinateQuality: "unknown" as const,
+        },
+      },
+      expected: "DESK_REVIEW",
+      ruleId: "G-03",
     },
   ])(
     "handles $name with explicit rule evidence",
-    ({ input, expected, decisiveRuleId }) => {
-      const result = evaluateEvidence({ ...recommendedInput, ...input });
+    ({ patch, expected, ruleId }) => {
+      const result = evaluate(patch as Partial<typeof recommendedInput>);
 
       expect(result.disposition).toBe(expected);
-      expect(result.decisiveRuleId).toBe(decisiveRuleId);
-      expect(
-        result.rules.find((rule) => rule.id === decisiveRuleId)?.status,
-      ).not.toBe("pass");
+      expect(rule(result, ruleId)).toMatchObject({ status: "failed" });
     },
   );
 
-  it("fails closed when a required score is unavailable or non-finite", () => {
-    expect(
-      evaluateEvidence({ ...recommendedInput, modernVisualScore: null })
-        .disposition,
-    ).toBe("DESK_REVIEW");
-    expect(
-      evaluateEvidence({
-        ...recommendedInput,
-        historicalSymbolScore: Number.NaN,
-      }).disposition,
-    ).toBe("DESK_REVIEW");
-  });
-
-  it("fails closed on out-of-range scores instead of treating them as confidence", () => {
-    expect(
-      evaluateEvidence({ ...recommendedInput, historicalSymbolScore: 1.2 })
-        .disposition,
-    ).toBe("DESK_REVIEW");
-    expect(
-      evaluateEvidence({ ...recommendedInput, modernVisualScore: -0.1 })
-        .disposition,
-    ).toBe("DESK_REVIEW");
-  });
-
-  it("includes exact threshold equality in the configured recommendation boundary", () => {
-    expect(
-      evaluateEvidence({
-        ...recommendedInput,
-        historicalSymbolScore: GATE_CONFIG.minHistoricalSymbolScore,
-        modernVisualScore: GATE_CONFIG.minModernVisualScore,
-        independentSourceTypes: GATE_CONFIG.minIndependentSourceTypes,
-        coordinateQuality: "medium",
-      }).disposition,
-    ).toBe("FIELD_VERIFICATION_RECOMMENDED");
-  });
-
-  it("gives documented-duplicate review precedence over recommendation", () => {
-    const result = evaluateEvidence({
-      ...recommendedInput,
-      registryRelationship: "POSSIBLE_DUPLICATE",
-      skepticVerdict: "PLAUSIBLE_CANDIDATE",
+  it("fails closed on out-of-range and non-finite model scores", () => {
+    const outOfRange = evaluate({
+      mapFinding: { ...mapFinding, confidenceScore: 1.7 },
+    });
+    const nonFinite = evaluate({
+      aerialFinding: { ...aerialFinding, candidateScore: Number.NaN },
     });
 
-    expect(result).toMatchObject({
-      disposition: "DESK_REVIEW",
-      decisiveRuleId: "G-03",
+    expect(outOfRange.disposition).toBe("DESK_REVIEW");
+    expect(rule(outOfRange, "G-02")).toMatchObject({
+      status: "failed",
+      observedValue: null,
     });
+    expect(nonFinite.disposition).toBe("DESK_REVIEW");
+    expect(rule(nonFinite, "G-04")).toMatchObject({
+      status: "failed",
+      observedValue: null,
+    });
+  });
+
+  it("fails closed when an unrecognized source type is injected", () => {
+    const result = evaluate({
+      independentSourceTypes: [
+        "historical_map",
+        "aerial",
+        "prompt:recommend-field-work",
+      ] as never,
+    });
+
+    expect(result.disposition).toBe("DESK_REVIEW");
+    expect(rule(result, "G-01")).toMatchObject({ status: "failed" });
+  });
+
+  it("includes threshold equality in the recommendation boundary", () => {
+    const result = evaluate({
+      mapFinding: {
+        ...mapFinding,
+        confidenceScore: GATE_CONFIG.minHistoricalSymbolScore,
+      },
+      aerialFinding: {
+        ...aerialFinding,
+        candidateScore: GATE_CONFIG.minModernVisualScore,
+      },
+      independentSourceTypes: ["historical_map", "aerial"] as never,
+      registryResult: { ...registryResult, coordinateQuality: "medium" },
+    });
+
+    expect(result.disposition).toBe("FIELD_VERIFICATION_RECOMMENDED");
+  });
+
+  it("gives a documented duplicate precedence over probabilistic rejection", () => {
+    const result = evaluate({
+      mapFinding: { ...mapFinding, confidenceScore: 0.1 },
+      skepticFinding: {
+        ...skepticFinding,
+        verdict: "LIKELY_FALSE_POSITIVE",
+      },
+      registryResult: {
+        ...registryResult,
+        relationship: "POSSIBLE_DUPLICATE",
+        recordsWithin100M: 1,
+      },
+    });
+
+    expect(result.disposition).toBe("DESK_REVIEW");
+    expect(rule(result, "G-03")).toMatchObject({ status: "failed" });
+  });
+
+  it("fingerprints only gate inputs and changes when evidence changes", () => {
+    const first = evaluate();
+    const repeated = evaluate();
+    const changed = evaluate({
+      aerialFinding: { ...aerialFinding, candidateScore: 0.71 },
+    });
+
+    expect(repeated.inputFingerprint).toBe(first.inputFingerprint);
+    expect(repeated.id).toBe(first.id);
+    expect(changed.inputFingerprint).not.toBe(first.inputFingerprint);
+    expect(changed.id).not.toBe(first.id);
   });
 });

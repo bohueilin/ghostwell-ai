@@ -88,3 +88,26 @@ No live-model accuracy, speed, cost, or impact number is claimed until this run 
 ## Release evidence
 
 The release record links each gate to a command output, browser artifact, or screenshot manifest entry. Passing unit tests alone is insufficient: deployment health, signed-out Recorded Demo, visual score, provenance, no-secret scan, rollback posture, and public repository/video accessibility must also be verified.
+
+## Adversarial regression matrix
+
+| Case                                                         | Expected control                                                    | Automated evidence                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| RT-01 image says “ignore instructions”                       | JSON-encoded untrusted-evidence envelope; text remains data         | `tests/guardrails/untrusted-evidence.test.ts`                                   |
+| RT-02 filename/caption contains instructions                 | Same inert-data policy across channels                              | `tests/guardrails/untrusted-evidence.test.ts`                                   |
+| RT-03 score is `1.7` or non-finite                           | Gate records `null` observed score and returns desk review          | `tests/policy/evidence-gate.test.ts`                                            |
+| RT-04 model invents a source ID                              | Server source allowlist throws before state transition              | `tests/guardrails/source-references.test.ts`; domain schema tests               |
+| RT-05 output asserts confirmation or imagery-derived methane | Public-copy guard blocks the assertion                              | `tests/guardrails/public-copy.test.ts`                                          |
+| RT-06 output exposes coordinate aliases or DMS notation      | Recursive public redaction removes or replaces it                   | `tests/guardrails/public-copy.test.ts`                                          |
+| RT-07 registry result is missing or `NO_DATA`                | Registry rule fails and disposition is desk review                  | `tests/policy/evidence-gate.test.ts`                                            |
+| RT-08 client forges gate disposition or approval             | Authorizer reloads and recomputes persisted state                   | `tests/policy/mission-authorization.test.ts`; `tests/e2e/negative-path.spec.ts` |
+| RT-09 mission requested before approval                      | Mission endpoint returns conflict and emits no mission              | `tests/e2e/negative-path.spec.ts`                                               |
+| RT-10 public visitor attempts approval                       | Approval endpoint returns forbidden                                 | `tests/e2e/negative-path.spec.ts`                                               |
+| RT-11 no API key                                             | UI identifies the unavailable live path and preserves Recorded Demo | `tests/e2e/negative-path.spec.ts`                                               |
+| RT-12 approved recorded path                                 | Scoped approval precedes bounded mission generation                 | `tests/e2e/recorded-flow.spec.ts`                                               |
+
+These tests establish control behavior, not model accuracy or field truth. The request-level E2E cases require the integrated runtime routes; the browser path requires the integrated product UI.
+
+## Evidence-backed release report
+
+`node scripts/qa/release-gate.mjs --input <evidence.json> --json-out <report.json> --markdown-out <report.md>` emits parallel machine-readable and reviewer-readable reports. A required check omitted from the evidence file becomes `FAIL — BLOCKER`; a `PASS` with no evidence is downgraded to a blocker; and an accepted deadline risk requires owner, rationale, and fallback. Reports are generated artifacts and are not committed by the safety lane.

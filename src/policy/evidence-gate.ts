@@ -1,50 +1,38 @@
+import { GateResultSchema } from "../domain/schemas";
+import type { EvidenceGate, GateEvaluationInput } from "../domain/services";
+import type {
+  AssetType,
+  GateDisposition,
+  GateResult,
+  GateRule,
+  RegistryResult,
+} from "../domain/types";
+
 export const GATE_CONFIG = {
-  minIndependentSourceTypes: 2,
   minHistoricalSymbolScore: 0.75,
   minModernVisualScore: 0.55,
   documentedMatchRadiusM: 100,
+  minIndependentSourceTypes: 2,
   allowLowCoordinateQualityForFieldRecommendation: false,
   rejectOnLikelyFalsePositive: true,
 } as const;
 
-export type GateDisposition =
-  "FIELD_VERIFICATION_RECOMMENDED" | "DESK_REVIEW" | "REJECTED";
+export const GATE_POLICY_VERSION = "ghostwell-gate-v3" as const;
 
-export type RegistryRelationship =
-  | "POSSIBLE_DUPLICATE"
-  | "NO_DOCUMENTED_MATCH_WITHIN_100M"
-  | "AMBIGUOUS"
-  | "NO_DATA";
-
-export type CoordinateQuality = "high" | "medium" | "low" | "unknown";
-
-export type SkepticVerdict =
-  "LIKELY_FALSE_POSITIVE" | "UNRESOLVED" | "PLAUSIBLE_CANDIDATE";
-
-export interface GateInput {
-  historicalSymbolScore: number | null;
-  modernVisualScore: number | null;
-  registryRelationship: RegistryRelationship;
-  independentSourceTypes: number;
-  coordinateQuality: CoordinateQuality;
-  skepticVerdict: SkepticVerdict;
+export interface GateInput extends Omit<GateEvaluationInput, "registryResult"> {
+  registryResult: RegistryResult | null;
+  evaluatedAt?: string;
 }
 
-export interface GateRuleResult {
-  id: `G-0${1 | 2 | 3 | 4 | 5 | 6}`;
-  status: "pass" | "review" | "fail";
-  observed: string | number | null;
-  threshold: string | number;
-  rationale: string;
-}
+const ALLOWED_SOURCE_TYPES = new Set<AssetType>([
+  "historical_map",
+  "aerial",
+  "registry",
+  "field",
+  "synthetic",
+]);
 
-export interface GateResult {
-  disposition: GateDisposition;
-  decisiveRuleId: GateRuleResult["id"] | null;
-  rules: GateRuleResult[];
-}
-
-function validScore(value: number | null): value is number {
+function validScore(value: unknown): value is number {
   return (
     typeof value === "number" &&
     Number.isFinite(value) &&
@@ -53,114 +41,175 @@ function validScore(value: number | null): value is number {
   );
 }
 
-export function evaluateEvidence(input: GateInput): GateResult {
-  const historicalScore = input.historicalSymbolScore;
-  const modernScore = input.modernVisualScore;
-  const historicalAvailable = validScore(historicalScore);
-  const modernAvailable = validScore(modernScore);
+function isKnownSourceType(value: unknown): value is AssetType {
+  return (
+    typeof value === "string" && ALLOWED_SOURCE_TYPES.has(value as AssetType)
+  );
+}
 
-  const rules: GateRuleResult[] = [
-    {
-      id: "G-01",
-      status:
-        Number.isInteger(input.independentSourceTypes) &&
-        input.independentSourceTypes >= GATE_CONFIG.minIndependentSourceTypes
-          ? "pass"
-          : "review",
-      observed: input.independentSourceTypes,
-      threshold: GATE_CONFIG.minIndependentSourceTypes,
-      rationale:
-        "At least two independent source types are required before field verification can be recommended.",
-    },
-    {
-      id: "G-02",
-      status: !historicalAvailable
-        ? "review"
-        : historicalScore >= GATE_CONFIG.minHistoricalSymbolScore
-          ? "pass"
-          : "fail",
-      observed: historicalAvailable ? historicalScore : null,
-      threshold: GATE_CONFIG.minHistoricalSymbolScore,
-      rationale:
-        "Historical map evidence must be available and clear enough to support a candidate.",
-    },
-    {
-      id: "G-03",
-      status:
-        input.registryRelationship === "NO_DOCUMENTED_MATCH_WITHIN_100M"
-          ? "pass"
-          : "review",
-      observed: input.registryRelationship,
-      threshold: "NO_DOCUMENTED_MATCH_WITHIN_100M",
-      rationale:
-        "A documented or ambiguous registry relationship requires human desk review.",
-    },
-    {
-      id: "G-04",
-      status: !modernAvailable
-        ? "review"
-        : modernScore >= GATE_CONFIG.minModernVisualScore
-          ? "pass"
-          : "review",
-      observed: modernAvailable ? modernScore : null,
-      threshold: GATE_CONFIG.minModernVisualScore,
-      rationale:
-        "Modern visual evidence must independently clear the configured similarity threshold.",
-    },
-    {
-      id: "G-05",
-      status:
-        input.skepticVerdict === "PLAUSIBLE_CANDIDATE"
-          ? "pass"
-          : input.skepticVerdict === "LIKELY_FALSE_POSITIVE"
-            ? "fail"
-            : "review",
-      observed: input.skepticVerdict,
-      threshold: "PLAUSIBLE_CANDIDATE",
-      rationale:
-        "The skeptic pass must not identify a likely false positive or unresolved contradiction.",
-    },
-    {
-      id: "G-06",
-      status:
-        input.coordinateQuality === "high" ||
-        input.coordinateQuality === "medium"
-          ? "pass"
-          : "review",
-      observed: input.coordinateQuality,
-      threshold: "high_or_medium",
-      rationale:
-        "Location quality must be sufficient for an authorized reviewer to plan verification safely.",
-    },
-  ];
+function canonicalGateInput(input: GateInput): string {
+  return JSON.stringify({
+    caseId: input.caseId,
+    runId: input.runId,
+    historicalSymbolScore: input.mapFinding?.confidenceScore ?? null,
+    modernVisualScore: input.aerialFinding?.candidateScore ?? null,
+    registryRelationship: input.registryResult?.relationship ?? null,
+    nearestRecordDistanceM:
+      input.registryResult?.nearestRecordDistanceM ?? null,
+    coordinateQuality: input.registryResult?.coordinateQuality ?? null,
+    skepticVerdict: input.skepticFinding?.verdict ?? null,
+    independentSourceTypes: [...input.independentSourceTypes].sort(),
+    policyVersion: GATE_POLICY_VERSION,
+  });
+}
 
-  const rule = (id: GateRuleResult["id"]) =>
-    rules.find((candidate) => candidate.id === id)!;
+function fnv1a32(value: string, seed: number): number {
+  let hash = seed >>> 0;
 
-  // Policy precedence is explicit: known registry relationships are never
-  // overridden by probabilistic evidence, and rejection rules precede review.
-  if (input.registryRelationship === "POSSIBLE_DUPLICATE") {
-    return { disposition: "DESK_REVIEW", decisiveRuleId: "G-03", rules };
-  }
-  if (rule("G-02").status === "fail") {
-    return { disposition: "REJECTED", decisiveRuleId: "G-02", rules };
-  }
-  if (rule("G-05").status === "fail") {
-    return { disposition: "REJECTED", decisiveRuleId: "G-05", rules };
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
   }
 
-  const firstReview = rules.find((candidate) => candidate.status !== "pass");
-  if (firstReview) {
-    return {
-      disposition: "DESK_REVIEW",
-      decisiveRuleId: firstReview.id,
-      rules,
-    };
+  return hash;
+}
+
+function fingerprint(input: GateInput): string {
+  const canonical = canonicalGateInput(input);
+  const high = fnv1a32(canonical, 0x811c9dc5).toString(16).padStart(8, "0");
+  const low = fnv1a32(canonical, 0x9e3779b9).toString(16).padStart(8, "0");
+
+  return `fnv1a64:${high}${low}`;
+}
+
+function evaluationTime(value: string | undefined): string {
+  if (value === undefined) {
+    return new Date().toISOString();
   }
 
+  const parsed = new Date(value);
+  return Number.isFinite(parsed.getTime()) ? parsed.toISOString() : value;
+}
+
+function rule(
+  ruleId: string,
+  passed: boolean,
+  observedValue: GateRule["observedValue"],
+  threshold: GateRule["threshold"],
+  rationale: string,
+): GateRule {
   return {
-    disposition: "FIELD_VERIFICATION_RECOMMENDED",
-    decisiveRuleId: null,
-    rules,
+    ruleId,
+    status: passed ? "passed" : "failed",
+    observedValue,
+    threshold,
+    rationale,
   };
 }
+
+export function evaluateEvidence(input: GateInput): GateResult {
+  const historicalScore = input.mapFinding?.confidenceScore;
+  const modernScore = input.aerialFinding?.candidateScore;
+  const historicalScoreValid = validScore(historicalScore);
+  const modernScoreValid = validScore(modernScore);
+  const sourceTypesValid =
+    input.independentSourceTypes.every(isKnownSourceType);
+  const independentSourceCount = new Set(
+    input.independentSourceTypes.filter(isKnownSourceType),
+  ).size;
+  const independentSourcesPass =
+    sourceTypesValid &&
+    independentSourceCount >= GATE_CONFIG.minIndependentSourceTypes;
+  const registryRelationship = input.registryResult?.relationship ?? null;
+  const registryPass =
+    registryRelationship === "NO_DOCUMENTED_MATCH_WITHIN_100M";
+  const skepticVerdict = input.skepticFinding?.verdict ?? null;
+  const skepticPass = skepticVerdict === "PLAUSIBLE_CANDIDATE";
+  const coordinateQuality = input.registryResult?.coordinateQuality ?? null;
+  const coordinatePass =
+    coordinateQuality === "high" || coordinateQuality === "medium";
+
+  const rules: GateRule[] = [
+    rule(
+      "G-01",
+      independentSourcesPass,
+      sourceTypesValid ? independentSourceCount : "INVALID_SOURCE_TYPE",
+      GATE_CONFIG.minIndependentSourceTypes,
+      "At least two distinct recognized source types are required before field verification can be recommended.",
+    ),
+    rule(
+      "G-02",
+      historicalScoreValid &&
+        historicalScore >= GATE_CONFIG.minHistoricalSymbolScore,
+      historicalScoreValid ? historicalScore : null,
+      GATE_CONFIG.minHistoricalSymbolScore,
+      "Historical evidence must contain a valid bounded score that clears the configured threshold.",
+    ),
+    rule(
+      "G-03",
+      registryPass,
+      registryRelationship ?? "MISSING_REGISTRY",
+      "NO_DOCUMENTED_MATCH_WITHIN_100M",
+      "A missing, documented, ambiguous, or unavailable registry relationship requires desk review.",
+    ),
+    rule(
+      "G-04",
+      modernScoreValid && modernScore >= GATE_CONFIG.minModernVisualScore,
+      modernScoreValid ? modernScore : null,
+      GATE_CONFIG.minModernVisualScore,
+      "Modern visual evidence must contain a valid bounded score that independently clears the configured threshold.",
+    ),
+    rule(
+      "G-05",
+      skepticPass,
+      skepticVerdict ?? "MISSING_SKEPTIC",
+      "PLAUSIBLE_CANDIDATE",
+      "An unresolved or likely-false-positive challenge cannot support a field recommendation.",
+    ),
+    rule(
+      "G-06",
+      coordinatePass,
+      coordinateQuality ?? "MISSING_REGISTRY",
+      "high_or_medium",
+      "Location quality must be high or medium before an authorized reviewer can consider field verification.",
+    ),
+  ];
+
+  let disposition: GateDisposition;
+
+  // The v3 precedence is explicit: a possible documented duplicate always
+  // returns desk review before probabilistic rejection rules are considered.
+  if (registryRelationship === "POSSIBLE_DUPLICATE") {
+    disposition = "DESK_REVIEW";
+  } else if (!historicalScoreValid || !modernScoreValid) {
+    disposition = "DESK_REVIEW";
+  } else if (historicalScore < GATE_CONFIG.minHistoricalSymbolScore) {
+    disposition = "REJECTED";
+  } else if (
+    GATE_CONFIG.rejectOnLikelyFalsePositive &&
+    skepticVerdict === "LIKELY_FALSE_POSITIVE"
+  ) {
+    disposition = "REJECTED";
+  } else if (rules.some(({ status }) => status !== "passed")) {
+    disposition = "DESK_REVIEW";
+  } else {
+    disposition = "FIELD_VERIFICATION_RECOMMENDED";
+  }
+
+  const inputFingerprint = fingerprint(input);
+  return GateResultSchema.parse({
+    id: `gate-${inputFingerprint.slice("fnv1a64:".length)}`,
+    caseId: input.caseId,
+    runId: input.runId,
+    evaluatedAt: evaluationTime(input.evaluatedAt),
+    evaluationAuthority: "server-policy",
+    inputFingerprint,
+    policyVersion: GATE_POLICY_VERSION,
+    disposition,
+    rules,
+  });
+}
+
+export const evidenceGate: EvidenceGate = {
+  evaluate: evaluateEvidence,
+};
