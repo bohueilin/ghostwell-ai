@@ -9,7 +9,7 @@
 - [ ] Live/testable project free through judging.
 - [ ] Publicly visible YouTube demo under 3:00 with audio.
 - [ ] Video explains both the product and Codex/GPT-5.6 use.
-- [ ] `/feedback` Codex Session ID captured from this primary task.
+- [x] `/feedback` Codex Session ID captured from this primary task.
 - [ ] Devpost submitted before 16:30 PDT target.
 
 ## Product proof
@@ -64,4 +64,4 @@
 - Repository: https://github.com/bohueilin/ghostwell-ai
 - YouTube: pending
 - Devpost draft/submission: pending
-- `/feedback` Session ID: pending owner capture from this task
+- `/feedback` Session ID: `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`

@@ -8,7 +8,7 @@
 - **Repository:** https://github.com/bohueilin/ghostwell-ai
 - **Live project:** `[LIVE_URL]`
 - **Public YouTube demo:** `[YOUTUBE_URL]`
-- **Codex /feedback Session ID:** `[SESSION_ID]`
+- **Codex /feedback Session ID:** `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`
 - **License:** MIT for code and original project assets; source context retains its listed terms.
 
 ## Short description
