@@ -56,6 +56,8 @@ function canonicalGateInput(input: GateInput): string {
     registryRelationship: input.registryResult?.relationship ?? null,
     nearestRecordDistanceM:
       input.registryResult?.nearestRecordDistanceM ?? null,
+    recordsWithin100M: input.registryResult?.recordsWithin100M ?? null,
+    recordsWithin500M: input.registryResult?.recordsWithin500M ?? null,
     coordinateQuality: input.registryResult?.coordinateQuality ?? null,
     skepticVerdict: input.skepticFinding?.verdict ?? null,
     independentSourceTypes: [...input.independentSourceTypes].sort(),
@@ -122,7 +124,15 @@ export function evaluateEvidence(input: GateInput): GateResult {
     independentSourceCount >= GATE_CONFIG.minIndependentSourceTypes;
   const registryRelationship = input.registryResult?.relationship ?? null;
   const registryPass =
-    registryRelationship === "NO_DOCUMENTED_MATCH_WITHIN_100M";
+    registryRelationship === "NO_DOCUMENTED_MATCH_WITHIN_100M" &&
+    input.registryResult?.recordsWithin100M === 0 &&
+    input.registryResult.nearestRecordDistanceM !== null &&
+    input.registryResult.nearestRecordDistanceM >
+      GATE_CONFIG.documentedMatchRadiusM;
+  const registryObserved =
+    registryRelationship === "NO_DOCUMENTED_MATCH_WITHIN_100M" && !registryPass
+      ? "INCONSISTENT_REGISTRY_RESULT"
+      : (registryRelationship ?? "MISSING_REGISTRY");
   const skepticVerdict = input.skepticFinding?.verdict ?? null;
   const skepticPass = skepticVerdict === "PLAUSIBLE_CANDIDATE";
   const coordinateQuality = input.registryResult?.coordinateQuality ?? null;
@@ -148,7 +158,7 @@ export function evaluateEvidence(input: GateInput): GateResult {
     rule(
       "G-03",
       registryPass,
-      registryRelationship ?? "MISSING_REGISTRY",
+      registryObserved,
       "NO_DOCUMENTED_MATCH_WITHIN_100M",
       "A missing, documented, ambiguous, or unavailable registry relationship requires desk review.",
     ),

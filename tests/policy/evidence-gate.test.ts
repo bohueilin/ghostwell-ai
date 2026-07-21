@@ -210,6 +210,19 @@ describe("evaluateEvidence", () => {
       expected: "DESK_REVIEW",
       ruleId: "G-03",
     },
+    {
+      name: "internally inconsistent no-match registry result",
+      patch: {
+        registryResult: {
+          ...registryResult,
+          nearestRecordDistanceM: 55,
+          recordsWithin100M: 1,
+          relationship: "NO_DOCUMENTED_MATCH_WITHIN_100M" as const,
+        },
+      },
+      expected: "DESK_REVIEW",
+      ruleId: "G-03",
+    },
   ])(
     "handles $name with explicit rule evidence",
     ({ patch, expected, ruleId }) => {
