@@ -28,24 +28,24 @@ Do not treat the reference score as a product score; no runnable interface exist
 
 ## Screenshot matrix
 
-| Screen / state          | Viewport                     | Round | Status              | Artifact                                                                           |
-| ----------------------- | ---------------------------- | ----: | ------------------- | ---------------------------------------------------------------------------------- |
-| Homepage                | 1440x1000                    |     3 | Pass                | [Desktop](visual-reviews/round-3/home-desktop-1440x1000.png)                       |
-| Homepage                | 390x844                      |     3 | Pass                | [Mobile](visual-reviews/round-3/home-mobile-390x844.png)                           |
-| Homepage 200% reflow    | 195x422 CSS px at DPR 2      |     3 | Pass                | [Zoom](visual-reviews/round-3/home-mobile-zoom200-390x844.png)                     |
-| Investigation initial   | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-initial-desktop-1440x1000.png)        |
-| Specialists complete    | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-specialists-desktop-1440x1000.png)    |
-| Skeptic challenge       | desktop / mobile             |     3 | Pass · P0 closed    | [Desktop](visual-reviews/round-3/investigate-skeptic-desktop-1440x1000.png)        |
-| Gate result             | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-gate-overview-desktop-1440x1000.png)  |
-| Human approval          | 1440x1000                    |     3 | Pass · P0 closed    | [Artifact](visual-reviews/round-3/investigate-post-approval-desktop-1440x1000.png) |
-| Dossier direct / locked | 390x844                      |     3 | Pass                | [Mobile](visual-reviews/round-3/dossier-locked-mobile-390x844.png)                 |
-| Dossier authorized      | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/dossier-authorized-mission-desktop-1440x1000.png) |
-| Presentation            | 1280x720                     |     3 | Settled frames pass | [Stage 1](visual-reviews/round-3/present-stage1-native-1280x720.png)               |
-| Presentation policy     | desktop / tablet / mobile    |     3 | Pass · mobile P1    | [Mobile](visual-reviews/round-3/present-stage5-mobile-390x844.png)                 |
-| Presentation trace      | 1280x720 / responsive        |     3 | Pass · spacing P1   | [720p](visual-reviews/round-3/present-stage7-native-1280x720.png)                  |
-| No-key fallback         | desktop / mobile             |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png)         |
-| Video thumbnail         | 1280x720 and 320x180 preview |     3 | Pass                | [Preview](visual-reviews/round-3/present-stage1-preview-320x180.png)               |
-| Codex build story       | desktop / tablet / mobile    |     3 | Pass                | [Desktop](visual-reviews/round-3/build-trace-desktop-1440x1000.png)                |
+| Screen / state          | Viewport                             | Round | Status              | Artifact                                                                           |
+| ----------------------- | ------------------------------------ | ----: | ------------------- | ---------------------------------------------------------------------------------- |
+| Homepage                | 1440x1000                            |     3 | Pass                | [Desktop](visual-reviews/round-3/home-desktop-1440x1000.png)                       |
+| Homepage                | 390x844                              |     3 | Pass                | [Mobile](visual-reviews/round-3/home-mobile-390x844.png)                           |
+| Homepage 200% reflow    | 195x422 CSS px at DPR 2              |     3 | Pass                | [Zoom](visual-reviews/round-3/home-mobile-zoom200-390x844.png)                     |
+| Investigation initial   | desktop / tablet / mobile            |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-initial-desktop-1440x1000.png)        |
+| Specialists complete    | desktop / mobile                     |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-specialists-desktop-1440x1000.png)    |
+| Skeptic challenge       | desktop / mobile                     |     3 | Pass · P0 closed    | [Desktop](visual-reviews/round-3/investigate-skeptic-desktop-1440x1000.png)        |
+| Gate result             | desktop / mobile                     |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-gate-overview-desktop-1440x1000.png)  |
+| Human approval          | 1440x1000                            |     3 | Pass · P0 closed    | [Artifact](visual-reviews/round-3/investigate-post-approval-desktop-1440x1000.png) |
+| Dossier direct / locked | 390x844                              |     3 | Pass                | [Mobile](visual-reviews/round-3/dossier-locked-mobile-390x844.png)                 |
+| Dossier authorized      | desktop / tablet / mobile            |     3 | Pass                | [Desktop](visual-reviews/round-3/dossier-authorized-mission-desktop-1440x1000.png) |
+| Presentation            | 1280x720                             |     3 | Settled frames pass | [Stage 1](visual-reviews/round-3/present-stage1-native-1280x720.png)               |
+| Presentation policy     | desktop / tablet / mobile            |     3 | Pass · mobile P1    | [Mobile](visual-reviews/round-3/present-stage5-mobile-390x844.png)                 |
+| Presentation trace      | 1280x720 / responsive                |     3 | Pass · spacing P1   | [720p](visual-reviews/round-3/present-stage7-native-1280x720.png)                  |
+| No-key fallback         | desktop / mobile                     |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png)         |
+| Video thumbnail         | 1280x720; native + 320 px inspection |     3 | Pass                | [Canonical thumbnail](../submission/VIDEO_THUMBNAIL.png)                           |
+| Codex build story       | desktop / tablet / mobile            |     3 | Pass                | [Desktop](visual-reviews/round-3/build-trace-desktop-1440x1000.png)                |
 
 ## Round 1 — Composition and five-second comprehension
 

@@ -5,7 +5,7 @@
 ## Fast path — no credentials (under three minutes)
 
 1. Open https://ghostwell-ai.bohueilin.chatgpt.site in a clean browser window.
-2. Select **Open the investigation**.
+2. Select **Run an evidence investigation**.
 3. Keep **Recorded Demo** selected and use the default selected case.
 4. Select **Run recorded investigation**.
 5. Watch the independent Map, Aerial, and deterministic Registry stages.

@@ -12,9 +12,11 @@
 
 **Round 3 evidence commit:** `9745bde`
 
+**Verified artifact-package commit:** `d05b09cee5db0904a0b910cd1763b4471ebc2b71`
+
 **Current phase:** The governed product, full browser regression, independent visual gate, and local narrated video are complete. Exact-SHA packaging, public deployment, and account-bound YouTube/Devpost writes remain.
 
-**Overall release verdict:** **NO-GO for final submission; GO for release-candidate deployment.** Product evidence is green and Visual QA Round 3 passed 92/100 with no P0. Final submission remains blocked only by exact final-SHA public deployment/readback plus authenticated YouTube and Devpost actions.
+**Overall release verdict:** **NO-GO for final submission; GO for release-candidate deployment.** Product evidence is green and Visual QA Round 3 passed 92/100 with no P0. Final submission still requires a post-documentation exact-SHA quality/readback pass, public deployment, and authenticated YouTube/Devpost actions.
 
 ## Deadline budget
 

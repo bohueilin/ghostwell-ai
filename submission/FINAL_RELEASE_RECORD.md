@@ -8,6 +8,8 @@
 
 **Round 3 evidence commit:** `9745bde`
 
+**Verified artifact-package commit:** `d05b09cee5db0904a0b910cd1763b4471ebc2b71`
+
 **Final release commit:** `PENDING`
 
 **Release owner:** Integration Supervisor
@@ -145,7 +147,7 @@ Release can be marked **GO** only when all of the following are true:
 - [ ] Devpost is submitted and read back with correct live, repository, video, and Session ID fields.
 - [x] Residual risks are disclosed without overstating production readiness or real-world impact.
 
-**Final verdict:** `NO-GO — exact-SHA deployment and authenticated external submission actions remain`
+**Final verdict:** `NO-GO — final documentation SHA verification, deployment, and authenticated external submission actions remain`
 
 **Signed by:** `PENDING`
 

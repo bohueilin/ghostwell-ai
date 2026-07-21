@@ -96,7 +96,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), select **Open the investigation**, keep **Recorded Demo** selected, and run a case. No API key is needed.
+Open [http://localhost:3000](http://localhost:3000), select **Run an evidence investigation**, keep **Recorded Demo** selected, and run a case. No API key is needed.
 
 ### Live GPT-5.6
 

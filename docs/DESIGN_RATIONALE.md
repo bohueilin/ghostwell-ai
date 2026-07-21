@@ -48,7 +48,7 @@ The Evidence Lens aligns an abstract historical survey and current surface scene
 6. a compact six-rule policy preview; and
 7. explicit synthetic-demonstration and perception/permission labels.
 
-The composition remains legible as a still. Source scenes are labeled `SYNTHETIC DEMONSTRATION`; specialist results are labeled `RECORDED MODEL OUTPUT` until the Integration Supervisor wires the validated public-case pack.
+The composition remains legible as a still. Source scenes are labeled `SYNTHETIC DEMONSTRATION`; specialist results are labeled `RECORDED MODEL OUTPUT`. The integrated experience binds both to the validated six-case public pack.
 
 ## Modes and resilience states
 
@@ -68,6 +68,6 @@ Functional surfaces use only 2 px, 8 px, or pill radii. Background grids and pap
 
 ## Key tradeoffs
 
-- The Agent C branch uses typed local presentational models so the complete experience can render before domain/runtime integration. Those models are intentionally isolated under `components/**` and are the replacement seam for Agent A/D public contracts.
-- Exact public case IDs, locations, years, source claims, and measured outputs are not asserted by the placeholder experience. The Integration Supervisor must replace the synthetic case list with Agent D's validated six-case pack.
-- The browser backend was unavailable in this agent session. Source, type, build, and server-render verification were completed here; independent screenshot critique remains an explicit Agent G/Supervisor release gate.
+- Typed presentational models remain isolated under `components/**`, while adapters bind them to validated public case/runtime contracts. This keeps layout work independent without making UI fixtures an authority.
+- The product uses a small six-case synthetic demonstration pack rather than implying bulk or field-validated coverage. Exact operational locations remain server-only; public location copy is generalized.
+- Three independent screenshot-review rounds were binding release gates. The first two rejected the build; Round 3 passed at 92/100 with every category at least 8/10 and no P0 defect.

@@ -22,11 +22,11 @@ GhostWell is a prototype for authorized professional workflows. It does not conf
 ### Chapters
 
 - 0:00 The forgotten-infrastructure problem
-- 0:12 GhostWell product thesis
-- 0:25 Cross-era investigation
-- 0:42 Independent GPT-5.6 specialists
-- 1:08 Skeptic challenge
-- 1:28 Deterministic gate and approval boundary
-- 1:50 Evidence trace and safety
-- 2:05 Built with Codex and GPT-5.6
-- 2:30 Impact and platform vision
+- 0:15 GhostWell product thesis
+- 0:29 Cross-era investigation
+- 0:43 Independent GPT-5.6 specialists
+- 1:01 Skeptic challenge
+- 1:14 Deterministic gate and approval boundary
+- 1:36 Evidence trace and safety
+- 1:52 Built with Codex and GPT-5.6
+- 2:12 Impact and platform vision
