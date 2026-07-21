@@ -108,6 +108,29 @@ describe("evaluateEvidence", () => {
     ).toBe("DESK_REVIEW");
   });
 
+  it("fails closed on out-of-range scores instead of treating them as confidence", () => {
+    expect(
+      evaluateEvidence({ ...recommendedInput, historicalSymbolScore: 1.2 })
+        .disposition,
+    ).toBe("DESK_REVIEW");
+    expect(
+      evaluateEvidence({ ...recommendedInput, modernVisualScore: -0.1 })
+        .disposition,
+    ).toBe("DESK_REVIEW");
+  });
+
+  it("includes exact threshold equality in the configured recommendation boundary", () => {
+    expect(
+      evaluateEvidence({
+        ...recommendedInput,
+        historicalSymbolScore: GATE_CONFIG.minHistoricalSymbolScore,
+        modernVisualScore: GATE_CONFIG.minModernVisualScore,
+        independentSourceTypes: GATE_CONFIG.minIndependentSourceTypes,
+        coordinateQuality: "medium",
+      }).disposition,
+    ).toBe("FIELD_VERIFICATION_RECOMMENDED");
+  });
+
   it("gives documented-duplicate review precedence over recommendation", () => {
     const result = evaluateEvidence({
       ...recommendedInput,

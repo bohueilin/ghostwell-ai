@@ -44,15 +44,20 @@ export interface GateResult {
   rules: GateRuleResult[];
 }
 
-function finiteScore(value: number | null): value is number {
-  return typeof value === "number" && Number.isFinite(value);
+function validScore(value: number | null): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= 1
+  );
 }
 
 export function evaluateEvidence(input: GateInput): GateResult {
   const historicalScore = input.historicalSymbolScore;
   const modernScore = input.modernVisualScore;
-  const historicalAvailable = finiteScore(historicalScore);
-  const modernAvailable = finiteScore(modernScore);
+  const historicalAvailable = validScore(historicalScore);
+  const modernAvailable = validScore(modernScore);
 
   const rules: GateRuleResult[] = [
     {

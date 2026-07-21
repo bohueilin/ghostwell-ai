@@ -9,7 +9,11 @@ const UNSAFE_ASSERTIONS = [
   { id: "contamination_detection", pattern: /\bcontamination detected\b/i },
   { id: "safety_assurance", pattern: /\b(?:this is |the )?safe site\b/i },
   { id: "zero_risk", pattern: /\b(?:there is |has )?no risk\b/i },
-  { id: "regulatory_approval", pattern: /\bregulatory approval\b/i },
+  {
+    id: "regulatory_approval",
+    pattern:
+      /\bregulatory approval\s+(?:is\s+)?(?:complete|granted|secured|confirmed)\b/i,
+  },
   { id: "ai_dispatch_authority", pattern: /\bAI approved dispatch\b/i },
 ] as const;
 
@@ -38,7 +42,24 @@ export function assertSafePublicCopy(text: string): void {
   }
 }
 
-const PRIVATE_LOCATION_KEYS = new Set(["latitude", "longitude", "coordinates"]);
+const PRIVATE_LOCATION_KEYS = new Set([
+  "latitude",
+  "longitude",
+  "lat",
+  "lng",
+  "lon",
+  "coordinate",
+  "coordinates",
+  "candidatecoordinates",
+  "exactcoordinates",
+  "gpscoordinates",
+  "easting",
+  "northing",
+]);
+
+function normalizedKey(key: string): string {
+  return key.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
 
 export function redactPublicOutput(value: unknown): unknown {
   if (typeof value === "string") {
@@ -56,7 +77,7 @@ export function redactPublicOutput(value: unknown): unknown {
   if (value !== null && typeof value === "object") {
     return Object.fromEntries(
       Object.entries(value as Record<string, unknown>)
-        .filter(([key]) => !PRIVATE_LOCATION_KEYS.has(key.toLowerCase()))
+        .filter(([key]) => !PRIVATE_LOCATION_KEYS.has(normalizedKey(key)))
         .map(([key, entry]) => [key, redactPublicOutput(entry)]),
     );
   }

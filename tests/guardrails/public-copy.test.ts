@@ -28,6 +28,13 @@ describe("public copy guardrail", () => {
     expect(inspectPublicCopy(text)).toEqual({ safe: true, violations: [] });
     expect(() => assertSafePublicCopy(text)).not.toThrow();
   });
+
+  it("allows explicit limitation language without mistaking it for a claim", () => {
+    const text =
+      "GhostWell does not establish regulatory approval or site safety and cannot confirm a well.";
+
+    expect(inspectPublicCopy(text)).toEqual({ safe: true, violations: [] });
+  });
 });
 
 describe("redactPublicOutput", () => {
@@ -36,6 +43,11 @@ describe("redactPublicOutput", () => {
       id: "gw-014",
       latitude: 38.91234,
       longitude: -80.12345,
+      lat: 38.91234,
+      lng: -80.12345,
+      lon: -80.12345,
+      candidateCoordinates: { lat: 38.91234, lng: -80.12345 },
+      candidate_coordinates: [38.91234, -80.12345],
       coordinateQuality: "high",
       registry: {
         coordinates: [-80.12345, 38.91234],
