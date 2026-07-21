@@ -1,55 +1,48 @@
 # Screenshot Manifest
 
-**Status:** final release captures pending.
+**Status:** Round 3 release proof complete.
 
-Rounds 1 and 2 are historical critique evidence, not final-release screenshots. Their exact reviewed builds, capture times, viewports, files, hashes, findings, and reject verdicts are recorded in:
+**Rendered product commit:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
 
-- `docs/visual-reviews/round-1/review.md` — build `c8f50cfecf47`, 80/100, reject.
-- `docs/visual-reviews/round-2/review.md` — build `6325562e935e`, 82/100, reject.
+**Capture session completed:** 2026-07-21 01:18 PDT
 
-The final entries below must all be recaptured from one immutable release SHA after Round 3 corrections. No row is complete until it records commit, Pacific timestamp, route/query, exact viewport, mode, run state, artifact SHA-256, review round, and accepted defect decision.
+**Browser:** Playwright Chromium
 
-| ID  | Final surface / state                                 | Viewport | Final artifact | Status                                                                              |
-| --- | ----------------------------------------------------- | -------- | -------------- | ----------------------------------------------------------------------------------- |
-| H-D | Homepage, first viewport                              | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| H-M | Homepage, guided mobile narrative                     | 390×844  | `pending`      | Round 3 capture pending                                                             |
-| I-0 | Investigation, Recorded Demo initial                  | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| I-S | Independent specialists complete                      | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| I-K | Skeptic challenge, complete content visible           | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| I-G | Six-rule gate ledger                                  | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| I-A | Separate Recorded Demo approval boundary              | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| C-L | Direct dossier route, mission locked                  | 1440×900 | `pending`      | Final negative-state capture pending                                                |
-| C-D | Authorized Recorded Demo dossier via run/mission refs | 1440×900 | `pending`      | Round 3 capture pending                                                             |
-| C-M | Authorized dossier, mobile                            | 390×844  | `pending`      | Round 3 capture pending                                                             |
-| P-1 | Presentation opening                                  | 1280×720 | `pending`      | Round 3 capture pending                                                             |
-| P-2 | Presentation gate / permission boundary               | 1280×720 | `pending`      | Round 3 capture pending                                                             |
-| N-K | Live selected, no key / safe fallback                 | 1440×900 | `pending`      | Final negative-state capture pending                                                |
-| E-T | Timeout or typed error / abstention                   | 1440×900 | `pending`      | Final negative-state capture pending                                                |
-| T-V | Final video thumbnail                                 | 1280×720 | `pending`      | Source exists at `public/visuals/video-thumbnail-v3.png`; final review/copy pending |
+**Formal review:** `docs/visual-reviews/round-3/review.md` — **PASS, 92/100**, every category >=8/10, no P0.
 
-## Per-artifact metadata template
+The complete 56-file evidence set, curated proof index, hashes, and exclusions are recorded in `docs/visual-reviews/round-3/manifest.md`. The final release commit is a descendant of the rendered product commit; no product code changed after these captures. Release-document and artifact-only commits do not change the rendered application.
 
-```yaml
-id:
-commit:
-captured_at_pdt:
-route_and_query:
-viewport:
-mode:
-run_state:
-browser:
-artifact_path:
-artifact_sha256:
-review_round: 3
-accepted_defects: none
-```
+## Curated submission proof
+
+| ID  | Route / state                                    | Viewport                | Mode / run state                  | Artifact                                                                       | SHA-256                                                            | Review / accepted defect                                       |
+| --- | ------------------------------------------------ | ----------------------- | --------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------- |
+| H-D | `/`, first viewport                              | 1440x1000               | Recorded Demo entry               | `docs/visual-reviews/round-3/home-desktop-1440x1000.png`                       | `36ed06361a713202d7a48ef0aa7e4d73ccf24e696f39a51cf9a812f5a2e596e5` | Round 3 pass; none                                             |
+| H-M | `/`, guided mobile narrative                     | 390x844                 | Recorded Demo entry               | `docs/visual-reviews/round-3/home-mobile-390x844.png`                          | `b5b9471cda98c942527f939268e56ed9012851e9db489aa696ac9d6162c24cfe` | Round 3 pass; none                                             |
+| H-Z | `/`, 200% reflow proxy                           | 195x422 CSS px at DPR 2 | Recorded Demo entry               | `docs/visual-reviews/round-3/home-mobile-zoom200-390x844.png`                  | `46c67541b118d79d7ca5eda8a83f088a3ec697f466ff5944894f8358fb9eb71f` | Round 3 pass; none                                             |
+| I-0 | `/investigate`, initial                          | 1440x1000               | Recorded Demo / idle              | `docs/visual-reviews/round-3/investigate-initial-desktop-1440x1000.png`        | `e4489d3f80556ce2418dd3a1822fde44883afebd057da1a5fa7a459d7a859b91` | Round 3 pass; none                                             |
+| I-S | `/investigate`, specialists complete             | 1440x1000               | Recorded Demo / running           | `docs/visual-reviews/round-3/investigate-specialists-desktop-1440x1000.png`    | `faf1fc3a295cf840e7d905f117636410c9702890e744ccab0cc4af908fe5b72d` | Round 3 pass; none                                             |
+| I-K | `/investigate`, complete Skeptic challenge       | 1440x1000               | Recorded Demo / running           | `docs/visual-reviews/round-3/investigate-skeptic-desktop-1440x1000.png`        | `9cd1c4d23227b33f8a64ea993dbd8cebcbc20d7eb8fa6dbea19f18062edee8e8` | Round 3 pass; none                                             |
+| I-G | `/investigate`, six-rule policy gate             | 1440x1000               | Recorded Demo / gate complete     | `docs/visual-reviews/round-3/investigate-gate-overview-desktop-1440x1000.png`  | `ab8ca0cb5380c8e1a6fd13d482f9487beac8198458bccb4428f4ae17e067890e` | Round 3 pass; mobile discovery cue is accepted P1 G3-VIS-03    |
+| I-A | `/investigate`, separate authorization boundary  | 1440x1000               | Recorded Demo / approved          | `docs/visual-reviews/round-3/investigate-post-approval-desktop-1440x1000.png`  | `db55019b684b79be7e5efdca9b341dc7f1ec4268b2dc198e4102ce0905c56fb2` | Round 3 pass; none                                             |
+| C-L | `/case/gw-strong-candidate`, direct view         | 390x844                 | Mission locked                    | `docs/visual-reviews/round-3/dossier-locked-mobile-390x844.png`                | `429209d824e125d1cf4cf48e8c4953bf73197dcba42bc2ce13a0ef77cf923b53` | Round 3 pass; none                                             |
+| C-D | `/case/gw-strong-candidate`, bound run + mission | 1440x1000               | Recorded Demo / authorized        | `docs/visual-reviews/round-3/dossier-authorized-mission-desktop-1440x1000.png` | `4d7d27cff405ddeb0e7e713ebd37c61de00289217dd6bb55443c924dd2f5a2ab` | Round 3 pass; none                                             |
+| C-M | `/case/gw-strong-candidate`, bound run + mission | 390x844                 | Recorded Demo / authorized        | `docs/visual-reviews/round-3/dossier-authorized-mission-mobile-390x844.png`    | `5e2e05aba4acb416245e9af2570bcae05692e4c0aaa26d8e0d78b7520c9f1caf` | Round 3 pass; none                                             |
+| P-1 | `/present?stage=1`, archive opening              | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage1-native-1280x720.png`               | `fc92f13633e48331fe3de47f124b68b38479011cee9bdcd3f6b2100c34cd2d09` | Round 3 pass; none                                             |
+| P-5 | `/present?stage=5`, policy gate                  | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage5-native-1280x720.png`               | `ee373befe393a228ef691cc116a229eaa4c7b83416514195fc6375fab4d58540` | Round 3 pass; mobile policy microtype is accepted P1 G3-VIS-01 |
+| P-7 | `/present?stage=7`, audit trace                  | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage7-native-1280x720.png`               | `5411a075dfe13fd448ab26373e2063d221ccb6a6d60ee16dac86194e650f6429` | Round 3 pass; trace spacing is accepted P1 G3-VIS-02           |
+| N-K | `/investigate`, Live selected without server key | 1440x1000               | Live / typed unavailable fallback | `docs/visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png`         | `3a787bbd02d5887558f391a2b8d57c7838e5494f1ce7b9f1b03ff2a03eae4772` | Round 3 pass; no Live result simulated                         |
+| T-V | Submission thumbnail                             | 1280x720                | Standalone video art              | `submission/VIDEO_THUMBNAIL.png`                                               | `3623963dab8a8e180c59bbc1ec9e6121b92f34acf709af5ac2cb53e5c1e94338` | Round 3 pass; none                                             |
+
+## Explicit exclusions
+
+`present-stage2-native-1280x720.png` and `present-stage6-native-1280x720.png` were captured during in-progress slide motion. They are retained as raw evidence but excluded from paused-frame proof and the score. The final demo video uses independently recaptured, settled Stage 2 and Stage 6 frames.
 
 ## Capture safety checklist
 
-- [ ] No API key, cookie, session token, email, notification, bookmark, or personal data.
-- [ ] No exact coordinate pair, latitude/longitude field, actionable site direction, or unredacted private case field.
-- [ ] Recorded states visibly say Recorded Demo; no replayed output is labeled Live.
-- [ ] Synthetic imagery and generalized location are visible where relevant.
-- [ ] Strongest disposition is exactly `FIELD_VERIFICATION_RECOMMENDED`; no “confirmed well” claim appears.
-- [ ] Approval screenshot is described as a demonstration authority, not authenticated production identity.
-- [ ] Native-resolution files have been inspected for clipping, overlap, tiny text, focus artifacts, and stale controls.
+- [x] No API key, cookie, session token, email, notification, bookmark, or personal data.
+- [x] No exact coordinate pair, latitude/longitude field, actionable site direction, or unredacted private case field.
+- [x] Recorded states visibly say Recorded Demo; no replayed output is labeled Live.
+- [x] Synthetic imagery and generalized location are visible where relevant.
+- [x] Strongest disposition is exactly `FIELD_VERIFICATION_RECOMMENDED`; no confirmed-well claim appears.
+- [x] Approval evidence is described as a demonstration authority, not authenticated production identity.
+- [x] Native-resolution files were inspected for clipping, overlap, tiny text, focus artifacts, and stale controls.

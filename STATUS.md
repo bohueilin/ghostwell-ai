@@ -1,6 +1,6 @@
 # GhostWell AI Live Status
 
-**Updated:** 2026-07-21 00:36 PDT
+**Updated:** 2026-07-21 01:35 PDT
 
 **Internal target:** 2026-07-21 16:30 PDT
 
@@ -8,78 +8,85 @@
 
 **Branch:** `build-week/ghostwell-main`
 
-**Audited implementation checkpoint:** `798de65`
+**Audited product checkpoint:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
 
-**Current phase:** Governed runtime and canonical data are integrated; Round 3 visual fixes, browser regression, release documentation, and final deployment are active.
-**Overall release verdict:** **NO-GO** — the local product is substantially implemented, but the final visual threshold, full clean-tree quality gate, current-build deployment, public access, video, and Devpost submission are not yet evidenced.
+**Round 3 evidence commit:** `9745bde`
+
+**Current phase:** The governed product, full browser regression, independent visual gate, and local narrated video are complete. Exact-SHA packaging, public deployment, and account-bound YouTube/Devpost writes remain.
+
+**Overall release verdict:** **NO-GO for final submission; GO for release-candidate deployment.** Product evidence is green and Visual QA Round 3 passed 92/100 with no P0. Final submission remains blocked only by exact final-SHA public deployment/readback plus authenticated YouTube and Devpost actions.
 
 ## Deadline budget
 
-- Budget at this update: 15h54m to the 16:30 internal target; 16h24m to the hard deadline.
-- Feature freeze target: 13:00 PDT.
-- Code freeze target: 15:30 PDT.
-- Submission buffer: 60 minutes between code freeze and the internal target.
+- Budget at this update: 14h55m to the 16:30 internal target; 15h25m to the hard deadline.
+- Feature implementation is frozen except for release-blocking defects.
+- Preserve at least 60 minutes before the internal target for account-bound upload and submission readback.
 
 ## Judging scorecard
 
 These are evidence-based current-state scores, not projected scores.
 
-| Dimension                    | Score /5 | Evidence                                                                                                     | Highest-value gap                                                                                   |
-| ---------------------------- | -------: | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| Technological Implementation |     4.25 | 184 passing tests; typed seven-node runtime; six cases; strict APIs; deterministic registry, gate, and trace | Credential-backed Live smoke, durable persistence, authenticated Live reviewer authority, E2E rerun |
-| Design                       |     4.10 | Original seven-route Forensic Cartography system; Round 1 P0s closed; independent Round 2 score 82/100       | Pass Round 3 at >=88/100 with no category below 8 and no P0                                         |
-| Potential Impact             |     4.25 | Specific authorized orphan-well reviewer, constrained workflow, field-safety boundary, reusable platform     | Validate workflow value with real program users; no field-impact claim has been made                |
-| Quality of the Idea          |     4.50 | Cross-era evidence, independent specialists, Skeptic, mechanical policy, approval boundary, visible trace    | Make the complete trust chain effortless for a judge to verify in under three minutes               |
+| Dimension                    | Score /5 | Evidence                                                                                                                                     | Highest-value gap                                                                            |
+| ---------------------------- | -------: | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Technological Implementation |     4.50 | 188 passing tests; typed seven-node runtime; six cases; deterministic registry, gate, authorization, redaction, and trace; 22 browser checks | Credential-backed Live smoke, durable persistence, and authenticated Live reviewer authority |
+| Design                       |     4.60 | Original seven-route Forensic Cartography system; independent Round 3 score 92/100; every category >=8; no P0                                | Three accepted P1 polish items in mobile policy discovery/type and 720p trace spacing        |
+| Potential Impact             |     4.25 | Specific authorized orphan-well reviewer, constrained workflow, field-safety boundary, reusable platform                                     | Validate workflow value with real program users; no field-impact claim has been made         |
+| Quality of the Idea          |     4.60 | Cross-era evidence, independent specialists, Skeptic, mechanical policy, approval boundary, visible trace                                    | Public judge playback and submission readback                                                |
 
 ## P0 status
 
-| Area                        | State                               | Evidence / blocker                                                                                                                        |
-| --------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository evidence         | Pass                                | Public repository, MIT license, separated baseline, dated implementation commits                                                          |
-| Seven-route product         | Pass locally                        | `/`, `/investigate`, canonical dossier, method, impact, Codex story, presentation, and report surfaces build/render                       |
-| Six-case evidence pack      | Pass                                | Six validated manifests, six recorded fixtures, 12 original 1600×1040 PNG scenes, retained SVG sources, explicit synthetic labels         |
-| Recorded Demo               | Implemented; final E2E pending      | Credential-free provider, strict client/API parsing, deterministic findings/events, gate, demo approval, mission, and dossier are wired   |
-| Live GPT-5.6                | Implemented; not live-smoked        | Server-only `gpt-5.6-sol` image/text path, Structured Outputs, timeout, one repair, typed abstention; no credential-backed smoke evidence |
-| Deterministic gate          | Pass                                | Canonical six-rule TypeScript gate, exact three dispositions, server fingerprint and consistency checks                                   |
-| Approval / mission boundary | Pass for Recorded Demo; Live closed | Recorded mode uses server-authored `recorded_demo` authority; Live returns `403` until authenticated server identity exists               |
-| Visual QA                   | No-go                               | Round 1: 80/100 reject; Round 2: 82/100 reject; Round 3 and final >=88 threshold pending                                                  |
-| Submission package          | In progress                         | Core copy/scripts exist; final screenshots, video file/URL, release record sign-off, and Devpost submission remain                        |
-| Deployment                  | Private checkpoint only             | Owner-only v1 at `ghostwell-ai.bohueilin.chatgpt.site`; current integrated build and public/signed-out verification remain pending        |
+| Area                        | State                               | Evidence / residual boundary                                                                                                      |
+| --------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Repository evidence         | Pass                                | Public repository, MIT license, separated baseline, dated implementation commits, green CI at the product checkpoint              |
+| Seven-route product         | Pass                                | `/`, `/investigate`, `/case/[id]`, `/method`, `/impact`, `/build-with-codex`, and `/present`; eight rendered checks passed        |
+| Six-case evidence pack      | Pass                                | Six validated manifests, six recorded fixtures, 12 original 1600x1040 PNG scenes, retained SVG sources, explicit synthetic labels |
+| Recorded Demo               | Pass                                | Full deterministic browser path through specialists, Skeptic, six-rule gate, demonstration approval, mission, and bound dossier   |
+| Live GPT-5.6                | Implemented; not credential-smoked  | Server-only `gpt-5.6-sol` image/text path, strict output, timeout, one repair, typed abstention; no user key was supplied         |
+| Deterministic gate          | Pass                                | Exact three dispositions; strongest is `FIELD_VERIFICATION_RECOMMENDED`; server fingerprint and consistency checks                |
+| Approval / mission boundary | Pass for Recorded Demo; Live closed | Recorded uses server-authored demonstration authority; Live returns `403` until trusted reviewer identity exists                  |
+| Visual QA                   | Pass                                | Round 1: 80 reject; Round 2: 82 reject; Round 3: 92 pass, every category >=8, no P0                                               |
+| Submission package          | Local package complete              | 2:25.8 narrated 720p MP4, SRT, thumbnail, OG image, Devpost copy, judge guide, screenshots, and handoff exist locally             |
+| Deployment                  | Pending final promotion             | Owner-only checkpoint exists; exact release SHA still requires private deploy, smoke, public promotion, and signed-out readback   |
 
 ## Current verification evidence
 
-| Check                             | Latest evidence                                                                  | Release treatment                                      |
-| --------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `npm test`                        | 2026-07-21 00:36 PDT: 32 files, 184 tests passed                                 | Current for the working tree at that time              |
-| Format / lint / typecheck / build | Passed at the `b4137b4` integration checkpoint; `798de65` changed UI/server code | Must rerun together after Round 3 and docs integration |
-| Rendered route test               | Eight required routes passed at the `b4137b4` integration checkpoint             | Must rerun against `798de65` plus final UI changes     |
-| Playwright desktop + mobile       | Specifications cover recorded and negative paths                                 | Current full rerun is pending                          |
-| Live GPT-5.6 smoke                | No successful credential-backed result recorded                                  | Do not imply a live call occurred                      |
-| Deployed smoke                    | Private v1 homepage/health/Recorded contracts verified at `c8f50cf`              | Repeat on exact final commit, then signed-out public   |
+| Check                     | Latest evidence                                     | Release treatment                                                                                            |
+| ------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm test`                | 32 files / 188 tests passed at `6572cf3`            | Green product checkpoint; rerun after final artifact commit                                                  |
+| Format / lint / typecheck | All passed at `6572cf3`                             | Green product checkpoint; rerun final SHA                                                                    |
+| Browser E2E               | 22/22 desktop and mobile checks passed              | Includes recorded happy path, safety negatives, reflow, focus, and 200% zoom                                 |
+| Rendered app checks       | 8/8 passed                                          | Seven product routes plus keyboard-legend check                                                              |
+| Production build          | Passed                                              | Local production smoke also passed homepage, health, Recorded API, no-key Live, and forged-mission rejection |
+| Public CI                 | Run `29813112848` green at exact `6572cf3`          | Locked install, format, lint, typecheck, 188 tests, and build                                                |
+| Dependency review         | 0 high/critical; 2 moderate production findings     | Accepted prototype risk; Next/PostCSS transitive findings disclosed                                          |
+| Live GPT-5.6 smoke        | Not run                                             | Do not imply a credential-backed call occurred; Recorded Demo is the verified judge path                     |
+| Visual QA                 | Round 3 passed 92/100 at `6572cf3`                  | 56 captures; two transition-tainted stills retained but excluded from proof                                  |
+| Demo video                | 2:25.8, 1280x720 H.264, AAC narration, decode clean | Local file verified; public YouTube upload/readback needs authenticated owner session                        |
 
-## Current risks and mitigations
+## Residual risks and mitigations
 
-1. **No credential-backed Live run is evidenced.** Keep Recorded Demo primary; describe the Live path as implemented and unit-tested until the gated smoke produces bounded `gpt-5.6-sol` metadata.
-2. **The in-memory run store is not durable or horizontally reliable.** Treat it as a Build Week demonstration store; do not claim production identity or persistence readiness.
-3. **Live reviewer authentication is intentionally absent.** Continue failing closed with `403`; never reintroduce browser-supplied role or identity fields.
-4. **The current deployment is private and predates runtime integration.** Deploy the exact release SHA privately, verify it, then promote access and repeat signed-out smoke tests.
-5. **Round 2 remains below the binding visual threshold.** Close both Round 2 P0s plus presentation/header/mobile P1s, then require independent Round 3 evidence.
-6. **Video and Devpost are external critical-path items.** Record the deterministic path first, upload and verify public playback, then perform Devpost readback before 16:30 PDT.
+1. **No credential-backed Live run.** Keep Recorded Demo primary and disclose that Live is implemented/tested but not credential-smoked.
+2. **Process-local run store.** Treat persistence as Build Week prototype infrastructure; do not claim horizontal or production durability.
+3. **No authenticated Live reviewer identity.** Preserve the intentional `403` fail-closed boundary; never accept browser-authored roles or identity.
+4. **Two moderate production dependency findings.** Accept for this time-bounded prototype because no high/critical finding exists; schedule framework dependency remediation before productionization.
+5. **Three non-blocking visual P1s.** Preserve the passing core flow; address mobile presentation microtype, mobile policy-discovery cue, and 720p trace spacing after submission.
+6. **YouTube and Devpost require owner authentication.** Use `submission/ACCOUNT_BOUND_UPLOAD_HANDOFF.md`; do not substitute unverifiable public URLs.
 
 ## Release surfaces
 
 - Repository: https://github.com/bohueilin/ghostwell-ai
-- Deployment checkpoint: https://ghostwell-ai.bohueilin.chatgpt.site — private access; final current-build promotion pending
+- Deployment checkpoint: https://ghostwell-ai.bohueilin.chatgpt.site — private until exact-SHA promotion and signed-out readback
 - Codex `/feedback` Session ID: `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`
-- YouTube: pending
-- Devpost: draft pending final submission
+- Local demo: `submission/GhostWell-AI-Demo.mp4`
+- YouTube: account-authenticated upload pending
+- Devpost: account-authenticated submission pending
 
 ## Next release gates
 
-- [ ] Commit and independently review active Round 3 / E2E corrections.
-- [ ] Pass `format:check`, lint, typecheck, 184+ tests, desktop/mobile E2E, rendered routes, and production build from one exact commit.
-- [ ] Pass independent Visual QA Round 3 at >=88/100, every category >=8/10, no P0.
-- [ ] Deploy that exact SHA privately and verify health, homepage, Recorded Demo, canonical dossier, no-key behavior, and public-copy safety.
-- [ ] Promote public access and repeat signed-out smoke tests.
-- [ ] Record, inspect, upload, and verify a public narrated YouTube demo under 3:00.
-- [ ] Complete Devpost, verify all links and Session ID, submit, and read back the final entry before 16:30 PDT.
+- [x] Pass independent Visual QA Round 3 at >=88/100, every category >=8/10, no P0.
+- [x] Produce and inspect a narrated demo under 3:00 with audio, captions, and final thumbnail.
+- [ ] Freeze one release SHA and rerun locked install, format, lint, typecheck, 188 tests, E2E, rendered checks, production build, and release gate.
+- [ ] Push that exact SHA to public `main` and verify CI/readback.
+- [ ] Deploy that exact SHA privately, verify it, promote public access, and repeat signed-out critical-path smoke tests.
+- [ ] Upload and verify the public YouTube demo from an authenticated owner session.
+- [ ] Complete Devpost, verify every link and the Session ID, submit, and read back the final entry before 16:30 PDT.

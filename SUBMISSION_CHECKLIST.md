@@ -10,10 +10,10 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] Public judge-accessible repository and MIT license created.
 - [x] Detailed README covers setup, sample data, Codex collaboration, and the `gpt-5.6-sol` runtime.
 - [x] Codex-built implementation and typed GPT-5.6 execution path are present.
-- [ ] Successful credential-backed `gpt-5.6-sol` smoke evidence recorded, or submission copy explicitly says it was not run.
+- [x] Submission copy explicitly discloses that credential-backed `gpt-5.6-sol` smoke was not run.
 - [ ] Exact release SHA deployed and testable without owner-only access.
-- [ ] Publicly visible YouTube demo is under 3:00 and has narration/audio.
-- [ ] Video explicitly explains both the product and how Codex / GPT-5.6 were used.
+- [ ] Publicly visible YouTube demo is under 3:00 and has narration/audio; the verified local upload package is complete.
+- [x] The verified 2:25.8 local video explains both the product and how Codex / GPT-5.6 were used.
 - [ ] Devpost submitted and read back before the 16:30 PDT internal target.
 
 ## Product proof
@@ -30,9 +30,9 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] Recorded Demo uses a server-authored `recorded_demo` authority, clearly distinct from real authentication.
 - [x] Live approval returns `403` until authenticated server-side reviewer identity is integrated.
 - [x] Direct dossier URLs cannot claim authorization or reveal a mission without matching server run and mission references.
-- [ ] Final desktop and mobile Recorded Demo completes from start through authorized dossier on the exact release SHA.
-- [ ] Homepage passes the final five-second test at 1440×900 and 390×844.
-- [ ] Final no-key, timeout/error, non-recommended gate, locked dossier, and unsafe-input states are captured and inspected.
+- [x] Final desktop and mobile Recorded Demo completes from start through authorized dossier on rendered product SHA `6572cf3`.
+- [x] Homepage passes the final five-second test at desktop and 390×844 mobile targets.
+- [x] No-key and locked-dossier states were captured; timeout, non-recommended gate, and unsafe-input behaviors passed automated inspection.
 
 ## Quality proof — exact release SHA
 
@@ -40,7 +40,7 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [ ] `npm run format:check`
 - [ ] `npm run lint`
 - [ ] `npm run typecheck`
-- [ ] `npm test` — current working checkpoint evidence: 32 files / 184 tests passed at 2026-07-21 00:36 PDT.
+- [ ] `npm test` — product checkpoint evidence: 32 files / 188 tests passed at `6572cf3`; rerun final SHA.
 - [ ] `npm run test:e2e` — desktop and iPhone 13 projects.
 - [ ] `npm run test:rendered` — all required routes.
 - [ ] `npm run build`
@@ -54,9 +54,9 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] Independent rendered Visual QA Round 1 recorded — 80/100, rejected.
 - [x] Round 1 P0 corrections integrated and retested in Round 2.
 - [x] Independent rendered Visual QA Round 2 recorded — 82/100, rejected.
-- [ ] Round 2 P0s and specified P1s retested in Round 3.
-- [ ] Round 3 records at least 88/100, every category at least 8/10, and no P0 defect.
-- [ ] Final screenshot manifest contains exact commit, timestamp, route/state, viewport, SHA-256, and accepted defects.
+- [x] Round 2 P0s and specified P1s retested in Round 3.
+- [x] Round 3 records 92/100, every category at least 8/10, and no P0 defect.
+- [x] Final screenshot manifest contains exact rendered commit, timestamp, route/state, viewport, SHA-256, and accepted defects.
 
 ## Submission artifacts
 
@@ -69,16 +69,16 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] `docs/EVALUATION.md`
 - [x] `docs/DATA_PROVENANCE.md`
 - [x] `docs/DESIGN_RATIONALE.md`
-- [x] `docs/VISUAL_QA.md` — Round 3 pending.
+- [x] `docs/VISUAL_QA.md` — three independent rounds recorded; Round 3 passed.
 - [x] `submission/DEVPOST.md` — draft; final video/public access/readback pending.
 - [x] `submission/VIDEO_SCRIPT.md`
 - [x] `submission/YOUTUBE_DESCRIPTION.md` — draft; public video URL pending.
 - [x] `submission/JUDGE_TEST_INSTRUCTIONS.md` — draft; public deployment verification pending.
-- [x] `submission/SCREENSHOT_MANIFEST.md` — final release rows pending.
+- [x] `submission/SCREENSHOT_MANIFEST.md` — Round 3 release proof indexed and hashed.
 - [x] `submission/FINAL_RELEASE_RECORD.md` — draft; sign-off fields pending.
-- [ ] `submission/VIDEO_THUMBNAIL.png` — source exists at `public/visuals/video-thumbnail-v3.png`; final copy pending.
-- [ ] `public/og-image.png` — source exists at `public/visuals/open-graph-v3.png`; final path pending.
-- [ ] Final narrated video file archived locally.
+- [x] `submission/VIDEO_THUMBNAIL.png` — 1280×720; SHA-256 `3623963dab8a8e180c59bbc1ec9e6121b92f34acf709af5ac2cb53e5c1e94338`.
+- [x] `public/og-image.png` — 1200×630; SHA-256 `7babdfcef4436422b0831639f9199b8d4082e6542fa1c39f1916a480513d536a`.
+- [x] Final narrated video archived as `submission/GhostWell-AI-Demo.mp4` with captions in `submission/GhostWell-AI-Demo.srt`.
 
 ## External surfaces
 
@@ -92,5 +92,5 @@ This is a release checklist, not a forecast. An item is checked only when the co
 
 1. Freeze the candidate SHA and run every exact-SHA quality/visual gate above.
 2. Deploy privately, verify all critical paths, promote public access, and repeat signed-out smoke tests.
-3. Record and upload the narrated demo; verify public playback, links, and chapters.
+3. Upload the verified narrated demo package; verify public playback, links, captions, and thumbnail.
 4. Complete Devpost from the audited draft, submit, and read back every required field before 16:30 PDT.

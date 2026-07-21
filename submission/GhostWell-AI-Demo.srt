@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:15,000
+America has physical infrastructure that modern databases forgot. Orphan-well teams may need to reconcile old maps, modern aerial imagery, and incomplete public records before they know where field verification is warranted.
+
+2
+00:00:15,000 --> 00:00:28,600
+GhostWell is an evidence-first investigation workspace built with GPT-5.6 and Codex. It does not ask one model for a confident answer. It separates evidence, challenge, permission, and accountability.
+
+3
+00:00:28,600 --> 00:00:42,600
+I'll open a curated U.S. case. This credential-free path replays validated typed outputs and labels them Recorded Demo. Public locations are generalized, and every source identifies its use basis.
+
+4
+00:00:42,600 --> 00:01:01,000
+The Map Archaeologist sees only the historical map. The Aerial Analyst sees only the modern image, so it cannot anchor on the first agent's conclusion. A deterministic registry tool, not a language model, calculates the nearest documented record.
+
+5
+00:01:01,000 --> 00:01:13,600
+Then a Skeptic receives the validated evidence and tries to disprove the hypothesis. It identifies the strongest non-well explanation, contradictions, and what evidence is still missing.
+
+6
+00:01:13,600 --> 00:01:35,900
+A deterministic policy gate decides whether the case is rejected, held for desk review, or recommended for authorized field verification. For this credential-free walkthrough, the server records a clearly identified demo approval event. The Live path rejects browser-authored identity and stays locked without authenticated reviewer authority.
+
+7
+00:01:35,900 --> 00:01:52,400
+Every observation is tied to a source, and the trace records specialists, tools, disagreements, rules, and approval. GhostWell never calls an unverified candidate confirmed and never infers methane or site safety from ordinary imagery.
+
+8
+00:01:52,400 --> 00:02:12,300
+In Live mode, GPT-5.6 Sol powers bounded multimodal specialists and the Skeptic through typed Responses API outputs. Codex coordinated seven real workstreams across architecture, runtime, design, data, safety, release, and independent visual critique, then integrated, tested, inspected, and deployed the result.
+
+9
+00:02:12,300 --> 00:02:25,800
+GhostWell begins with orphan wells, but the same evidence-and-permission layer can help teams investigate other infrastructure the database forgot. Perception is not permission. Find what the map forgot.

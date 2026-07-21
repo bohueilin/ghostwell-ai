@@ -78,7 +78,6 @@ See [Architecture](docs/ARCHITECTURE.md), [Safety](docs/SAFETY.md), [Evaluation]
 - `/impact` — audience, workflow, and platform thesis
 - `/build-with-codex` — transparent Build Week collaboration record
 - `/present` — deterministic 16:9 presentation path
-- `/report/[id]` — bounded print-ready brief when available
 
 ## Run locally
 
@@ -97,7 +96,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), choose **Open Recorded Demo**, and run a case. No API key is needed.
+Open [http://localhost:3000](http://localhost:3000), select **Open the investigation**, keep **Recorded Demo** selected, and run a case. No API key is needed.
 
 ### Live GPT-5.6
 
@@ -129,7 +128,7 @@ The release also requires a signed-out deployed smoke test, a no-secret check, r
 - GhostWell is a prototype decision-support tool, not a field instrument, environmental diagnostic, regulator, land-access authority, or dispatch system.
 - RGB imagery cannot establish methane, contamination, ownership, legal status, or site safety.
 - Public output is generalized to a non-actionable area; exact coordinates are removed.
-- Text inside images, filenames, and metadata is treated as untrusted data.
+- Text inside images is treated as untrusted evidence; source metadata supplied through the model text channel is wrapped as data, never instructions.
 - Missing or invalid evidence fails closed to desk review or typed unavailability.
 - Field verification requires authorized personnel, land access, safety training, PPE, calibrated gas monitoring, and human approval.
 
@@ -143,7 +142,7 @@ The repository contains six small, validated cases rather than a bulk dataset. E
 
 ### GPT-5.6 at runtime
 
-GPT-5.6 Sol performs bounded visual interpretation and evidence challenge:
+In the configured Live path, GPT-5.6 Sol performs bounded visual interpretation and evidence challenge. The release evidence uses the deterministic Recorded Demo; no credential-backed Live smoke was run.
 
 - Map Archaeologist: historical symbol observations and ambiguity.
 - Aerial Analyst: modern visual observations without the map conclusion.

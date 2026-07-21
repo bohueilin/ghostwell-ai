@@ -5,13 +5,13 @@
 ## Fast path — no credentials (under three minutes)
 
 1. Open https://ghostwell-ai.bohueilin.chatgpt.site in a clean browser window.
-2. Select **Open Recorded Demo**.
-3. Keep **Recorded Demo** selected and choose the featured case.
-4. Select **Run Investigation**.
+2. Select **Open the investigation**.
+3. Keep **Recorded Demo** selected and use the default selected case.
+4. Select **Run recorded investigation**.
 5. Watch the independent Map, Aerial, and deterministic Registry stages.
 6. Read the Skeptic alternative and the decisive evidence-gate rule.
 7. Select **Record explicit approval** only when the control becomes available. In Recorded Demo, the server records a labeled demonstration approval authority; it does not impersonate an authenticated program reviewer.
-8. Open the dossier to inspect provenance and the audit trace.
+8. Select **Open evidence dossier** to inspect provenance and the audit trace.
 9. Visit `/build-with-codex` for implementation and visual-review evidence.
 
 ### Expected behavior
