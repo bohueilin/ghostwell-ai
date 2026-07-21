@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+<rect width="1200" height="760" fill="#0d1113"/>
+<path d="M0 64H1200M64 0V760" stroke="#62c7b5" opacity=".08"/>
+<text x="72" y="82" fill="#a1a9ad" font-family="monospace" font-size="14" letter-spacing="2">GHOSTWELL / POLICY BOUNDARY / CASE GW-014</text>
+<text x="72" y="150" fill="#f0eadf" font-family="Georgia,serif" font-size="54">Permission is code.</text>
+<text x="74" y="188" fill="#a1a9ad" font-family="Arial" font-size="18">The model supplies observations. Deterministic rules decide whether the workflow may advance.</text>
+<g transform="translate(72 240)">
+ <rect width="1056" height="370" rx="8" fill="#11171a" stroke="#2b363a"/>
+ <text x="28" y="42" fill="#e8b44c" font-family="monospace" font-size="13" letter-spacing="2">DETERMINISTIC EVIDENCE GATE</text>
+ <path d="M28 66H1028" stroke="#2b363a"/>
+ <g font-family="monospace" font-size="12" fill="#a1a9ad"><text x="28" y="96">RULE</text><text x="145" y="96">REQUIREMENT</text><text x="650" y="96">OBSERVED</text><text x="820" y="96">THRESHOLD</text><text x="970" y="96">RESULT</text></g>
+ <g font-family="Arial" font-size="16" fill="#e7e3da">
+  <text x="28" y="148">G-01</text><text x="145" y="148">Independent evidence sources</text><text x="650" y="148">2 sources</text><text x="820" y="148">≥ 2</text><text x="970" y="148" fill="#87cba3">PASS</text>
+  <text x="28" y="206">G-02</text><text x="145" y="206">Documented record inside review radius</text><text x="650" y="206">None</text><text x="820" y="206">None</text><text x="970" y="206" fill="#87cba3">PASS</text>
+  <text x="28" y="264">G-03</text><text x="145" y="264">Strong unresolved alternative</text><text x="650" y="264">Equipment</text><text x="820" y="264">Resolved</text><text x="970" y="264" fill="#e66d4f">FAIL</text>
+  <text x="28" y="322">G-04</text><text x="145" y="322">Human authorization</text><text x="650" y="322">Not recorded</text><text x="820" y="322">Required</text><text x="970" y="322" fill="#e8b44c">HOLD</text>
+ </g>
+ <g stroke="#2b363a"><path d="M28 166H1028M28 224H1028M28 282H1028"/></g>
+</g>
+<g transform="translate(72 636)"><text y="18" fill="#a1a9ad" font-family="monospace" font-size="12" letter-spacing="2">DISPOSITION</text><text x="175" y="24" fill="#e8b44c" font-family="Arial" font-size="27" font-weight="700">DESK REVIEW</text><text x="441" y="20" fill="#a1a9ad" font-family="Arial" font-size="15">No autonomous action. Human review remains required.</text></g>
+</svg>

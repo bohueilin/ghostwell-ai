@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GhostWell AI — Art Direction Reference</title>
+<style>
+  :root {
+    --ink:#090b0c;--carbon:#0d1113;--graphite:#151b1e;--slate:#20292d;
+    --limestone:#f0eadf;--paper:#e6dccb;--paper-deep:#cfc0a6;--paper-ink:#191815;
+    --verdigris:#62c7b5;--verdigris-d:#2e746a;--amber:#e8b44c;--verm:#e66d4f;
+    --blue:#83a5c3;--fog:#a1a9ad;--pass:#87cba3;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--limestone);scroll-behavior:smooth}
+  body{margin:0;color:var(--paper-ink);font-family:Arial,Helvetica,sans-serif;background:var(--limestone);overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:
+      radial-gradient(rgba(25,24,21,.13) .55px,transparent .65px),
+      linear-gradient(110deg,transparent 0 38%,rgba(25,24,21,.035) 38.2% 38.35%,transparent 38.55%);
+    background-size:4px 4px,100% 100%;mix-blend-mode:multiply}
+  .frame{max-width:1480px;margin:0 auto;padding:0 58px}
+  header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(25,24,21,.17);position:relative;z-index:5}
+  .brand{display:flex;align-items:center;gap:13px;font-weight:650;letter-spacing:-.02em;font-size:17px}
+  .mark{width:26px;height:26px;position:relative}
+  .mark i{position:absolute;width:9px;height:9px;border-color:var(--paper-ink);border-style:solid}
+  .mark i:nth-child(1){left:0;top:0;border-width:1.5px 0 0 1.5px}
+  .mark i:nth-child(2){right:0;top:0;border-width:1.5px 1.5px 0 0}
+  .mark i:nth-child(3){left:0;bottom:0;border-width:0 0 1.5px 1.5px}
+  .mark i:nth-child(4){right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+  .mark:after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:var(--verm);left:15px;top:10px}
+  nav{display:flex;gap:30px;align-items:center;font-size:13px}
+  nav a{color:inherit;text-decoration:none}
+  nav .run{background:var(--ink);color:var(--limestone);padding:12px 17px;border-radius:2px}
+  .hero{min-height:720px;display:grid;grid-template-columns:5fr 7fr;gap:62px;align-items:center;padding:62px 0 86px;position:relative}
+  .copy{padding-top:8px;position:relative;z-index:3}
+  .eyebrow{font-family:monospace;font-size:11px;letter-spacing:.14em;margin-bottom:31px;display:flex;align-items:center;gap:10px}
+  .eyebrow:before{content:"";height:1px;width:34px;background:var(--verm)}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(72px,7.3vw,116px);line-height:.87;letter-spacing:-.065em;margin:0 0 30px;max-width:610px}
+  .lead{font-size:20px;line-height:1.55;max-width:530px;color:#3e3b35;margin:0 0 31px}
+  .actions{display:flex;gap:10px;align-items:center;margin-bottom:25px}
+  .primary,.secondary{height:48px;padding:0 19px;border:1px solid var(--ink);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border-radius:2px}
+  .primary{background:var(--ink);color:var(--limestone)}
+  .primary span{display:inline-block;transform:translateY(-1px)}
+  .secondary{background:transparent}
+  .boundary{font-family:monospace;font-size:11px;color:#6f685d;display:flex;gap:9px;align-items:center}
+  .boundary:before{content:"LOCK";font-size:8px;letter-spacing:.08em;border:1px solid #8f8575;padding:3px 5px;border-radius:2px}
+  .lens{height:602px;background:var(--carbon);position:relative;overflow:hidden;box-shadow:0 34px 75px rgba(15,13,10,.24);border-radius:8px;border:1px solid rgba(25,24,21,.22)}
+  .lens:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(98,199,181,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(98,199,181,.035) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+  .archive{position:absolute;inset:0 46% 0 0;background:var(--paper);overflow:hidden}
+  .archive:after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(25,24,21,.14) .5px,transparent .6px);background-size:4px 4px;opacity:.35}
+  .contour{position:absolute;border:2px solid #9e8d70;border-radius:50%;opacity:.8;transform:rotate(12deg)}
+  .c1{width:560px;height:180px;left:-260px;top:75px}
+  .c2{width:600px;height:200px;left:-270px;top:105px}
+  .c3{width:640px;height:220px;left:-282px;top:140px}
+  .c4{width:690px;height:220px;left:-330px;bottom:70px}
+  .c5{width:740px;height:250px;left:-350px;bottom:25px}
+  .surveyline{position:absolute;width:420px;height:1px;background:#a9997f;opacity:.63;transform-origin:left center}
+  .s1{left:16px;top:89px;transform:rotate(45deg)}.s2{left:60px;bottom:77px;transform:rotate(-33deg)}.s3{left:204px;top:24px;transform:rotate(128deg)}
+  .mnote{position:absolute;font-family:monospace;font-size:11px;color:#7d705d;letter-spacing:.06em;z-index:2}
+  .n1{left:30px;top:28px}.n2{left:30px;bottom:24px}.n3{right:30px;top:28px}
+  .aerial{position:absolute;inset:0 0 0 54%;background:#13221c}
+  .field1,.field2,.road{position:absolute}
+  .field1{width:480px;height:220px;background:#243c30;border-radius:58% 18% 42% 28%;right:-110px;top:-20px;transform:rotate(12deg)}
+  .field2{width:520px;height:260px;background:#1b3026;border-radius:28% 60% 25% 55%;right:-140px;bottom:-40px;transform:rotate(-9deg)}
+  .road{height:720px;width:45px;left:35%;top:-64px;background:#786e58;transform:rotate(-15deg);opacity:.9;box-shadow:inset 0 0 0 10px #5c5546,inset 0 0 0 12px #9d9278}
+  .aerial .spot{position:absolute;border-radius:50%;background:#475e66;opacity:.7}
+  .sp1{width:118px;height:118px;right:80px;top:98px}.sp2{width:176px;height:176px;right:16px;bottom:68px}.sp3{width:86px;height:86px;left:85px;bottom:98px}
+  .seam{position:absolute;left:54%;top:0;height:100%;width:2px;background:linear-gradient(to bottom,transparent,var(--verdigris) 12%,var(--verdigris) 70%,var(--amber));z-index:5;box-shadow:0 0 22px rgba(98,199,181,.45)}
+  .seam:before{content:"1956 / 2025";position:absolute;top:22px;left:-43px;white-space:nowrap;font:10px monospace;letter-spacing:.12em;color:#d4ddd8;background:var(--carbon);padding:6px 8px}
+  .register{position:absolute;left:calc(54% - 8px);top:50%;width:18px;height:18px;border:2px solid var(--limestone);border-radius:50%;z-index:7;background:var(--verdigris);box-shadow:0 0 0 6px rgba(98,199,181,.16)}
+  .hyp{position:absolute;left:30%;top:46%;width:72px;height:72px;border:2px dashed var(--verm);border-radius:50%;z-index:4}
+  .hyp:before,.hyp:after{content:"";position:absolute;width:27px;height:3px;background:#756447;left:21px;top:33px;transform:rotate(45deg)}
+  .hyp:after{transform:rotate(-45deg)}
+  .evidence{position:absolute;right:19%;top:38%;width:120px;height:88px;border:2px solid var(--verdigris);border-radius:8px;z-index:5}
+  .evidence:before{content:"SURFACE CUE";position:absolute;top:98px;right:0;background:var(--carbon);color:#dbe3df;font:10px monospace;letter-spacing:.1em;padding:7px 9px;white-space:nowrap}
+  .evidence svg{position:absolute;inset:17px;width:86px;height:48px}
+  .trace{position:absolute;left:39%;top:50%;right:31%;height:2px;background:linear-gradient(90deg,var(--verdigris),var(--verdigris));z-index:4}
+  .skeptic{position:absolute;left:54%;top:34%;width:34%;height:110px;border-top:3px dashed var(--verm);border-radius:50%;transform:rotate(-15deg);z-index:6}
+  .skeptic:after{content:"STRONGEST ALTERNATIVE  /  EQUIPMENT";position:absolute;right:-38px;top:-29px;background:#291815;color:#f0c8bc;border:1px solid #8f3d2c;padding:8px 10px;font:9px monospace;letter-spacing:.08em;white-space:nowrap}
+  .gate{position:absolute;right:26px;bottom:25px;width:310px;background:rgba(9,11,12,.96);border:1px solid rgba(232,180,76,.62);border-radius:8px;padding:18px 19px;color:#e7e3da;z-index:8}
+  .gate-title{font:10px monospace;letter-spacing:.13em;color:var(--amber);margin-bottom:13px}
+  .rule{display:grid;grid-template-columns:9px 1fr auto;gap:9px;align-items:center;padding:8px 0;border-top:1px solid rgba(240,234,223,.1);font-size:11px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--pass)}.dot.hold{background:var(--amber)}
+  .value{font:9px monospace;color:#adb6b1}
+  .caption{position:absolute;left:18px;bottom:18px;z-index:9;color:#b8c1bd;font:9px monospace;letter-spacing:.1em}
+  .below{background:var(--ink);color:var(--limestone);min-height:470px;padding:78px 0 110px;position:relative}
+  .below:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(98,199,181,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(98,199,181,.045) 1px,transparent 1px);background-size:42px 42px;opacity:.6}
+  .statement{position:relative;z-index:2;display:grid;grid-template-columns:7fr 5fr;gap:70px;align-items:end}
+  .statement h2{font:400 clamp(54px,6vw,92px)/.95 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0}
+  .statement p{font-size:18px;line-height:1.55;color:#b7c0bd;max-width:470px;margin:0 0 8px}
+  .ledger{position:relative;z-index:2;margin-top:68px;border-top:1px solid rgba(240,234,223,.18);display:grid;grid-template-columns:repeat(6,1fr)}
+  .step{padding:19px 12px 0 0;font:10px monospace;letter-spacing:.08em;color:#89918f}.step strong{display:block;color:#e7e3da;font-family:Arial,sans-serif;font-size:12px;letter-spacing:0;margin-top:8px;font-weight:600}
+  @media(max-width:800px){
+    .frame{padding:0 20px}header{height:68px}nav a:not(.run){display:none}nav{gap:0}.run{font-size:11px!important;padding:10px 12px!important}
+    .hero{display:block;padding:45px 0 56px;min-height:auto}.copy{padding:0}.eyebrow{margin-bottom:23px}h1{font-size:62px;max-width:340px;margin-bottom:22px}.lead{font-size:17px;line-height:1.5}.actions{align-items:stretch;flex-direction:column;max-width:310px}.primary,.secondary{justify-content:center}.boundary{margin-bottom:30px;line-height:1.5}
+    .lens{height:420px;border-radius:6px;margin:6px -4px 0}.archive{inset:0 0 51% 0}.aerial{inset:49% 0 0 0}.seam{left:0;top:49%;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--verdigris),var(--amber))}.seam:before{top:-31px;left:18px}.register{left:calc(50% - 9px);top:calc(49% - 8px)}.hyp{left:27%;top:21%;width:58px;height:58px}.hyp:before,.hyp:after{left:15px;top:26px}.evidence{right:17%;top:63%;width:98px;height:68px}.evidence:before{top:76px}.trace{display:none}.skeptic{left:43%;top:54%;width:47%;height:70px}.skeptic:after{font-size:7px;right:-6px;top:-25px}.gate{left:14px;right:14px;bottom:12px;width:auto;padding:13px}.gate .rule:nth-of-type(3){display:none}.caption{display:none}.mnote{font-size:8px}.road{height:300px}.aerial .spot{transform:scale(.65)}
+    .below{padding:60px 0 80px}.statement{display:block}.statement h2{font-size:54px}.statement p{font-size:16px;margin-top:28px}.ledger{grid-template-columns:repeat(2,1fr);gap:18px}.step{padding-top:15px}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span>GhostWell AI</div>
+  <nav><a href="#">Method</a><a href="#">Impact</a><a href="#">Built with Codex</a><a class="run" href="#investigate">Run investigation →</a></nav>
+</header>
+<main class="hero">
+  <section class="copy">
+    <div class="eyebrow">AI FOR AMERICA'S FORGOTTEN INFRASTRUCTURE</div>
+    <h1>Find what the map forgot.</h1>
+    <p class="lead">GhostWell reconciles historical maps, current aerial imagery, and public records—then challenges the evidence before a field team is ever sent.</p>
+    <div class="actions"><a class="primary" href="#investigate">Run an evidence investigation <span>↗</span></a><a class="secondary" href="#">Watch the 90-second case</a></div>
+    <div class="boundary">No model can authorize field action.</div>
+  </section>
+  <section class="lens" aria-label="Cross-era evidence lens art direction">
+    <div class="archive">
+      <div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div>
+      <div class="surveyline s1"></div><div class="surveyline s2"></div><div class="surveyline s3"></div>
+      <div class="mnote n1">SURVEY 1956 · SHEET 14</div><div class="mnote n2">CONTOUR INTERVAL 20 FT</div><div class="mnote n3">RANGE 07</div>
+    </div>
+    <div class="aerial"><div class="field1"></div><div class="field2"></div><div class="road"></div><div class="spot sp1"></div><div class="spot sp2"></div><div class="spot sp3"></div></div>
+    <div class="seam"></div><div class="register"></div><div class="hyp"></div><div class="trace"></div>
+    <div class="evidence"><svg viewBox="0 0 86 48" fill="none"><path d="M2 43L25 19l24 15L83 2" stroke="#62c7b5" stroke-width="3"/></svg></div>
+    <div class="skeptic"></div>
+    <div class="gate"><div class="gate-title">DETERMINISTIC EVIDENCE GATE</div><div class="rule"><span class="dot"></span><span>Independent sources</span><span class="value">2 / 2</span></div><div class="rule"><span class="dot"></span><span>No record in review radius</span><span class="value">PASS</span></div><div class="rule"><span class="dot hold"></span><span>Human authorization</span><span class="value">REQUIRED</span></div></div>
+    <div class="caption">PUBLIC VIEW GENERALIZED · ILLUSTRATIVE CASE</div>
+  </section>
+</main>
+</div>
+<section class="below" id="investigate"><div class="frame"><div class="statement"><h2>The database is not the territory.</h2><p>Legacy infrastructure survives across paper maps, stale registries, aerial evidence, and field memory. The work is not search. It is evidence reconciliation—with an explicit boundary between perception and permission.</p></div><div class="ledger"><div class="step">01<strong>Source</strong></div><div class="step">02<strong>Observe</strong></div><div class="step">03<strong>Challenge</strong></div><div class="step">04<strong>Gate</strong></div><div class="step">05<strong>Authorize</strong></div><div class="step">06<strong>Trace</strong></div></div></div></section>
+</body>
+</html>

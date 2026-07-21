@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<rect width="1600" height="1000" fill="#f0eadf"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#191815">
+ <text x="72" y="78" font-size="18" font-weight="700" letter-spacing="1">GHOSTWELL AI / WORLD-CLASS ART DIRECTION</text>
+ <text x="72" y="156" font-family="Georgia,serif" font-size="72" letter-spacing="-3">Forensic Cartography</text>
+ <text x="75" y="196" font-size="20" fill="#5e574c">Archive by daylight. Operations after dark.</text>
+</g>
+<line x1="72" y1="224" x2="1528" y2="224" stroke="#191815" stroke-opacity=".24"/>
+<g transform="translate(72 270)">
+ <text font-family="monospace" font-size="13" fill="#6b6254" letter-spacing="2">01 / MATERIAL WORLDS</text>
+ <rect y="28" width="450" height="250" rx="8" fill="#e6dccb" stroke="#191815" stroke-opacity=".25"/>
+ <g fill="none" stroke="#9e8d70" opacity=".72"><ellipse cx="60" cy="130" rx="300" ry="80" transform="rotate(12 60 130)"/><ellipse cx="60" cy="155" rx="340" ry="100" transform="rotate(12 60 155)"/><path d="M30 48l280 190M180 20L50 268"/></g>
+ <text x="24" y="58" font-family="monospace" font-size="12" fill="#766a58">ARCHIVE / SOURCE / MEMORY</text>
+ <text x="24" y="237" font-family="Georgia,serif" font-size="30" fill="#191815">The database is not the territory.</text>
+ <rect x="478" y="28" width="450" height="250" rx="8" fill="#0d1113" stroke="#2b363a"/>
+ <path d="M478 28H928V278H478z" fill="none" stroke="#62c7b5" stroke-opacity=".08" stroke-dasharray="1 31"/>
+ <text x="502" y="58" font-family="monospace" font-size="12" fill="#a1a9ad">OPERATIONS / POLICY / TRACE</text>
+ <g transform="translate(510 92)" font-family="Arial" font-size="14"><rect width="380" height="49" rx="4" fill="#151b1e" stroke="#2b363a"/><circle cx="22" cy="24" r="5" fill="#62c7b5"/><text x="40" y="29" fill="#e7e3da">Historical evidence observed</text><rect y="60" width="380" height="49" rx="4" fill="#221614" stroke="#7c3829"/><circle cx="22" cy="84" r="5" fill="#e66d4f"/><text x="40" y="89" fill="#f0c8bc">Strong alternative: equipment</text><rect y="120" width="380" height="49" rx="4" fill="#19170f" stroke="#816423"/><circle cx="22" cy="144" r="5" fill="#e8b44c"/><text x="40" y="149" fill="#f1ddb0">Human authorization required</text></g>
+</g>
+<g transform="translate(1040 270)">
+ <text font-family="monospace" font-size="13" fill="#6b6254" letter-spacing="2">02 / IDENTITY</text>
+ <rect y="28" width="488" height="250" rx="8" fill="#0d1113"/>
+ <g transform="translate(34 58)"><path d="M0 18V0h18M46 0h18v18M64 46v18H46M18 64H0V46" fill="none" stroke="#f0eadf" stroke-width="2"/><circle cx="42" cy="26" r="4" fill="#e66d4f"/></g>
+ <text x="122" y="92" font-family="Arial" font-size="22" font-weight="700" fill="#f0eadf">GhostWell AI</text>
+ <text x="34" y="158" font-family="Georgia,serif" font-size="47" fill="#f0eadf" letter-spacing="-2">Find what the</text><text x="34" y="205" font-family="Georgia,serif" font-size="47" fill="#f0eadf" letter-spacing="-2">map forgot.</text>
+ <text x="36" y="242" font-family="monospace" font-size="11" fill="#a1a9ad" letter-spacing="1">PERCEPTION IS NOT PERMISSION</text>
+</g>
+<g transform="translate(72 610)">
+ <text font-family="monospace" font-size="13" fill="#6b6254" letter-spacing="2">03 / SEMANTIC SPECTRUM</text>
+ <g transform="translate(0 30)" font-family="Arial" font-size="13" fill="#191815">
+  <rect width="170" height="95" fill="#090b0c"/><text x="12" y="118">Ink / #090B0C</text>
+  <rect x="190" width="170" height="95" fill="#f0eadf" stroke="#191815" stroke-opacity=".2"/><text x="202" y="118">Limestone</text>
+  <rect x="380" width="170" height="95" fill="#62c7b5"/><text x="392" y="118">Evidence</text>
+  <rect x="570" width="170" height="95" fill="#83a5c3"/><text x="582" y="118">Registry</text>
+  <rect x="760" width="170" height="95" fill="#e66d4f"/><text x="772" y="118">Skeptic</text>
+  <rect x="950" width="170" height="95" fill="#e8b44c"/><text x="962" y="118">Policy hold</text>
+ </g>
+</g>
+<g transform="translate(72 835)">
+ <text font-family="monospace" font-size="13" fill="#6b6254" letter-spacing="2">04 / EXPERIENCE SEQUENCE</text>
+ <g transform="translate(0 38)" font-family="monospace" font-size="12" fill="#191815"><text x="0">SOURCE</text><text x="245">OBSERVE</text><text x="490">CHALLENGE</text><text x="735">GATE</text><text x="980">AUTHORIZE</text><text x="1260">TRACE</text><path d="M58 -4H1430" stroke="#191815" stroke-opacity=".22"/><circle cx="58" cy="-4" r="7" fill="#62c7b5"/><circle cx="303" cy="-4" r="7" fill="#62c7b5"/><circle cx="560" cy="-4" r="7" fill="#e66d4f"/><circle cx="775" cy="-4" r="7" fill="#e8b44c"/><circle cx="1050" cy="-4" r="7" fill="#a1a9ad"/><circle cx="1300" cy="-4" r="7" fill="#191815"/></g>
+</g>
+</svg>

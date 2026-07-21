@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#62c7b5" stroke-opacity=".07"/></pattern>
+ <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#191815" opacity=".12"/></pattern>
+ <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62c7b5" stop-opacity="0"/><stop offset=".15" stop-color="#62c7b5"/><stop offset=".82" stop-color="#62c7b5"/><stop offset="1" stop-color="#e8b44c"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity=".32"/></filter>
+</defs>
+<rect width="1280" height="720" fill="#0d1113"/>
+<rect width="535" height="720" fill="#f0eadf"/>
+<rect width="535" height="720" fill="url(#grain)"/>
+<g fill="none" stroke="#9e8d70" stroke-width="2" opacity=".72">
+ <ellipse cx="50" cy="270" rx="500" ry="125" transform="rotate(12 50 270)"/><ellipse cx="50" cy="290" rx="545" ry="150" transform="rotate(12 50 290)"/><ellipse cx="80" cy="550" rx="590" ry="160" transform="rotate(10 80 550)"/>
+ <path d="M20 84L390 454M146 684L500 88M0 505L380 390" stroke-width="1.2"/>
+</g>
+<text x="44" y="54" font-family="monospace" font-size="15" fill="#766a58" letter-spacing="2">SURVEY 1956 · SHEET 14</text>
+<g>
+ <path d="M610 -40C700 130 625 230 730 370S808 590 860 760" fill="none" stroke="#6b624f" stroke-width="48"/>
+ <path d="M610 -40C700 130 625 230 730 370S808 590 860 760" fill="none" stroke="#958a70" stroke-width="4"/>
+ <path d="M535 0H1280V720H535z" fill="#173025" opacity=".74"/>
+ <path d="M930 -20C1050 50 1130 60 1280 92V295c-145 36-250 4-366-54s-202-40-379 25V0z" fill="#243c30"/>
+ <path d="M535 590c130-88 232-98 356-53s221 56 389-22v205H535z" fill="#1c3027"/>
+ <circle cx="1050" cy="190" r="80" fill="#425961" opacity=".78"/><circle cx="1138" cy="548" r="116" fill="#425961" opacity=".68"/>
+ <rect x="535" width="745" height="720" fill="url(#grid)"/>
+</g>
+<rect x="533" width="3" height="720" fill="url(#seam)"/>
+<circle cx="535" cy="360" r="11" fill="#62c7b5" stroke="#f0eadf" stroke-width="4"/>
+<circle cx="430" cy="365" r="54" fill="none" stroke="#e66d4f" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M410 345l40 40m0-40l-40 40" stroke="#756447" stroke-width="9"/>
+<path d="M535 360H925" stroke="#62c7b5" stroke-width="4"/>
+<rect x="925" y="300" width="150" height="112" rx="8" fill="none" stroke="#62c7b5" stroke-width="4"/>
+<path d="M945 385l35-38 35 22 42-58" fill="none" stroke="#62c7b5" stroke-width="5"/>
+<path d="M535 450C690 310 830 325 1030 390" fill="none" stroke="#e66d4f" stroke-width="4" stroke-dasharray="14 10"/>
+<g filter="url(#shadow)"><rect x="760" y="70" width="446" height="205" rx="8" fill="#090b0c" stroke="#2b363a"/></g>
+<text x="802" y="116" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#f0eadf" letter-spacing="1">GHOSTWELL AI</text>
+<text x="802" y="164" font-family="Georgia,serif" font-size="57" fill="#f0eadf" letter-spacing="-2">Find what the</text>
+<text x="802" y="220" font-family="Georgia,serif" font-size="57" fill="#f0eadf" letter-spacing="-2">map forgot.</text>
+<rect x="802" y="240" width="144" height="25" fill="#f0eadf"/><text x="814" y="258" font-family="monospace" font-size="11" font-weight="700" fill="#090b0c" letter-spacing="1">GPT-5.6 + CODEX</text>
+<g transform="translate(44 628)"><path d="M0 16V0h16M40 0h16v16M56 40v16H40M16 56H0V40" fill="none" stroke="#191815" stroke-width="3"/><circle cx="37" cy="24" r="4" fill="#e66d4f"/></g>
+<text x="115" y="668" font-family="monospace" font-size="13" fill="#4f493f" letter-spacing="1">PERCEPTION IS NOT PERMISSION</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t d">
+<title id="t">GhostWell missing registration mark</title><desc id="d">Four incomplete registration corners surrounding a deliberately offset missing coordinate point.</desc>
+<rect width="64" height="64" fill="none"/>
+<path d="M7 23V7h16M41 7h16v16M57 41v16H41M23 57H7V41" fill="none" stroke="#191815" stroke-width="3" stroke-linecap="square"/>
+<circle cx="38" cy="27" r="4" fill="#e66d4f"/>
+<path d="M31 32h8M35 28v8" stroke="#62c7b5" stroke-width="1.5" opacity=".75"/>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080A0D"/>
+      <stop offset="1" stop-color="#111820"/>
+    </linearGradient>
+    <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56C2AF" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#70D0BD"/>
+      <stop offset="0.8" stop-color="#E9B44C"/>
+      <stop offset="1" stop-color="#E9B44C" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#70D0BD" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="leftClip"><rect width="800" height="1000"/></clipPath>
+    <clipPath id="rightClip"><rect x="800" width="800" height="1000"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" rx="36" fill="url(#bg)"/>
+
+  <!-- Historical map side -->
+  <g clip-path="url(#leftClip)">
+    <rect x="60" y="60" width="760" height="880" rx="28" fill="#EFE8D8"/>
+    <g opacity="0.74" stroke="#9B8967" stroke-width="2">
+      <path d="M-40 248C116 112 267 167 392 281C493 374 603 409 865 241"/>
+      <path d="M-20 282C120 153 275 202 404 313C508 402 631 443 882 278"/>
+      <path d="M-10 320C136 190 291 235 423 346C529 434 654 480 901 315"/>
+      <path d="M35 612C170 471 301 480 418 573C542 672 652 708 837 584"/>
+      <path d="M14 654C158 507 312 522 437 615C560 707 686 747 862 619"/>
+      <path d="M-10 699C148 547 323 566 459 658C590 747 711 789 892 654"/>
+    </g>
+    <g stroke="#7D6C4D" stroke-opacity="0.52" stroke-width="1.4">
+      <path d="M100 100L330 360L260 640L520 910"/>
+      <path d="M715 85L540 290L650 520L470 780L700 940"/>
+      <path d="M65 520L315 480L570 575L810 520"/>
+    </g>
+    <g fill="#6C5C3D" font-family="monospace" font-size="18" opacity="0.7">
+      <text x="112" y="130">SURVEY 1954 · SHEET 14</text>
+      <text x="122" y="882">CONTOUR INTERVAL 20 FT</text>
+      <text x="570" y="160">RANGE 07</text>
+    </g>
+    <circle cx="530" cy="438" r="50" stroke="#D9684A" stroke-width="3" stroke-dasharray="9 9"/>
+    <path d="M515 424L545 454M545 424L515 454" stroke="#6C5C3D" stroke-width="6" stroke-linecap="round"/>
+    <rect x="446" y="500" width="168" height="46" rx="23" fill="#0D1116"/>
+    <text x="530" y="530" text-anchor="middle" fill="#F4EFE4" font-family="Arial, sans-serif" font-size="17" letter-spacing="1.5">MAP HYPOTHESIS</text>
+  </g>
+
+  <!-- Modern aerial side -->
+  <g clip-path="url(#rightClip)">
+    <rect x="780" y="60" width="760" height="880" rx="28" fill="#151D21"/>
+    <path d="M810 90C980 181 1060 115 1210 212C1350 303 1433 242 1578 331V60H800L810 90Z" fill="#26372E"/>
+    <path d="M781 741C972 620 1087 693 1244 599C1406 502 1494 550 1590 484V955H780L781 741Z" fill="#1E3028"/>
+    <path d="M865 60C902 250 1005 312 1068 470C1122 606 1082 742 1148 940" stroke="#8C7B61" stroke-width="34" stroke-opacity="0.55"/>
+    <path d="M866 60C903 250 1004 312 1067 470C1121 606 1081 742 1147 940" stroke="#BBA784" stroke-width="3" stroke-opacity="0.45"/>
+    <rect x="780" y="60" width="760" height="880" fill="url(#grid)"/>
+    <g opacity="0.3" fill="#7393B3">
+      <circle cx="1310" cy="280" r="92"/>
+      <circle cx="1400" cy="705" r="124"/>
+      <circle cx="965" cy="770" r="66"/>
+    </g>
+    <rect x="1148" y="386" width="164" height="126" rx="18" stroke="#56C2AF" stroke-width="4"/>
+    <path d="M1168 494L1208 454L1240 471L1280 421" stroke="#70D0BD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1145" y="534" width="170" height="46" rx="23" fill="#0D1116"/>
+    <text x="1230" y="564" text-anchor="middle" fill="#F4EFE4" font-family="Arial, sans-serif" font-size="17" letter-spacing="1.5">SURFACE CUE</text>
+    <g fill="#9FA8B2" font-family="monospace" font-size="18">
+      <text x="1190" y="130">AERIAL 2025 · 0.3M</text>
+      <text x="1274" y="882">PUBLIC VIEW GENERALIZED</text>
+    </g>
+  </g>
+
+  <!-- seam -->
+  <rect x="796" y="85" width="8" height="830" rx="4" fill="url(#seam)"/>
+  <circle cx="800" cy="438" r="74" fill="#56C2AF" opacity="0.13" filter="url(#soft)"/>
+  <circle cx="800" cy="438" r="13" fill="#F4EFE4"/>
+  <circle cx="800" cy="438" r="5" fill="#56C2AF"/>
+
+  <!-- Evidence graph -->
+  <path d="M530 438C650 438 684 438 800 438C948 438 1058 449 1148 449" stroke="#56C2AF" stroke-width="4"/>
+  <path d="M800 438C815 650 984 719 1236 716" stroke="#7393B3" stroke-width="3" stroke-dasharray="8 10"/>
+  <path d="M800 438C869 337 995 305 1100 327" stroke="#D9684A" stroke-width="4" stroke-dasharray="14 10"/>
+  <circle cx="1100" cy="327" r="12" fill="#D9684A"/>
+  <rect x="1048" y="276" width="212" height="42" rx="21" fill="#351C18" stroke="#D9684A" stroke-opacity="0.7"/>
+  <text x="1154" y="303" text-anchor="middle" fill="#F4EFE4" font-family="Arial, sans-serif" font-size="15" letter-spacing="1.2">ALTERNATIVE: EQUIPMENT</text>
+
+  <!-- Gate -->
+  <g transform="translate(1020 680)">
+    <rect width="400" height="182" rx="24" fill="#0D1116" stroke="#E9B44C" stroke-opacity="0.65"/>
+    <text x="28" y="42" fill="#E9B44C" font-family="monospace" font-size="16" letter-spacing="2">DETERMINISTIC EVIDENCE GATE</text>
+    <line x1="28" y1="60" x2="372" y2="60" stroke="#F4EFE4" stroke-opacity="0.12"/>
+    <circle cx="40" cy="90" r="7" fill="#7AC69A"/><text x="58" y="96" fill="#F4EFE4" font-family="Arial" font-size="17">Two independent sources</text>
+    <circle cx="40" cy="124" r="7" fill="#7AC69A"/><text x="58" y="130" fill="#F4EFE4" font-family="Arial" font-size="17">No documented match in radius</text>
+    <circle cx="40" cy="158" r="7" fill="#E9B44C"/><text x="58" y="164" fill="#F4EFE4" font-family="Arial" font-size="17">Human authorization required</text>
+  </g>
+
+  <rect x="32" y="32" width="1536" height="936" rx="32" stroke="#F4EFE4" stroke-opacity="0.12" stroke-width="2"/>
+</svg>

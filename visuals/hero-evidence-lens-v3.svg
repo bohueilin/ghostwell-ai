@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+<defs>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#62c7b5" stroke-opacity=".055"/></pattern>
+ <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#191815" opacity=".13"/></pattern>
+ <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62c7b5" stop-opacity="0"/><stop offset=".15" stop-color="#62c7b5"/><stop offset=".76" stop-color="#62c7b5"/><stop offset="1" stop-color="#e8b44c"/></linearGradient>
+</defs>
+<rect width="1400" height="900" rx="20" fill="#0d1113"/>
+<rect width="610" height="900" rx="20" fill="#e6dccb"/>
+<rect width="610" height="900" rx="20" fill="url(#grain)"/>
+<g fill="none" stroke="#9e8d70" opacity=".76">
+ <ellipse cx="80" cy="285" rx="580" ry="140" transform="rotate(11 80 285)" stroke-width="2"/><ellipse cx="70" cy="320" rx="630" ry="172" transform="rotate(11 70 320)" stroke-width="2"/><ellipse cx="100" cy="660" rx="670" ry="190" transform="rotate(8 100 660)" stroke-width="2"/>
+ <path d="M35 94L470 590M180 860L578 74M0 620L520 480" stroke-width="1.2"/>
+</g>
+<text x="48" y="55" font-family="monospace" font-size="16" fill="#766a58" letter-spacing="2">SURVEY 1956 · SHEET 14</text>
+<text x="48" y="850" font-family="monospace" font-size="14" fill="#766a58" letter-spacing="2">CONTOUR INTERVAL 20 FT</text>
+<g>
+ <rect x="610" width="790" height="900" fill="#173025" opacity=".8"/>
+ <path d="M610 0h790v280c-200 55-340 4-470-62S720 170 610 220z" fill="#243c30"/>
+ <path d="M610 680c160-105 300-100 430-50s210 63 360-14v284H610z" fill="#1c3027"/>
+ <path d="M820 -70c78 190 10 303 122 470s72 320 132 560" fill="none" stroke="#5f5748" stroke-width="55"/><path d="M820 -70c78 190 10 303 122 470s72 320 132 560" fill="none" stroke="#978b71" stroke-width="4"/>
+ <circle cx="1120" cy="230" r="105" fill="#425961" opacity=".75"/><circle cx="1210" cy="690" r="150" fill="#425961" opacity=".64"/><circle cx="775" cy="710" r="80" fill="#425961" opacity=".7"/>
+ <rect x="610" width="790" height="900" fill="url(#grid)"/>
+</g>
+<rect x="608" width="4" height="900" fill="url(#seam)"/>
+<circle cx="610" cy="450" r="13" fill="#62c7b5" stroke="#f0eadf" stroke-width="5"/>
+<circle cx="488" cy="455" r="64" fill="none" stroke="#e66d4f" stroke-width="4" stroke-dasharray="12 10"/>
+<path d="M464 431l48 48m0-48l-48 48" stroke="#756447" stroke-width="10"/>
+<path d="M610 450H1060" stroke="#62c7b5" stroke-width="4"/>
+<rect x="1056" y="367" width="174" height="130" rx="8" fill="none" stroke="#62c7b5" stroke-width="4"/>
+<path d="M1080 470l38-46 35 26 57-76" fill="none" stroke="#62c7b5" stroke-width="5"/>
+<path d="M610 570c165-140 350-190 585-68" fill="none" stroke="#e66d4f" stroke-width="4" stroke-dasharray="16 12"/>
+<rect x="940" y="520" width="316" height="40" rx="2" fill="#291815" stroke="#8f3d2c" transform="rotate(-10 940 520)"/><text x="968" y="548" font-family="monospace" font-size="12" fill="#f0c8bc" letter-spacing="1" transform="rotate(-10 968 548)">STRONGEST ALTERNATIVE / EQUIPMENT</text>
+<g transform="translate(900 640)"><rect width="445" height="210" rx="8" fill="#090b0c" stroke="#8d7027"/><text x="25" y="38" font-family="monospace" font-size="13" fill="#e8b44c" letter-spacing="2">DETERMINISTIC EVIDENCE GATE</text><path d="M25 60H420" stroke="#2b363a"/><g font-family="Arial" font-size="14" fill="#e7e3da"><circle cx="31" cy="93" r="5" fill="#87cba3"/><text x="48" y="98">Independent sources</text><text x="382" y="98" font-family="monospace" font-size="11">2 / 2</text><circle cx="31" cy="133" r="5" fill="#87cba3"/><text x="48" y="138">No record in review radius</text><text x="382" y="138" font-family="monospace" font-size="11">PASS</text><circle cx="31" cy="173" r="5" fill="#e8b44c"/><text x="48" y="178">Human authorization</text><text x="350" y="178" font-family="monospace" font-size="11">REQUIRED</text></g></g>
+<text x="1140" y="875" font-family="monospace" font-size="12" fill="#a1a9ad" letter-spacing="2">PUBLIC VIEW GENERALIZED</text>
+</svg>
