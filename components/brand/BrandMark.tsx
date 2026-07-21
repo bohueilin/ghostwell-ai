@@ -15,7 +15,11 @@ export function BrandMark({ tone = "dark", compact = false }: BrandMarkProps) {
     >
       <Image
         className="brand-mark__symbol"
-        src="/visuals/ghostwell-registration-mark.svg"
+        src={
+          tone === "dark"
+            ? "/visuals/ghostwell-registration-mark-light.svg"
+            : "/visuals/ghostwell-registration-mark.svg"
+        }
         width={32}
         height={32}
         alt=""

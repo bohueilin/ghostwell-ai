@@ -136,7 +136,7 @@ export function PresentationController() {
         <div className="presentation-brand">
           <Image
             className="presentation-registration"
-            src="/visuals/ghostwell-registration-mark.svg"
+            src="/visuals/ghostwell-registration-mark-light.svg"
             width={40}
             height={40}
             alt=""
@@ -144,7 +144,7 @@ export function PresentationController() {
           <b>GHOSTWELL AI</b>
         </div>
         <ModeBadge mode="recorded" detailed={showDetails} />
-        <span>CASE GW-041 · GENERALIZED PUBLIC VIEW</span>
+        <span>GW-SC-07 · ALLEGHENY, PA · GENERALIZED</span>
       </header>
 
       <section className="presentation-stage" aria-live="polite">

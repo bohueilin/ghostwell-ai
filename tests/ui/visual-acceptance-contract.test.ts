@@ -52,6 +52,8 @@ describe("Round 1 visual acceptance contracts", () => {
       "PresentationController.tsx",
     );
 
-    expect(presentation).toContain("/visuals/ghostwell-registration-mark.svg");
+    expect(presentation).toContain(
+      "/visuals/ghostwell-registration-mark-light.svg",
+    );
   });
 });

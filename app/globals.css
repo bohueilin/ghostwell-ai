@@ -2140,6 +2140,28 @@ svg {
   border-left: 2px solid var(--slate-600);
 }
 
+.agent-rail--skeptic-focus .agent-finding {
+  padding: 8px 0;
+}
+
+.agent-rail--skeptic-focus .agent-finding header {
+  grid-template-columns: 22px 1fr auto;
+}
+
+.agent-rail--skeptic-focus .agent-index {
+  width: 20px;
+  height: 20px;
+}
+
+.agent-rail--skeptic-focus .finding-body {
+  display: none;
+}
+
+.agent-rail--skeptic-focus .skeptic-finding {
+  margin-top: 10px;
+  padding: 12px 14px;
+}
+
 .skeptic-finding {
   margin: 14px 12px;
   padding: 15px;
@@ -2324,6 +2346,21 @@ svg {
   grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.8fr);
   gap: 12px;
   align-items: stretch;
+}
+
+.decision-sequence > * {
+  min-width: 0;
+}
+
+.policy-ledger {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.human-authorization {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
 }
 
 .policy-ledger {
@@ -3989,15 +4026,15 @@ svg {
 }
 
 .presentation-visual .lens-source small {
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .presentation-visual .lens-footnote {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .presentation-topline > span {
-  font-size: 12px;
+  font-size: 16px;
 }
 .presentation-visual .policy-ledger {
   display: grid;
@@ -4725,6 +4762,10 @@ kbd {
   .mobile-stage-nav button.is-active {
     color: var(--limestone-100);
     border-bottom: 2px solid var(--survey-amber);
+  }
+  .mobile-stage-nav button:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
   }
   .instrument-title {
     min-height: 74px;

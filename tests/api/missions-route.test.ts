@@ -43,17 +43,16 @@ describe("server-authorized mission API", () => {
       post("/api/missions/approvals", {
         runId,
         humanConfirmed: true,
-        actorRole: "authorized_program_reviewer",
-        approvedBy: "build-week-demo-reviewer",
       }),
     );
     const approvalBody = (await approvalResponse.json()) as {
-      approval: { id: string; gateResultId: string };
+      approval: { id: string; gateResultId: string; approvedBy: string };
       run: { stage: string };
     };
 
     expect(approvalResponse.status).toBe(200);
     expect(approvalBody.run.stage).toBe("APPROVED");
+    expect(approvalBody.approval.approvedBy).toBe("recorded-demo-reviewer");
 
     const missionResponse = await generateMission(
       post("/api/missions", {
@@ -100,8 +99,6 @@ describe("server-authorized mission API", () => {
       post("/api/missions/approvals", {
         runId,
         humanConfirmed: true,
-        actorRole: "authorized_program_reviewer",
-        approvedBy: "build-week-demo-reviewer",
       }),
     );
 
@@ -111,7 +108,7 @@ describe("server-authorized mission API", () => {
     });
   });
 
-  it("rejects a public visitor role even when confirmation is true", async () => {
+  it("rejects client-authored reviewer identity or role fields", async () => {
     const runId = await start();
     const response = await approve(
       post("/api/missions/approvals", {
@@ -122,6 +119,6 @@ describe("server-authorized mission API", () => {
       }),
     );
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(400);
   });
 });

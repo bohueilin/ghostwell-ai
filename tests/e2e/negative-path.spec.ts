@@ -44,19 +44,29 @@ test("Live mode never impersonates a configured model when the key is absent", a
 }) => {
   await page.goto("/investigate");
 
-  const liveMode = page.getByRole("button", { name: "Live GPT-5.6" });
+  const liveMode = page.getByRole("button", {
+    name: "Live GPT-5.6",
+    exact: true,
+  });
   await expect(async () => {
     await liveMode.click();
     await expect(liveMode).toHaveAttribute("aria-pressed", "true");
   }).toPass();
   await expect(
     page.getByText(
-      "No OpenAI API key is configured. Recorded Demo remains available.",
+      "Live GPT-5.6 runs only when server configuration is available.",
     ),
   ).toBeVisible();
+  const runLive = page.getByRole("button", {
+    name: "Run live GPT-5.6 investigation",
+  });
+  await expect(runLive).toBeEnabled();
+  await runLive.click();
   await expect(
-    page.getByRole("button", { name: "Run recorded investigation" }),
-  ).toBeDisabled();
+    page.getByText(
+      "Live analysis is unavailable. Recorded Demo remains available.",
+    ),
+  ).toBeVisible();
 
   await page.getByRole("button", { name: "Use Recorded Demo" }).click();
   await expect(
@@ -98,5 +108,5 @@ test("mission APIs reject forged authority and pre-approval action", async ({
       approvedBy: "e2e-public-visitor",
     },
   });
-  expect(publicVisitorApproval.status()).toBe(403);
+  expect(publicVisitorApproval.status()).toBe(400);
 });

@@ -16,6 +16,11 @@ const aerial = publicCase.assets.find(
   ({ assetType }) => assetType === "aerial",
 )!;
 const provenance = publicCase.provenance[0]!;
+const unsupportedSvgHistorical = {
+  ...historical,
+  uri: historical.uri.replace(/\.png$/, ".svg"),
+  mediaType: "image/svg+xml",
+};
 const rasterHistorical = {
   ...historical,
   uri: historical.uri.replace(/\.svg$/, ".png"),
@@ -34,7 +39,7 @@ describe("independent specialist prompt envelopes", () => {
         {
           runId: "run-live-1",
           caseId: publicCase.id,
-          asset: historical,
+          asset: unsupportedSvgHistorical,
           provenance,
         },
         "https://ghostwell.example",

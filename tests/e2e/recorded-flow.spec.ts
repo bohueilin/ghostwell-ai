@@ -86,8 +86,6 @@ test("Recorded API produces a mission only after a scoped explicit approval", as
     data: {
       runId: startPayload.run.id,
       humanConfirmed: true,
-      actorRole: "authorized_program_reviewer",
-      approvedBy: "e2e-authorized-reviewer",
     },
   });
   expect(approvalResponse.status()).toBe(200);

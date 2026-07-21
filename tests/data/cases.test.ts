@@ -15,6 +15,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { getPublicCase, listPublicCases } from "../../src/data/case-repository";
 import { evaluateEvidence } from "../../src/policy/evidence-gate";
+import { loadRecordedInvestigation } from "../../src/server/recorded/provider";
 import { validateDataRoot } from "../../scripts/data/validate-data.mjs";
 
 const TEST_DIRECTORY = dirname(fileURLToPath(import.meta.url));
@@ -289,49 +290,24 @@ describe("GhostWell public case pack", () => {
   it("keeps case and recorded expectations aligned with authoritative policy", () => {
     for (const summary of listPublicCases()) {
       const publicCase = getPublicCase(summary.id);
-      const recorded = readJson<{
-        outputs: {
-          map: { confidence: number };
-          aerial: { confidence: number };
-          registry: {
-            relationship:
-              | "POSSIBLE_DUPLICATE"
-              | "NO_DOCUMENTED_MATCH_WITHIN_100M"
-              | "AMBIGUOUS"
-              | "NO_DATA";
-            coordinateQuality: "high" | "medium" | "low" | "unknown";
-          };
-          skeptic: {
-            verdict:
-              "LIKELY_FALSE_POSITIVE" | "UNRESOLVED" | "PLAUSIBLE_CANDIDATE";
-          };
-          gate: { disposition: string };
-        };
-      }>(
-        join(
-          REPOSITORY_ROOT,
-          "public",
-          "demo",
-          "recorded",
-          `${publicCase.id}.json`,
-        ),
-      );
+      const recorded = loadRecordedInvestigation(publicCase.id);
       const authoritativeDisposition = evaluateEvidence({
-        historicalSymbolScore: recorded.outputs.map.confidence,
-        modernVisualScore: recorded.outputs.aerial.confidence,
-        registryRelationship: recorded.outputs.registry.relationship,
-        independentSourceTypes: 3,
-        coordinateQuality: recorded.outputs.registry.coordinateQuality,
-        skepticVerdict: recorded.outputs.skeptic.verdict,
+        caseId: publicCase.id,
+        runId: `recorded:${publicCase.id}:policy-consistency`,
+        mapFinding: recorded.mapFinding,
+        aerialFinding: recorded.aerialFinding,
+        registryResult: recorded.registryResult,
+        skepticFinding: recorded.skepticFinding,
+        independentSourceTypes: ["historical_map", "aerial", "registry"],
+        evaluatedAt: "2026-07-20T18:05:00.000Z",
       }).disposition;
 
       expect(publicCase.expectedDisposition, `${publicCase.id} case`).toBe(
         authoritativeDisposition,
       );
-      expect(
-        recorded.outputs.gate.disposition,
-        `${publicCase.id} recording`,
-      ).toBe(authoritativeDisposition);
+      expect(recorded.expectedDisposition, `${publicCase.id} recording`).toBe(
+        authoritativeDisposition,
+      );
     }
   });
 });

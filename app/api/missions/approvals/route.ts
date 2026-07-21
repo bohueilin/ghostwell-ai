@@ -10,8 +10,6 @@ import {
 const ApprovalRequestSchema = z.strictObject({
   runId: z.string().trim().min(1).max(160),
   humanConfirmed: z.boolean(),
-  actorRole: z.enum(["authorized_program_reviewer", "public_visitor"]),
-  approvedBy: z.string().trim().min(1).max(160),
 });
 
 function json(data: unknown, status: number): Response {

@@ -2,9 +2,11 @@ import {
   SPECIALIST_FINDINGS,
   type InvestigationStage,
 } from "@/components/investigation/presentation-models";
+import type { InvestigationRun } from "../../src/domain/types";
 
 type AgentRailProps = {
   readonly stage: InvestigationStage;
+  readonly run?: InvestigationRun;
 };
 
 const visibleAt = (stage: InvestigationStage, minimum: InvestigationStage) => {
@@ -19,19 +21,62 @@ const visibleAt = (stage: InvestigationStage, minimum: InvestigationStage) => {
   return order.indexOf(stage) >= order.indexOf(minimum);
 };
 
-export function AgentRail({ stage }: AgentRailProps) {
+const findingState = (status: string | undefined, fallback: string) =>
+  status === undefined ? fallback : status.replaceAll("_", " ").toUpperCase();
+
+export function AgentRail({ stage, run }: AgentRailProps) {
   const specialistsVisible = visibleAt(stage, "specialists");
   const skepticVisible = visibleAt(stage, "skeptic");
+  const specialistFindings = [
+    {
+      ...SPECIALIST_FINDINGS[0],
+      finding:
+        run?.mapFinding?.symbolDescription ?? SPECIALIST_FINDINGS[0].finding,
+      limitation:
+        run?.mapFinding?.strongestAmbiguity ??
+        SPECIALIST_FINDINGS[0].limitation,
+      state: findingState(
+        run?.mapFinding?.status,
+        SPECIALIST_FINDINGS[0].state,
+      ),
+    },
+    {
+      ...SPECIALIST_FINDINGS[1],
+      finding:
+        run?.aerialFinding?.visibleSurfaceCues.join(" ") ||
+        SPECIALIST_FINDINGS[1].finding,
+      limitation:
+        run?.aerialFinding?.strongestAlternativeExplanation ??
+        SPECIALIST_FINDINGS[1].limitation,
+      state: findingState(
+        run?.aerialFinding?.status,
+        SPECIALIST_FINDINGS[1].state,
+      ),
+    },
+    {
+      ...SPECIALIST_FINDINGS[2],
+      finding: run?.registryResult
+        ? `Registry relationship: ${run.registryResult.relationship.replaceAll("_", " ").toLowerCase()}.`
+        : SPECIALIST_FINDINGS[2].finding,
+      state: run?.registryResult
+        ? "TOOL VERIFIED"
+        : SPECIALIST_FINDINGS[2].state,
+    },
+  ] as const;
+  const skeptic = run?.skepticFinding;
 
   return (
-    <aside className="agent-rail" aria-label="Structured specialist outputs">
+    <aside
+      className={`agent-rail ${skepticVisible ? "agent-rail--skeptic-focus" : ""}`}
+      aria-label="Structured specialist outputs"
+    >
       <div className="rail-heading">
         <span>REASONING BOUNDARIES</span>
         <b>{specialistsVisible ? "VALIDATED" : "QUEUED — RUN NOT STARTED"}</b>
       </div>
 
       <div className="specialist-stack">
-        {SPECIALIST_FINDINGS.map((finding, index) => (
+        {specialistFindings.map((finding, index) => (
           <article
             className={`agent-finding ${specialistsVisible ? "is-visible" : "is-pending"}`}
             key={finding.role}
@@ -71,17 +116,23 @@ export function AgentRail({ stage }: AgentRailProps) {
           <div>
             <p className="skeptic-lead">Strongest alternative</p>
             <p>
-              The paired marks could reflect removed agricultural equipment
-              aligned by a reused access route.
+              {skeptic?.strongestNonWellAlternative ??
+                "The paired marks could reflect removed agricultural equipment aligned by a reused access route."}
             </p>
             <dl>
               <div>
                 <dt>Missing evidence</dt>
-                <dd>Independent field instrument survey</dd>
+                <dd>
+                  {skeptic?.missingEvidence[0] ??
+                    "Independent field instrument survey"}
+                </dd>
               </div>
               <div>
                 <dt>Disconfirming test</dt>
-                <dd>Compare historical parcel-use records</dd>
+                <dd>
+                  {skeptic?.recommendedNextCheck ??
+                    "Compare historical parcel-use records"}
+                </dd>
               </div>
             </dl>
           </div>

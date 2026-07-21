@@ -15,6 +15,15 @@ import {
   type InvestigationStage,
 } from "@/components/investigation/presentation-models";
 import { ModeBadge } from "@/components/shared/ModeBadge";
+import {
+  generateMission,
+  recordApproval,
+  RuntimeApiError,
+  startInvestigation,
+  type ApprovalApiResult,
+  type InvestigationApiResult,
+  type MissionApiResult,
+} from "../../src/client/runtime-api";
 
 type EvidenceTab = "Historical" | "Current" | "Lens" | "Reference";
 
@@ -31,7 +40,19 @@ export function InvestigationWorkspace() {
   const [mode, setMode] = useState<"recorded" | "live">("recorded");
   const [activeTab, setActiveTab] = useState<EvidenceTab>("Lens");
   const [isRunning, setIsRunning] = useState(false);
-  const [approved, setApproved] = useState(false);
+  const [requestPending, setRequestPending] = useState(false);
+  const [approvalPending, setApprovalPending] = useState(false);
+  const [runtimeResult, setRuntimeResult] =
+    useState<InvestigationApiResult | null>(null);
+  const [approvalResult, setApprovalResult] =
+    useState<ApprovalApiResult | null>(null);
+  const [missionResult, setMissionResult] = useState<MissionApiResult | null>(
+    null,
+  );
+  const [runtimeError, setRuntimeError] = useState<{
+    readonly code: string;
+    readonly message: string;
+  } | null>(null);
   const [query, setQuery] = useState("");
   const [overlayVisible, setOverlayVisible] = useState(true);
 
@@ -47,12 +68,16 @@ export function InvestigationWorkspace() {
   }, [query]);
 
   const stageIndex = STAGE_SEQUENCE.indexOf(stage);
-  const gateReached = stageIndex >= STAGE_SEQUENCE.indexOf("gate");
-  const dossierReady =
-    approved && stageIndex >= STAGE_SEQUENCE.indexOf("authorization");
+  const approved = approvalResult !== null;
+  const gateResult = runtimeResult?.run.gateResult;
+  const gateReached =
+    gateResult !== undefined && stageIndex >= STAGE_SEQUENCE.indexOf("gate");
+  const approvalAllowed =
+    gateReached && gateResult.disposition === "FIELD_VERIFICATION_RECOMMENDED";
+  const dossierReady = missionResult !== null;
 
   useEffect(() => {
-    if (!isRunning || mode !== "recorded") return;
+    if (!isRunning) return;
     if (stage === "gate" || stage === "authorization" || stage === "dossier")
       return;
 
@@ -67,12 +92,17 @@ export function InvestigationWorkspace() {
     }, 1400);
 
     return () => window.clearTimeout(timer);
-  }, [isRunning, mode, stage]);
+  }, [isRunning, stage]);
 
   const reset = () => {
     setStage("sources");
     setIsRunning(false);
-    setApproved(false);
+    setRequestPending(false);
+    setApprovalPending(false);
+    setRuntimeResult(null);
+    setApprovalResult(null);
+    setMissionResult(null);
+    setRuntimeError(null);
     setActiveTab("Lens");
     setOverlayVisible(true);
   };
@@ -83,6 +113,7 @@ export function InvestigationWorkspace() {
   };
 
   const nextStage = () => {
+    if (runtimeResult === null) return;
     setIsRunning(false);
     setStage((current) => {
       const currentIndex = STAGE_SEQUENCE.indexOf(current);
@@ -93,10 +124,70 @@ export function InvestigationWorkspace() {
     });
   };
 
-  const approve = () => {
-    if (!gateReached) return;
-    setApproved(true);
-    setStage("authorization");
+  const runInvestigation = async () => {
+    setRequestPending(true);
+    setRuntimeError(null);
+    setRuntimeResult(null);
+    setApprovalResult(null);
+    setMissionResult(null);
+    setStage("sources");
+    setIsRunning(false);
+    try {
+      const result = await startInvestigation({ caseId: activeCase.id, mode });
+      setRuntimeResult(result);
+      if (result.run.stage === "FAILED") {
+        setRuntimeError({
+          code: result.run.failure?.code ?? "INVESTIGATION_FAILED",
+          message:
+            result.run.failure?.safeMessage ??
+            "The investigation stopped safely before policy evaluation.",
+        });
+        return;
+      }
+      setIsRunning(true);
+    } catch (error) {
+      setRuntimeError({
+        code:
+          error instanceof RuntimeApiError
+            ? error.code
+            : "INVESTIGATION_FAILED",
+        message:
+          error instanceof RuntimeApiError
+            ? error.message
+            : "The investigation stopped safely before completion.",
+      });
+    } finally {
+      setRequestPending(false);
+    }
+  };
+
+  const approve = async () => {
+    if (!approvalAllowed || runtimeResult === null || approvalPending) return;
+    setApprovalPending(true);
+    setRuntimeError(null);
+    try {
+      const approval = await recordApproval(runtimeResult.run.id);
+      setApprovalResult(approval);
+      setStage("authorization");
+      const mission = await generateMission(
+        runtimeResult.run.id,
+        approval.approval.id,
+      );
+      setMissionResult(mission);
+    } catch (error) {
+      setRuntimeError({
+        code:
+          error instanceof RuntimeApiError
+            ? error.code
+            : "MISSION_GENERATION_FAILED",
+        message:
+          error instanceof RuntimeApiError
+            ? error.message
+            : "The human event or mission brief was not recorded.",
+      });
+    } finally {
+      setApprovalPending(false);
+    }
   };
 
   return (
@@ -105,7 +196,7 @@ export function InvestigationWorkspace() {
         <BrandMark tone="dark" />
         <div className="command-case">
           <span>ACTIVE CASE</span>
-          <b>{activeCase.id}</b>
+          <b>{activeCase.displayId}</b>
           <small>{activeCase.location}</small>
         </div>
         <div className="mode-switch" aria-label="Investigation mode">
@@ -113,7 +204,10 @@ export function InvestigationWorkspace() {
             type="button"
             className={mode === "recorded" ? "is-active" : ""}
             aria-pressed={mode === "recorded"}
-            onClick={() => setMode("recorded")}
+            onClick={() => {
+              if (mode !== "recorded") reset();
+              setMode("recorded");
+            }}
           >
             Recorded Demo
           </button>
@@ -122,8 +216,8 @@ export function InvestigationWorkspace() {
             className={mode === "live" ? "is-active" : ""}
             aria-pressed={mode === "live"}
             onClick={() => {
+              if (mode !== "live") reset();
               setMode("live");
-              setIsRunning(false);
             }}
           >
             Live GPT-5.6
@@ -142,19 +236,33 @@ export function InvestigationWorkspace() {
         </Link>
       </header>
 
-      {mode === "live" && (
-        <section className="no-key-state" role="status">
-          <span aria-hidden="true">KEY / —</span>
+      {mode === "live" && runtimeResult === null && (
+        <section
+          className={`no-key-state ${runtimeError ? "is-error" : ""}`}
+          role={runtimeError ? "alert" : "status"}
+        >
+          <span aria-hidden="true">
+            {runtimeError ? runtimeError.code : "SERVER / OPT-IN"}
+          </span>
           <div>
             <b>
-              No OpenAI API key is configured. Recorded Demo remains available.
+              {runtimeError
+                ? runtimeError.message
+                : "Live GPT-5.6 runs only when server configuration is available."}
             </b>
             <p>
-              Live analysis is never simulated. Return to the credential-free
-              replay while server configuration is unavailable.
+              {runtimeError
+                ? "No live result was simulated or substituted. Recorded Demo remains available."
+                : "Start the investigation to check the server path. The API key is never sent to this browser."}
             </p>
           </div>
-          <button type="button" onClick={() => setMode("recorded")}>
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+              setMode("recorded");
+            }}
+          >
             Use Recorded Demo
           </button>
         </section>
@@ -166,6 +274,7 @@ export function InvestigationWorkspace() {
             type="button"
             className={stage === item ? "is-active" : ""}
             onClick={() => setStage(item)}
+            disabled={runtimeResult === null || index > stageIndex}
             key={item}
           >
             <span>{index + 1}</span>
@@ -180,7 +289,10 @@ export function InvestigationWorkspace() {
 
       <div className="instrument-title">
         <div>
-          <p>GHOSTWELL / RECORDED CASEWORK</p>
+          <p>
+            GHOSTWELL /{" "}
+            {mode === "recorded" ? "RECORDED CASEWORK" : "LIVE ANALYSIS"}
+          </p>
           <h1>Investigation instrument</h1>
         </div>
         <ModeBadge mode={mode} detailed />
@@ -214,15 +326,15 @@ export function InvestigationWorkspace() {
                   key={item.id}
                 >
                   <span className="case-list-item__top">
-                    <b>{item.id}</b>
+                    <b>{item.displayId}</b>
                     <small>{item.provenance}</small>
                   </span>
                   <strong>{item.location}</strong>
                   <span className="case-output-label">{item.outputLabel}</span>
                   <span className="case-years">
-                    <i>{item.years[0]}</i>
+                    <i>{item.eras[0]}</i>
                     <span aria-hidden="true">→</span>
-                    <i>{item.years[1]}</i>
+                    <i>{item.eras[1]}</i>
                   </span>
                   <span className="case-list-item__bottom">
                     <small>{item.difficulty}</small>
@@ -290,13 +402,15 @@ export function InvestigationWorkspace() {
             </button>
           </header>
 
-          {activeCase.sourceState === "SOURCE REVIEW" ? (
+          {runtimeResult?.run.stage === "FAILED" ? (
             <div className="source-error-state" role="alert">
-              <span className="source-error-state__code">SOURCE / TIMEOUT</span>
-              <h2>One source could not be validated.</h2>
+              <span className="source-error-state__code">
+                {runtimeResult.run.failure?.code ?? "RUN / STOPPED"}
+              </span>
+              <h2>The run stopped before a conclusion.</h2>
               <p>
-                The evidence stage stopped before interpretation. No conclusion
-                was produced and the gate remains closed.
+                {runtimeResult.run.failure?.safeMessage ??
+                  "No conclusion was produced and the policy gate remains closed."}
               </p>
               <button type="button" onClick={() => selectCase(CASES[0].id)}>
                 Open recorded fallback case
@@ -336,25 +450,41 @@ export function InvestigationWorkspace() {
           )}
         </section>
 
-        <AgentRail stage={stage} />
+        <AgentRail stage={stage} run={runtimeResult?.run} />
       </div>
 
       <section
         className="run-console"
-        aria-label="Recorded investigation controls"
+        aria-label={`${mode === "recorded" ? "Recorded" : "Live"} investigation controls`}
+        aria-busy={requestPending}
       >
         <div className="run-state" aria-live="polite">
-          <span className={isRunning ? "is-running" : ""} aria-hidden="true" />
+          <span
+            className={isRunning || requestPending ? "is-running" : ""}
+            aria-hidden="true"
+          />
           <div>
             <b>
-              {isRunning ? "Recorded events in progress" : STAGE_LABELS[stage]}
+              {requestPending
+                ? `${mode === "recorded" ? "Recorded" : "Live GPT-5.6"} investigation starting`
+                : isRunning
+                  ? `${mode === "recorded" ? "Recorded events" : "Validated live results"} in progress`
+                  : runtimeError
+                    ? "Run stopped safely"
+                    : STAGE_LABELS[stage]}
             </b>
             <small>
-              {isRunning
-                ? "Validated structured outputs are replaying in deterministic order."
-                : stage === "gate" && !approved
-                  ? "The gate is complete. A separate human event is required."
-                  : "Controls remain available for inspection and replay."}
+              {requestPending
+                ? "Server-side specialists, deterministic tools, and policy boundaries are executing."
+                : isRunning
+                  ? "Validated structured outputs are replaying in deterministic order."
+                  : stage === "gate" && !approvalAllowed
+                    ? "The server gate is complete. This disposition does not permit mission generation."
+                    : stage === "gate" && !approved
+                      ? "The gate is complete. A separate human event is required."
+                      : dossierReady
+                        ? "The server recorded approval and generated a bounded mission brief."
+                        : "Controls remain available for inspection and replay."}
             </small>
           </div>
         </div>
@@ -362,23 +492,40 @@ export function InvestigationWorkspace() {
           <button
             className="control-primary"
             type="button"
-            onClick={() => setIsRunning((current) => !current)}
+            onClick={() => {
+              if (runtimeResult === null) {
+                void runInvestigation();
+                return;
+              }
+              setIsRunning((current) => !current);
+            }}
             disabled={
-              mode === "live" || stage === "gate" || stage === "dossier"
+              requestPending ||
+              stage === "gate" ||
+              stage === "authorization" ||
+              stage === "dossier"
             }
           >
-            {isRunning
-              ? "Pause replay"
-              : stage === "sources"
-                ? "Run recorded investigation"
-                : "Resume replay"}
+            {requestPending
+              ? "Starting investigation…"
+              : isRunning
+                ? "Pause replay"
+                : runtimeResult === null
+                  ? mode === "recorded"
+                    ? "Run recorded investigation"
+                    : "Run live GPT-5.6 investigation"
+                  : stage === "authorization" || stage === "dossier"
+                    ? "Investigation complete"
+                    : "Resume replay"}
           </button>
           <button
             className="control-tertiary"
             type="button"
             onClick={nextStage}
             disabled={
+              runtimeResult === null ||
               (!isRunning && stage === "sources") ||
+              stage === "authorization" ||
               stage === "dossier" ||
               (stage === "gate" && !approved)
             }
@@ -398,11 +545,16 @@ export function InvestigationWorkspace() {
         <i />
       </div>
       <div className="decision-sequence">
-        <PolicyLedger stage={stage} />
+        <PolicyLedger
+          stage={stage}
+          gateResult={runtimeResult?.run.gateResult}
+        />
         <HumanAuthorization
           gateReached={gateReached}
+          approvalAllowed={approvalAllowed}
           approved={approved}
           onApprove={approve}
+          pending={approvalPending}
         />
       </div>
       <TraceLedger stage={stage} approved={approved} />

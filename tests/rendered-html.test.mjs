@@ -40,7 +40,7 @@ test("server-renders the complete first-viewport trust contract", async () => {
 
 const renderedRoutes = [
   ["/investigate", /Investigation instrument/i],
-  ["/case/GW-041", /Evidence dossier/i],
+  ["/case/gw-strong-candidate", /Evidence dossier/i],
   ["/method", /Perception is not permission/i],
   ["/impact", /From fragmented records to governed field work/i],
   ["/build-with-codex", /Built in parallel\. Proven in sequence\./i],

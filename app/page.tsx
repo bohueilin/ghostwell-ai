@@ -58,8 +58,8 @@ export default function Home() {
               <EvidenceLens variant="hero" stage="gate" />
             </div>
             <div className="hero-case-note">
-              <span>FEATURED CASE / GW-041</span>
-              <b>Monroe County, Ohio</b>
+              <span>FEATURED CASE / GW-SC-07</span>
+              <b>Allegheny County, Pennsylvania</b>
               <small>Synthetic demonstration · public view generalized</small>
             </div>
             <ol
@@ -163,8 +163,8 @@ export default function Home() {
         <div className="product-window">
           <div className="product-window__rail">
             <span>CASE INDEX</span>
-            <b>GW-041</b>
-            <small>Monroe County, Ohio</small>
+            <b>GW-SC-07</b>
+            <small>Allegheny County, Pennsylvania</small>
             <i>3 SOURCES READY</i>
           </div>
           <EvidenceLens variant="workspace" stage="skeptic" />

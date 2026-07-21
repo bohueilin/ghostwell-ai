@@ -91,8 +91,26 @@ function appendEvent(
 export interface RecordApprovalInput {
   runId: string;
   humanConfirmed: boolean;
-  actorRole: "authorized_program_reviewer" | "public_visitor";
+}
+
+export interface ApprovalAuthority {
   approvedBy: string;
+  authoritySource: StoredApproval["authoritySource"];
+}
+
+function serverApprovalAuthority(
+  run: InvestigationRun,
+): ApprovalAuthority | null {
+  if (run.mode === "recorded") {
+    return {
+      approvedBy: "recorded-demo-reviewer",
+      authoritySource: "recorded_demo",
+    };
+  }
+
+  // Live approval requires an authenticated server-side identity integration.
+  // No browser-authored role or identifier can satisfy this boundary.
+  return null;
 }
 
 export interface ApprovalResult {
@@ -107,11 +125,6 @@ export function recordHumanApproval(
   if (!input.humanConfirmed) {
     throw new MissionForbiddenError("Explicit human confirmation is required.");
   }
-  if (input.actorRole !== "authorized_program_reviewer") {
-    throw new MissionForbiddenError(
-      "Only an authorized program reviewer can approve mission generation.",
-    );
-  }
 
   const stored = loadInvestigation(input.runId);
   if (stored === null) {
@@ -123,6 +136,13 @@ export function recordHumanApproval(
       approval: stored.approval.event,
       events: stored.events,
     };
+  }
+
+  const authority = serverApprovalAuthority(stored.run);
+  if (authority === null) {
+    throw new MissionForbiddenError(
+      "Live approval requires authenticated server-side reviewer authority.",
+    );
   }
 
   const gateResult = recomputeGate(stored.run);
@@ -142,11 +162,13 @@ export function recordHumanApproval(
     runId: stored.run.id,
     gateResultId: gateResult.id,
     approvedAt,
-    approvedBy: input.approvedBy,
+    approvedBy: authority.approvedBy,
     recordedBy: "server",
     decision: "APPROVED",
     safeSummary:
-      "An authorized program reviewer explicitly approved mission brief generation.",
+      authority.authoritySource === "recorded_demo"
+        ? "A server-authored recorded demonstration approval event unlocked mission brief generation."
+        : "An authenticated program reviewer approved mission brief generation.",
   });
   const run = transitionRun(stored.run, {
     type: "RECORD_APPROVAL",
@@ -163,7 +185,7 @@ export function recordHumanApproval(
   );
   const storedApproval: StoredApproval = {
     event: approval,
-    actorRole: input.actorRole,
+    authoritySource: authority.authoritySource,
   };
   saveInvestigation({
     ...stored,
@@ -211,7 +233,9 @@ export async function generateAuthorizedMission(
     gateResult.disposition !== "FIELD_VERIFICATION_RECOMMENDED" ||
     stored.run.stage !== "APPROVED" ||
     approval === undefined ||
-    approval.actorRole !== "authorized_program_reviewer" ||
+    (stored.run.mode === "recorded"
+      ? approval.authoritySource !== "recorded_demo"
+      : approval.authoritySource !== "authenticated_reviewer") ||
     approval.event.id !== input.approvalId ||
     approval.event.caseId !== stored.run.caseId ||
     approval.event.runId !== stored.run.id ||

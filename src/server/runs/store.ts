@@ -7,7 +7,7 @@ import type {
 
 export interface StoredApproval {
   event: ApprovalEvent;
-  actorRole: "authorized_program_reviewer";
+  authoritySource: "recorded_demo" | "authenticated_reviewer";
 }
 
 export interface StoredInvestigation {

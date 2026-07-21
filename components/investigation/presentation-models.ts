@@ -1,3 +1,9 @@
+import {
+  getPublicCase,
+  listPublicCases,
+  type CaseArchetype,
+} from "../../src/data/case-repository";
+
 export type InvestigationStage =
   "sources" | "specialists" | "skeptic" | "gate" | "authorization" | "dossier";
 
@@ -5,85 +11,74 @@ export type CaseProvenance = "SYNTHETIC DEMONSTRATION";
 
 export type CaseSummary = {
   readonly id: string;
+  readonly displayId: string;
+  readonly title: string;
+  readonly summary: string;
   readonly location: string;
-  readonly years: readonly [string, string];
+  readonly eras: readonly ["ARCHIVE", "CURRENT"];
   readonly provenance: CaseProvenance;
   readonly outputLabel: "RECORDED MODEL OUTPUT";
   readonly difficulty: "LOW AMBIGUITY" | "MEDIUM AMBIGUITY" | "HIGH AMBIGUITY";
-  readonly stage: InvestigationStage;
   readonly sourceState: "READY" | "SOURCE REVIEW";
   readonly disposition:
     "DESK_REVIEW" | "REJECTED" | "FIELD_VERIFICATION_RECOMMENDED";
 };
 
-export const CASES: readonly CaseSummary[] = [
-  {
-    id: "GW-041",
-    location: "Monroe County, Ohio",
-    years: ["1956", "2025"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
+const PRESENTATION_METADATA: Record<
+  CaseArchetype,
+  Pick<CaseSummary, "displayId" | "difficulty" | "sourceState">
+> = {
+  strong_candidate: {
+    displayId: "GW-SC-07",
     difficulty: "HIGH AMBIGUITY",
-    stage: "sources",
     sourceState: "READY",
-    disposition: "FIELD_VERIFICATION_RECOMMENDED",
   },
-  {
-    id: "GW-087",
-    location: "Washington County, Pennsylvania",
-    years: ["1948", "2024"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
+  documented_duplicate: {
+    displayId: "GW-RD-12",
     difficulty: "MEDIUM AMBIGUITY",
-    stage: "dossier",
     sourceState: "READY",
-    disposition: "DESK_REVIEW",
   },
-  {
-    id: "GW-112",
-    location: "Butler County, Kansas",
-    years: ["1951", "2025"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
+  aerial_confounder: {
+    displayId: "GW-AC-04",
     difficulty: "LOW AMBIGUITY",
-    stage: "dossier",
     sourceState: "READY",
-    disposition: "REJECTED",
   },
-  {
-    id: "GW-164",
-    location: "Osage County, Oklahoma",
-    years: ["1962", "2025"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
+  poor_modern_imagery: {
+    displayId: "GW-PI-09",
     difficulty: "HIGH AMBIGUITY",
-    stage: "skeptic",
-    sourceState: "READY",
-    disposition: "DESK_REVIEW",
-  },
-  {
-    id: "GW-219",
-    location: "Kern County, California",
-    years: ["1954", "2024"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
-    difficulty: "MEDIUM AMBIGUITY",
-    stage: "sources",
     sourceState: "SOURCE REVIEW",
-    disposition: "DESK_REVIEW",
   },
-  {
-    id: "GW-263",
-    location: "McKenzie County, North Dakota",
-    years: ["1959", "2025"],
-    provenance: "SYNTHETIC DEMONSTRATION",
-    outputLabel: "RECORDED MODEL OUTPUT",
-    difficulty: "HIGH AMBIGUITY",
-    stage: "gate",
+  negative_control: {
+    displayId: "GW-NC-02",
+    difficulty: "LOW AMBIGUITY",
     sourceState: "READY",
-    disposition: "FIELD_VERIFICATION_RECOMMENDED",
   },
-] as const;
+  disagreement: {
+    displayId: "GW-DG-15",
+    difficulty: "HIGH AMBIGUITY",
+    sourceState: "READY",
+  },
+};
+
+export const CASES: readonly CaseSummary[] = listPublicCases().map(
+  (summary) => {
+    const detail = getPublicCase(summary.id);
+    const presentation = PRESENTATION_METADATA[summary.archetype];
+    return {
+      id: summary.id,
+      displayId: presentation.displayId,
+      title: summary.title,
+      summary: summary.summary,
+      location: `${summary.publicLocation.county}, ${summary.publicLocation.state}`,
+      eras: ["ARCHIVE", "CURRENT"],
+      provenance: "SYNTHETIC DEMONSTRATION",
+      outputLabel: "RECORDED MODEL OUTPUT",
+      difficulty: presentation.difficulty,
+      sourceState: presentation.sourceState,
+      disposition: detail.expectedDisposition,
+    };
+  },
+);
 
 export const STAGE_SEQUENCE: readonly InvestigationStage[] = [
   "sources",
