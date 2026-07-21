@@ -1,10 +1,10 @@
 # GhostWell AI Live Status
 
-**Updated:** 2026-07-20 23:24 PDT
+**Updated:** 2026-07-20 23:43 PDT
 **Internal target:** 2026-07-21 16:30 PDT  
 **Hard deadline:** 2026-07-21 17:00 PDT  
 **Branch:** `build-week/ghostwell-main`  
-**Current phase:** Parallel Wave 1 in progress; deterministic safety core complete
+**Current phase:** Wave 1 architecture/data integrated; experience finalizing; runtime and adversarial QA active
 **Overall release verdict:** NO-GO — product UI and recorded path not yet implemented
 
 ## Deadline budget
@@ -18,12 +18,12 @@
 
 These are evidence-based current-state scores, not projected scores.
 
-| Dimension                    | Score /5 | Evidence                                                                  | Highest-value gap                                                        |
-| ---------------------------- | -------: | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Technological Implementation |      2.5 | Strict runtime plus tested evidence, authorization, redaction guardrails  | Recorded path, deterministic tools, substantive GPT-5.6 path             |
-| Design                       |      1.5 | Strong original reference system; no rendered product                     | Implement responsive product and complete three independent review loops |
-| Potential Impact             |      4.0 | Specific orphan-well user, workflow, safety boundary, and credible thesis | Make operational value visible in the working product                    |
-| Quality of the Idea          |      4.5 | Cross-era evidence, skeptic, policy gate, human authorization, trace      | Demonstrate the idea coherently rather than describe it                  |
+| Dimension                    | Score /5 | Evidence                                                                  | Highest-value gap                                                         |
+| ---------------------------- | -------: | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Technological Implementation |     3.25 | 85 tests across strict domain/state, six cases, Haversine, gate, approval | Recorded API path, substantive GPT-5.6 path, browser integration          |
+| Design                       |      3.5 | Seven-route product renders; full recorded UI choreography inspected      | Integrate exact data, deploy, and complete three independent review loops |
+| Potential Impact             |      4.0 | Specific orphan-well user, workflow, safety boundary, and credible thesis | Make operational value visible in the working product                     |
+| Quality of the Idea          |      4.5 | Cross-era evidence, skeptic, policy gate, human authorization, trace      | Demonstrate the idea coherently rather than describe it                   |
 
 ## P0 status
 
@@ -31,12 +31,12 @@ These are evidence-based current-state scores, not projected scores.
 | ------------------- | ----------- | ---------------------------------------------------------------------- |
 | Repository evidence | Pass        | Public repo and dated baseline/implementation commits are available    |
 | Working skeleton    | In progress | Runtime builds; replace disposable view with final identity and deploy |
-| Six cases           | In progress | Six archetypes, validator, generalized assets, and provenance          |
+| Six cases           | Pass        | Six archetypes, 12 synthetic scenes, recorded outputs, validator       |
 | Recorded Demo       | Not started | End-to-end deterministic event path                                    |
 | Live GPT-5.6        | Not started | Server-only typed multimodal path; no key currently available          |
 | Deterministic gate  | Pass        | Six explicit rules, precedence, and fail-closed unit coverage          |
 | Human approval      | In progress | Scoped role/run/case invariant passes; server recomputation still next |
-| Required pages      | Not started | Seven route surfaces                                                   |
+| Required pages      | In progress | All seven render on experience branch; integration and deploy pending  |
 | Visual QA           | Not started | Three screenshot rounds; final >=88/100 and every category >=8         |
 | Submission package  | In progress | Core drafts complete; final links, screenshots, release record remain  |
 | Deployment          | Not started | Sites production preview and signed-out health check                   |
@@ -56,7 +56,7 @@ These are evidence-based current-state scores, not projected scores.
 ## Next integration gates
 
 - [x] Bootstrap commit passes install/build baseline.
-- [ ] Domain and safety contracts land before runtime/UI dependents.
+- [x] Domain and safety contracts land before runtime/UI dependents.
 - [ ] Recorded happy path passes unit + browser smoke tests.
 - [ ] First deployed skeleton is reachable.
 - [ ] Visual QA Round 1 issues and preserve list are recorded.

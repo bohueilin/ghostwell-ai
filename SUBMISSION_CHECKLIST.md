@@ -43,10 +43,10 @@
 - [x] `README.md`
 - [x] `LICENSE`
 - [x] `.env.example`
-- [ ] `docs/ARCHITECTURE.md`
+- [x] `docs/ARCHITECTURE.md`
 - [x] `docs/SAFETY.md`
 - [x] `docs/EVALUATION.md`
-- [ ] `docs/DATA_PROVENANCE.md`
+- [x] `docs/DATA_PROVENANCE.md`
 - [x] `docs/DESIGN_RATIONALE.md`
 - [x] `docs/VISUAL_QA.md`
 - [x] `submission/DEVPOST.md` (draft; final URLs pending)
