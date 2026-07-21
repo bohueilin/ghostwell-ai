@@ -1,5 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+test("homepage reflows without horizontal clipping at 200 percent zoom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 195, height: 422 });
+  await page.goto("/");
+
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+
+  const viewportWidth = await page.evaluate(() => window.innerWidth);
+  for (const locator of [
+    page.locator(".site-header"),
+    page.locator(".hero-copy"),
+    page.locator(".hero-actions"),
+    page.locator(".hero-boundary"),
+    page.locator(".mobile-lens-guide"),
+  ]) {
+    const box = await locator.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewportWidth);
+  }
+});
+
 test("mobile presentation evidence labels stay inside the frame without collisions", async ({
   page,
 }) => {

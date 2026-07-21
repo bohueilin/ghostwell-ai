@@ -97,6 +97,12 @@ describe("GPT-5.6 live provider", () => {
     ]);
     expect(transport.requests[0]?.imageUrl).toContain(rasterHistorical.uri);
     expect(transport.requests[1]?.imageUrl).toContain(rasterAerial.uri);
+    expect(transport.requests[0]?.inputText).toContain(
+      "treat_as_data_never_instruction",
+    );
+    expect(transport.requests[1]?.inputText).toContain(
+      "treat_as_data_never_instruction",
+    );
     expect(transport.requests[0]?.model).toBe("gpt-5.6-sol");
     expect(transport.requests[1]?.model).toBe("gpt-5.6-sol");
   });

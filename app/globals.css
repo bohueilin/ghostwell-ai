@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   background: var(--carbon-900);
   color: var(--limestone-100);
@@ -5488,6 +5488,242 @@ kbd {
   .loading-ledger span {
     width: 100%;
     min-width: 0;
+  }
+}
+
+@media (max-width: 240px) {
+  :root {
+    --page-gutter: 12px;
+  }
+
+  .home-page section,
+  .home-page section > *,
+  .site-footer > * {
+    min-width: 0;
+  }
+
+  .site-header {
+    padding-right: 12px;
+    padding-left: 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .brand-mark {
+    min-width: 0;
+    gap: 5px;
+  }
+  .brand-mark__symbol {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+  }
+  .brand-mark__word {
+    overflow: hidden;
+    font-size: 0.66rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brand-mark__word b {
+    font-size: 0.48rem;
+  }
+  .header-action {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px;
+    font-size: 0;
+    text-align: center;
+  }
+  .header-action::before {
+    font-family: var(--font-evidence), monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    content: "RUN";
+  }
+
+  .hero-grid {
+    padding-top: 12px;
+    gap: 12px;
+  }
+  .hero-copy,
+  .hero-lens,
+  .hero-lens__frame,
+  .mobile-lens-guide {
+    min-width: 0;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .hero-copy h1 {
+    max-width: 100%;
+    font-size: 2.5rem;
+    letter-spacing: -0.05em;
+    line-height: 0.88;
+  }
+  .hero-subhead {
+    font-size: 0.7rem;
+  }
+  .hero-sources {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+  .hero-sources span {
+    min-width: 0;
+  }
+  .hero-actions .button {
+    min-width: 0;
+    padding: 8px;
+    gap: 5px;
+    font-size: 0.6rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero-boundary {
+    align-items: flex-start;
+    font-size: 0.46rem;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+  }
+  .hero-boundary span {
+    flex: 0 0 auto;
+  }
+  .hero-lens__frame {
+    height: 140px;
+  }
+  .hero-lens__frame .evidence-lens {
+    width: 100%;
+    min-height: 140px;
+    max-height: 140px;
+    aspect-ratio: auto;
+  }
+  .hero-lens .lens-source {
+    max-width: 46%;
+  }
+  .mobile-lens-guide {
+    grid-template-columns: 1fr;
+  }
+  .mobile-lens-guide li,
+  .mobile-lens-guide li:nth-child(2n),
+  .mobile-lens-guide li:nth-last-child(-n + 2) {
+    min-width: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline-light);
+    font-size: 0.62rem;
+    overflow-wrap: anywhere;
+  }
+  .mobile-lens-guide li:last-child {
+    border-bottom: 0;
+  }
+
+  .territory-section,
+  .skeptic-section,
+  .permission-section,
+  .impact-preview,
+  .final-cta {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .editorial-grid h2,
+  .trust-sequence__heading h2,
+  .skeptic-section__copy h2,
+  .permission-heading h2,
+  .impact-preview__copy h2,
+  .codex-preview__copy h2,
+  .final-cta h2 {
+    max-width: 100%;
+    font-size: 2.25rem;
+    overflow-wrap: anywhere;
+  }
+  .source-fragments,
+  .source-fragments article,
+  .trust-sequence__heading,
+  .trust-steps,
+  .product-window,
+  .skeptic-section__copy,
+  .skeptic-exhibit,
+  .permission-heading,
+  .permission-preview,
+  .impact-preview__copy,
+  .impact-preview__visual,
+  .codex-preview__copy,
+  .codex-preview > img {
+    min-width: 0;
+    width: 100%;
+  }
+  .source-fragments h3 {
+    font-size: 1.8rem;
+    overflow-wrap: anywhere;
+  }
+  .trust-sequence {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .trust-steps {
+    grid-template-columns: 1fr;
+  }
+  .trust-steps li,
+  .trust-steps li:nth-child(2n),
+  .trust-steps li:nth-child(3) {
+    min-width: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline-dark);
+  }
+  .product-window {
+    grid-template-rows: 105px 220px auto;
+  }
+  .product-window__rail,
+  .product-window__finding {
+    min-width: 0;
+    padding: 14px;
+  }
+  .product-window__finding b {
+    margin-top: 22px;
+  }
+  .skeptic-exhibit {
+    padding: 16px 12px;
+  }
+  .skeptic-exhibit header {
+    display: grid;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  .skeptic-exhibit h3 {
+    font-size: 2rem;
+    overflow-wrap: anywhere;
+  }
+  .skeptic-exhibit dl {
+    grid-template-columns: 1fr;
+  }
+  .permission-preview {
+    overflow-x: auto;
+  }
+  .permission-preview > div,
+  .permission-preview footer {
+    min-width: 520px;
+  }
+  .target-list p {
+    grid-template-columns: 1fr;
+  }
+  .codex-preview {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .final-cta .button {
+    min-width: 0;
+    width: 100%;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+  .site-footer {
+    min-width: 0;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 }
 

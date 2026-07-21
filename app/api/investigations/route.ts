@@ -23,27 +23,22 @@ function json(data: unknown, status: number): Response {
   });
 }
 
-function sse(result: Awaited<ReturnType<typeof startInvestigation>>): Response {
+export function createInvestigationSseResponse(
+  result: Awaited<ReturnType<typeof startInvestigation>>,
+): Response {
   const encoder = new TextEncoder();
+  const frames = result.events.map((event) => {
+    const safeEvent = preparePublicOutput(event);
+    return `id: ${safeEvent.id}\nevent: ${safeEvent.eventType}\ndata: ${JSON.stringify(safeEvent)}\n\n`;
+  });
+  const safeSnapshot = preparePublicOutput({
+    run: result.run,
+    providerMetadata: result.providerMetadata,
+  });
+  frames.push(`event: run.snapshot\ndata: ${JSON.stringify(safeSnapshot)}\n\n`);
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
-      for (const event of result.events) {
-        controller.enqueue(
-          encoder.encode(
-            `id: ${event.id}\nevent: ${event.eventType}\ndata: ${JSON.stringify(preparePublicOutput(event))}\n\n`,
-          ),
-        );
-      }
-      controller.enqueue(
-        encoder.encode(
-          `event: run.snapshot\ndata: ${JSON.stringify(
-            preparePublicOutput({
-              run: result.run,
-              providerMetadata: result.providerMetadata,
-            }),
-          )}\n\n`,
-        ),
-      );
+      for (const frame of frames) controller.enqueue(encoder.encode(frame));
       controller.close();
     },
   });
@@ -80,7 +75,9 @@ export async function POST(request: Request): Promise<Response> {
     const wantsStream =
       input.stream === true ||
       request.headers.get("accept")?.includes("text/event-stream") === true;
-    return wantsStream ? sse(result) : json(result, 200);
+    return wantsStream
+      ? createInvestigationSseResponse(result)
+      : json(result, 200);
   } catch (error) {
     if (
       error instanceof LiveModeUnavailableError ||

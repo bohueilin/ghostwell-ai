@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { POST } from "../../app/api/investigations/route";
+import {
+  createInvestigationSseResponse,
+  POST,
+} from "../../app/api/investigations/route";
 import { resetRunStoreForTests } from "../../src/server/runs/investigation-runner";
 
 const originalLiveFlag = process.env.LIVE_AI_ENABLED;
@@ -63,6 +66,26 @@ describe("POST /api/investigations", () => {
     expect(body).toContain("event: run.snapshot");
     expect(body).not.toMatch(
       /latitude|longitude|coordinates|raw.?prompt|private reasoning|chain.?of.?thought/i,
+    );
+  });
+
+  it("inspects every SSE frame before committing a streaming response", () => {
+    const unsafeResult = {
+      events: [
+        {
+          id: "event:unsafe",
+          eventType: "agent.completed",
+          payload: {
+            summary: "RGB imagery confirms an undocumented well.",
+          },
+        },
+      ],
+      run: {},
+      providerMetadata: [],
+    } as unknown as Parameters<typeof createInvestigationSseResponse>[0];
+
+    expect(() => createInvestigationSseResponse(unsafeResult)).toThrow(
+      /Unsafe public copy blocked/,
     );
   });
 
