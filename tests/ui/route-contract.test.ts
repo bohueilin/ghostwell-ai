@@ -24,7 +24,7 @@ describe("GhostWell App Router contract", () => {
     });
   }
 
-  it("implements deterministic presentation controls for Space, R, N, F, and D", async () => {
+  it("implements deterministic presentation controls without capturing editable targets", async () => {
     const controller = await readFile(
       path.join(root, "components/presentation/PresentationController.tsx"),
       "utf8",
@@ -33,10 +33,13 @@ describe("GhostWell App Router contract", () => {
     expect(controller).toContain('"use client"');
     expect(controller).toMatch(/keydown/);
     expect(controller).toMatch(/event\.code === "Space"/);
+    expect(controller).toMatch(/isInteractiveTarget/);
+    expect(controller).toMatch(/ArrowLeft/);
+    expect(controller).toMatch(/ArrowRight/);
     expect(controller).toMatch(/case "r"/);
     expect(controller).toMatch(/case "n"/);
     expect(controller).toMatch(/case "f"/);
     expect(controller).toMatch(/case "d"/);
-    expect(controller).toMatch(/reset/i);
+    expect(controller).toMatch(/restart/i);
   });
 });

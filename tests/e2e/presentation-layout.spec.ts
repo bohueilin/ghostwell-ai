@@ -1,4 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function waitForPresentationReady(page: Page) {
+  await expect(page.locator(".presentation-shell")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+}
 
 test("homepage keeps the locked judge contract and responsive hero inside the first viewport", async ({
   page,
@@ -141,33 +148,192 @@ test("worked-case eyebrow meets WCAG AA contrast on the dark surface", async ({
   expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
 
+test("presentation exposes eight descriptive chapters and complete transport controls", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+
+  for (const title of [
+    "The forgotten record",
+    "Historical evidence",
+    "Aerial evidence",
+    "Registry check",
+    "Skeptic challenge",
+    "Policy gate",
+    "Human authorization",
+    "Trace and outcome",
+  ]) {
+    await expect(
+      page.getByRole("button", { name: new RegExp(title, "i") }),
+    ).toBeVisible();
+  }
+
+  await expect(
+    page.getByRole("progressbar", { name: "90-second tour progress" }),
+  ).toHaveAttribute("max", "90000");
+  await expect(page.getByTestId("presentation-time")).toHaveText(
+    "00:00 / 01:30",
+  );
+  await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Back one chapter" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Next chapter" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Restart tour" }),
+  ).toBeVisible();
+});
+
+test("manual selection pauses and pause-resume retains intra-chapter elapsed time", async ({
+  page,
+}) => {
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+  await expect(page.getByRole("button", { name: "Pause tour" })).toBeVisible();
+
+  await page.getByRole("button", { name: /Registry check/i }).click();
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "Registry check",
+  );
+  await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+
+  const progress = page.getByRole("progressbar", {
+    name: "90-second tour progress",
+  });
+  expect(Number(await progress.getAttribute("value"))).toBe(28_000);
+
+  await page.getByRole("button", { name: "Play tour" }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole("button", { name: "Pause tour" }).click();
+  const pausedAt = Number(await progress.getAttribute("value"));
+  expect(pausedAt).toBeGreaterThan(28_000);
+  expect(pausedAt).toBeLessThan(38_000);
+
+  await page.waitForTimeout(300);
+  expect(Number(await progress.getAttribute("value"))).toBe(pausedAt);
+
+  await page.getByRole("button", { name: "Play tour" }).click();
+  await page.waitForTimeout(350);
+  await page.getByRole("button", { name: "Pause tour" }).click();
+  expect(Number(await progress.getAttribute("value"))).toBeGreaterThan(
+    pausedAt,
+  );
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "Registry check",
+  );
+});
+
+test("page hiding pauses active playback without skipping a chapter", async ({
+  page,
+}) => {
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+  await expect(page.getByRole("button", { name: "Pause tour" })).toBeVisible();
+  const progress = page.getByRole("progressbar", {
+    name: "90-second tour progress",
+  });
+
+  await page.waitForTimeout(250);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      value: true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+  const hiddenAt = Number(await progress.getAttribute("value"));
+  await page.waitForTimeout(300);
+  expect(Number(await progress.getAttribute("value"))).toBe(hiddenAt);
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "The forgotten record",
+  );
+});
+
+test("reduced motion starts paused and focused controls do not double-handle Space", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+  await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+
+  const next = page.getByRole("button", { name: "Next chapter" });
+  await next.focus();
+  await next.press("Space");
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "Historical evidence",
+  );
+  await expect(page.getByRole("button", { name: "Play tour" })).toBeVisible();
+
+  const play = page.getByRole("button", { name: "Play tour" });
+  await play.focus();
+  await play.press("Space");
+  await expect(page.getByRole("button", { name: "Pause tour" })).toBeVisible();
+  await expect(page.locator(".keyboard-legend")).toBeHidden();
+});
+
+test("public presentation keeps Recorded Demo authorization pending and mission-free", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+
+  await page.getByRole("button", { name: /Human authorization/i }).click();
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "Human authorization",
+  );
+  await expect(
+    page.getByText("NO APPROVAL RECORDED IN THIS TOUR"),
+  ).toBeVisible();
+  await expect(
+    page.getByText("A person decides what happens next."),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /Trace and outcome/i }).click();
+  await expect(page.locator(".presentation-copy h1")).toHaveText(
+    "Trace and outcome",
+  );
+  const shell = page.locator(".presentation-shell");
+  await expect(shell).toContainText("AUTHORIZATION PENDING");
+  await expect(shell).not.toContainText("Authorization recorded");
+  await expect(shell).not.toContainText("Approval recorded");
+  await expect(shell).not.toContainText("authority source");
+  await expect(shell).not.toContainText("mission ID");
+  await expect(shell).not.toContainText("mission-linked");
+});
+
 test("mobile presentation evidence labels stay inside the frame without collisions", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/present");
+  await waitForPresentationReady(page);
+
+  await page.getByRole("button", { name: /Historical evidence/i }).click();
 
   const visual = page.locator(".presentation-visual");
   const archive = visual.locator(".lens-source--archive");
-  const current = visual.locator(".lens-source--current");
   const footnote = visual.locator(".lens-footnote");
   await expect(archive).toBeVisible();
-  await expect(current).toBeVisible();
   await expect(footnote).toBeVisible();
 
-  const [visualBox, archiveBox, currentBox, footnoteBox] = await Promise.all([
+  const [visualBox, archiveBox, footnoteBox] = await Promise.all([
     visual.boundingBox(),
     archive.boundingBox(),
-    current.boundingBox(),
     footnote.boundingBox(),
   ]);
   expect(visualBox).not.toBeNull();
   expect(archiveBox).not.toBeNull();
-  expect(currentBox).not.toBeNull();
   expect(footnoteBox).not.toBeNull();
 
-  expect(archiveBox!.x + archiveBox!.width).toBeLessThanOrEqual(currentBox!.x);
-  for (const box of [archiveBox!, currentBox!, footnoteBox!]) {
+  for (const box of [archiveBox!, footnoteBox!]) {
     expect(box.x).toBeGreaterThanOrEqual(visualBox!.x);
     expect(box.x + box.width).toBeLessThanOrEqual(
       visualBox!.x + visualBox!.width,
@@ -176,6 +342,19 @@ test("mobile presentation evidence labels stay inside the frame without collisio
       visualBox!.y + visualBox!.height,
     );
   }
+
+  await page.getByRole("button", { name: /Aerial evidence/i }).click();
+  const current = visual.locator(".lens-source--current");
+  await expect(current).toBeVisible();
+  const currentBox = await current.boundingBox();
+  expect(currentBox).not.toBeNull();
+  expect(currentBox!.x).toBeGreaterThanOrEqual(visualBox!.x);
+  expect(currentBox!.x + currentBox!.width).toBeLessThanOrEqual(
+    visualBox!.x + visualBox!.width,
+  );
+  expect(currentBox!.y + currentBox!.height).toBeLessThanOrEqual(
+    visualBox!.y + visualBox!.height,
+  );
 
   expect(
     await footnote.evaluate(
@@ -246,12 +425,12 @@ test("mobile presentation policy shows all six rules without a nested scroll tra
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/present");
   const stageButton = page.getByRole("button", {
-    name: "Open stage 5: Permission is code",
+    name: /Policy gate/i,
   });
   await expect(async () => {
     await stageButton.click();
     await expect(page.locator(".presentation-copy h1")).toHaveText(
-      "Permission is code",
+      "Policy gate",
     );
   }).toPass();
 
@@ -290,12 +469,12 @@ test("mobile presentation trace keeps all six audit stages visible", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/present");
   const stageButton = page.getByRole("button", {
-    name: "Open stage 7: The trace proves why",
+    name: /Trace and outcome/i,
   });
   await expect(async () => {
     await stageButton.click();
     await expect(page.locator(".presentation-copy h1")).toHaveText(
-      "The trace proves why",
+      "Trace and outcome",
     );
   }).toPass();
 

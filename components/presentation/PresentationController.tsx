@@ -1,110 +1,250 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { EvidenceLens } from "@/components/evidence/EvidenceLens";
 import { HumanAuthorization } from "@/components/investigation/HumanAuthorization";
 import { PolicyLedger } from "@/components/investigation/PolicyLedger";
 import { TraceLedger } from "@/components/investigation/TraceLedger";
-import type { InvestigationStage } from "@/components/investigation/presentation-models";
+import { CASES } from "@/components/investigation/presentation-models";
 import { ModeBadge } from "@/components/shared/ModeBadge";
+import {
+  PRESENTATION_CHAPTERS,
+  TOTAL_PRESENTATION_MS,
+  getActivePresentationElapsed,
+  getChapterStart,
+  getPresentationState,
+} from "@/components/presentation/timeline";
 
-const STAGE_DURATION_MS = 11_000;
-
-const PRESENTATION_STAGES = [
+const CHAPTER_COPY = [
   {
-    title: "The forgotten record",
-    kicker: "01 / ARCHIVE",
-    statement: "A mark survives on paper after the database loses the asset.",
-    detail: "Historical evidence is a hypothesis source—not a site conclusion.",
-    evidenceStage: "sources" as InvestigationStage,
-  },
-  {
-    title: "The present surface",
-    kicker: "02 / CURRENT",
-    statement: "A second source inspects what remains visible now.",
+    kicker: "01 / PROBLEM + PROMISE",
+    statement:
+      "Historical infrastructure can survive on paper after the database loses the record.",
     detail:
-      "Current RGB imagery cannot establish hazard, material, or subsurface cause.",
-    evidenceStage: "sources" as InvestigationStage,
+      "GhostWell reconciles cross-era evidence so specialists can prioritize safe field verification without treating a model hypothesis as fact.",
   },
   {
-    title: "Independent interpretation",
-    kicker: "03 / SPECIALISTS",
-    statement:
-      "Specialists inspect separate evidence before they see one another.",
+    kicker: "02 / HISTORICAL SOURCE",
+    statement: "A bounded map observation starts the case—not the conclusion.",
     detail:
-      "Structured outputs preserve the boundary between observation and synthesis.",
-    evidenceStage: "specialists" as InvestigationStage,
+      "The Map Archaeologist sees only the historical source. A circular survey notation is visible, but its asset type and present condition remain unresolved.",
   },
   {
-    title: "The strongest challenge",
-    kicker: "04 / SKEPTIC",
+    kicker: "03 / AERIAL SOURCE",
     statement:
-      "A useful agent searches for the best reason the evidence may be wrong.",
+      "A second specialist inspects the present surface independently.",
     detail:
-      "The alternate explanation and missing evidence remain visible in the record.",
-    evidenceStage: "skeptic" as InvestigationStage,
+      "A surface disturbance is visible near an access track. RGB imagery cannot establish material, hazard, or subsurface cause.",
   },
   {
-    title: "Permission is code",
-    kicker: "05 / POLICY",
+    kicker: "04 / DETERMINISTIC TOOL",
     statement:
-      "Typed rules—not model persuasion—decide whether the workflow may advance.",
-    detail: "Every observed value and threshold is inspectable.",
-    evidenceStage: "gate" as InvestigationStage,
+      "Code checks the registry relationship; the model does not calculate it.",
+    detail:
+      "The configured review-radius result is reproducible. Missing registry coverage remains a limitation, never proof of physical absence.",
   },
   {
-    title: "Human authorization",
-    kicker: "06 / AUTHORITY",
-    statement: "Recommendation and permission remain separate events.",
-    detail: "No model can authorize field action.",
-    evidenceStage: "authorization" as InvestigationStage,
-  },
-  {
-    title: "The trace proves why",
-    kicker: "07 / REPLAY",
+    kicker: "05 / ADVERSARIAL REVIEW",
     statement:
-      "Sources, outputs, rules, and authorization replay in one durable record.",
-    detail: "The trace contains structured events, not private reasoning.",
-    evidenceStage: "dossier" as InvestigationStage,
+      "The Skeptic must make the strongest case that the evidence is wrong.",
+    detail:
+      "The alternative, missing evidence, and disconfirming test remain visible instead of being averaged into a confidence score.",
+  },
+  {
+    kicker: "06 / MACHINE DISPOSITION",
+    statement: "Six typed rules expose why the case can—or cannot—advance.",
+    detail:
+      "Policy decides only the bounded machine disposition. It does not grant permission, approve access, or dispatch a team.",
+  },
+  {
+    kicker: "07 / RECORDED DEMO BOUNDARY",
+    statement: "Recommendation and human authorization are separate events.",
+    detail:
+      "This public tour stops at the authorization boundary. No reviewer identity or approval event is asserted here.",
+  },
+  {
+    kicker: "08 / TRACE + PLATFORM",
+    statement:
+      "The trace proves what happened—and where the public proof stops.",
+    detail:
+      "The same propose, verify, challenge, gate, authorize, and trace pattern can govern other fragmented infrastructure investigations.",
   },
 ] as const;
 
+type PlaybackSession = {
+  readonly elapsedAtStartMs: number;
+  readonly startedAtMs: number;
+};
+
+const presentationCase = (() => {
+  const found = CASES.find(({ id }) => id === "gw-strong-candidate");
+  if (!found) throw new Error("The recorded presentation case is unavailable.");
+  return found;
+})();
+
+function formatElapsed(elapsedMs: number): string {
+  const totalSeconds = Math.floor(elapsedMs / 1_000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(
+    target.isContentEditable ||
+    target.closest("button, a, input, textarea, select, [contenteditable]"),
+  );
+}
+
 export function PresentationController() {
-  const [stageIndex, setStageIndex] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [showDetails, setShowDetails] = useState(true);
   const [fullscreenHint, setFullscreenHint] = useState(false);
-  const stage = PRESENTATION_STAGES[stageIndex];
+  const elapsedRef = useRef(0);
+  const playbackRef = useRef<PlaybackSession | null>(null);
+  const timelineState = getPresentationState(elapsedMs);
+  const chapterIndex = timelineState.chapterIndex;
+  const chapter = PRESENTATION_CHAPTERS[chapterIndex];
+  const copy = CHAPTER_COPY[chapterIndex];
 
-  const reset = () => {
+  const commitElapsed = useCallback((candidateMs: number) => {
+    const state = getPresentationState(candidateMs);
+    const nextElapsed = state.complete
+      ? TOTAL_PRESENTATION_MS
+      : getChapterStart(state.chapterIndex) + state.chapterElapsedMs;
+    elapsedRef.current = nextElapsed;
+    setElapsedMs(nextElapsed);
+    return nextElapsed;
+  }, []);
+
+  const currentElapsed = useCallback(() => {
+    const session = playbackRef.current;
+    return session
+      ? getActivePresentationElapsed(
+          session.elapsedAtStartMs,
+          session.startedAtMs,
+          performance.now(),
+        )
+      : elapsedRef.current;
+  }, []);
+
+  const pausePlayback = useCallback(() => {
+    if (playbackRef.current) commitElapsed(currentElapsed());
+    playbackRef.current = null;
     setIsPlaying(false);
-    setStageIndex(0);
+  }, [commitElapsed, currentElapsed]);
+
+  const startPlayback = useCallback(() => {
+    const startElapsed =
+      elapsedRef.current >= TOTAL_PRESENTATION_MS
+        ? commitElapsed(0)
+        : elapsedRef.current;
+    playbackRef.current = {
+      elapsedAtStartMs: startElapsed,
+      startedAtMs: performance.now(),
+    };
+    setIsPlaying(true);
+  }, [commitElapsed]);
+
+  const togglePlayback = useCallback(() => {
+    if (playbackRef.current) pausePlayback();
+    else startPlayback();
+  }, [pausePlayback, startPlayback]);
+
+  const openChapter = useCallback(
+    (index: number) => {
+      pausePlayback();
+      commitElapsed(getChapterStart(index));
+    },
+    [commitElapsed, pausePlayback],
+  );
+
+  const back = useCallback(() => {
+    const active = getPresentationState(currentElapsed()).chapterIndex;
+    openChapter(active - 1);
+  }, [currentElapsed, openChapter]);
+
+  const next = useCallback(() => {
+    const active = getPresentationState(currentElapsed()).chapterIndex;
+    openChapter(active + 1);
+  }, [currentElapsed, openChapter]);
+
+  const restart = useCallback(() => {
+    openChapter(0);
     setShowDetails(true);
     setFullscreenHint(false);
-  };
+  }, [openChapter]);
 
-  const next = () => {
-    setStageIndex((current) => {
-      if (current >= PRESENTATION_STAGES.length - 1) {
-        setIsPlaying(false);
-        return current;
-      }
-      return current + 1;
+  useEffect(() => {
+    const shouldAutoplay = !window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const frame = window.requestAnimationFrame(() => {
+      setIsReady(true);
+      if (shouldAutoplay) startPlayback();
     });
-  };
+    return () => window.cancelAnimationFrame(frame);
+  }, [startPlayback]);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const tick = () => {
+      const session = playbackRef.current;
+      if (!session) return;
+      const nextElapsed = commitElapsed(
+        getActivePresentationElapsed(
+          session.elapsedAtStartMs,
+          session.startedAtMs,
+          performance.now(),
+        ),
+      );
+      if (nextElapsed >= TOTAL_PRESENTATION_MS) {
+        playbackRef.current = null;
+        setIsPlaying(false);
+      }
+    };
+
+    const timer = window.setInterval(tick, 100);
+    return () => window.clearInterval(timer);
+  }, [commitElapsed, isPlaying]);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.hidden) pausePlayback();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [pausePlayback]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (isInteractiveTarget(event.target)) return;
+
       if (event.code === "Space") {
         event.preventDefault();
-        setIsPlaying((current) => !current);
+        togglePlayback();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        back();
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        next();
         return;
       }
 
       switch (event.key.toLowerCase()) {
         case "r":
-          reset();
+          restart();
           break;
         case "n":
           next();
@@ -122,16 +262,10 @@ export function PresentationController() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setTimeout(next, STAGE_DURATION_MS);
-    return () => window.clearTimeout(timer);
-  }, [isPlaying, stageIndex]);
+  }, [back, next, restart, togglePlayback]);
 
   return (
-    <main className="presentation-shell">
+    <main className="presentation-shell" data-ready={isReady}>
       <header className="presentation-topline">
         <div className="presentation-brand">
           <Image
@@ -149,80 +283,227 @@ export function PresentationController() {
 
       <section className="presentation-stage" aria-live="polite">
         <div className="presentation-copy">
-          <p>{stage.kicker}</p>
-          <h1>{stage.title}</h1>
-          <blockquote>{stage.statement}</blockquote>
-          {showDetails && <small>{stage.detail}</small>}
+          <p>{copy.kicker}</p>
+          <h1>{chapter.title}</h1>
+          <blockquote>{copy.statement}</blockquote>
+          {showDetails && <small>{copy.detail}</small>}
         </div>
 
-        <div className="presentation-visual" data-stage-index={stageIndex}>
-          {stageIndex <= 3 && (
+        <div className="presentation-visual" data-stage-index={chapterIndex}>
+          {chapterIndex === 0 && (
+            <figure className="presentation-cinematic">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/visuals/ghostwell-cinematic-hero-wide-v1.avif"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/visuals/ghostwell-cinematic-hero-wide-v1.webp"
+                />
+                <img
+                  src="/visuals/ghostwell-cinematic-hero-fallback-v1.png"
+                  alt="Conceptual map-to-aerial illustration with a highlighted evidence-review ring; not site evidence."
+                  width={1672}
+                  height={941}
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>
+                CONCEPTUAL ILLUSTRATION · NOT SITE EVIDENCE
+              </figcaption>
+            </figure>
+          )}
+          {chapterIndex === 1 && (
             <EvidenceLens
               variant="presentation"
-              stage={stage.evidenceStage}
+              stage="sources"
+              focus="historical"
               showLabels={showDetails}
+              historicalAsset={presentationCase.historicalAsset}
+              currentAsset={presentationCase.currentAsset}
             />
           )}
-          {stageIndex === 4 && <PolicyLedger stage="gate" />}
-          {stageIndex === 5 && (
-            <HumanAuthorization gateReached approved={false} />
+          {chapterIndex === 2 && (
+            <EvidenceLens
+              variant="presentation"
+              stage="sources"
+              focus="current"
+              showLabels={showDetails}
+              historicalAsset={presentationCase.historicalAsset}
+              currentAsset={presentationCase.currentAsset}
+            />
           )}
-          {stageIndex === 6 && <TraceLedger stage="dossier" approved />}
+          {chapterIndex === 3 && (
+            <section
+              className="presentation-registry"
+              aria-label="Deterministic registry finding"
+            >
+              <p>DETERMINISTIC REGISTRY RESOLVER</p>
+              <div className="presentation-registry__vector" aria-hidden="true">
+                <span>CANDIDATE</span>
+                <i />
+                <span>PUBLIC RECORDS</span>
+              </div>
+              <strong>NO_DOCUMENTED_MATCH_WITHIN_100M</strong>
+              <small>
+                Calculated in TypeScript against the recorded public-data
+                snapshot. Registry absence does not prove physical absence.
+              </small>
+            </section>
+          )}
+          {chapterIndex === 4 && (
+            <section
+              className="presentation-skeptic"
+              aria-labelledby="presentation-skeptic-title"
+            >
+              <p>SKEPTIC · REQUIRED CHALLENGE</p>
+              <h2 id="presentation-skeptic-title">Strongest alternative</h2>
+              <blockquote>
+                The modern disturbance may be an ordinary access or agricultural
+                feature unrelated to the historical notation.
+              </blockquote>
+              <dl>
+                <div>
+                  <dt>Missing evidence</dt>
+                  <dd>No field observation or sensor data.</dd>
+                </div>
+                <div>
+                  <dt>Disconfirming test</dt>
+                  <dd>
+                    Compare independent higher-resolution imagery, then use
+                    authorized field inspection only if policy permits.
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          )}
+          {chapterIndex === 5 && <PolicyLedger stage="gate" />}
+          {chapterIndex === 6 && (
+            <div className="presentation-authorization">
+              <HumanAuthorization gateReached approved={false} />
+              <p className="presentation-boundary-note">
+                NO APPROVAL RECORDED IN THIS TOUR
+              </p>
+            </div>
+          )}
+          {chapterIndex === 7 && (
+            <div className="presentation-outcome">
+              <TraceLedger stage="dossier" publicPreview />
+              <aside>
+                <p>BOUNDED OUTCOME</p>
+                <strong>FIELD_VERIFICATION_RECOMMENDED</strong>
+                <span>Recommendation is not authorization.</span>
+              </aside>
+            </div>
+          )}
         </div>
       </section>
 
       <footer className="presentation-controls">
-        <div
-          className="presentation-progress"
-          aria-label={`Stage ${stageIndex + 1} of 7`}
-        >
-          {PRESENTATION_STAGES.map((item, index) => (
+        <div className="presentation-timeline">
+          <div className="presentation-timeline__status">
+            <span>
+              CHAPTER {chapterIndex + 1} / {PRESENTATION_CHAPTERS.length}
+            </span>
+            <b data-testid="presentation-time">
+              {formatElapsed(elapsedMs)} /{" "}
+              {formatElapsed(TOTAL_PRESENTATION_MS)}
+            </b>
+          </div>
+          <progress
+            aria-label="90-second tour progress"
+            max={TOTAL_PRESENTATION_MS}
+            value={elapsedMs}
+          />
+        </div>
+
+        <nav className="presentation-progress" aria-label="Tour chapters">
+          {PRESENTATION_CHAPTERS.map((item, index) => (
             <button
               type="button"
               className={
-                index === stageIndex
+                index === chapterIndex
                   ? "is-active"
-                  : index < stageIndex
+                  : index < chapterIndex
                     ? "is-complete"
                     : ""
               }
-              onClick={() => {
-                setStageIndex(index);
-                setIsPlaying(false);
-              }}
-              aria-label={`Open stage ${index + 1}: ${item.title}`}
+              onClick={() => openChapter(index)}
+              disabled={!isReady}
+              aria-current={index === chapterIndex ? "step" : undefined}
+              aria-label={`Open chapter ${index + 1}: ${item.title}`}
               key={item.title}
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
+              <b>{item.title}</b>
             </button>
           ))}
+        </nav>
+
+        <div className="presentation-transport" aria-label="Tour controls">
+          <button
+            type="button"
+            onClick={back}
+            aria-label="Back one chapter"
+            disabled={!isReady}
+          >
+            Back
+          </button>
+          <button
+            className="presentation-transport__primary"
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? "Pause tour" : "Play tour"}
+            disabled={!isReady}
+          >
+            {isPlaying ? "Pause" : "Play"}
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next chapter"
+            disabled={!isReady}
+          >
+            Next
+          </button>
+          <button
+            type="button"
+            onClick={restart}
+            aria-label="Restart tour"
+            disabled={!isReady}
+          >
+            Restart
+          </button>
         </div>
-        <div className="keyboard-legend" aria-label="Keyboard controls">
-          <button
-            type="button"
-            onClick={() => setIsPlaying((current) => !current)}
-          >
-            <kbd>Space</kbd> {isPlaying ? "Pause" : "Play"}
-          </button>
-          <button type="button" onClick={reset}>
-            <kbd>R</kbd> Reset
-          </button>
-          <button type="button" onClick={next}>
-            <kbd>N</kbd> Next
-          </button>
-          <button
-            type="button"
-            onClick={() => setFullscreenHint((current) => !current)}
-          >
-            <kbd>F</kbd> Fullscreen
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowDetails((current) => !current)}
-          >
-            <kbd>D</kbd> Details
-          </button>
-        </div>
+
+        {!isPlaying && (
+          <div className="keyboard-legend" aria-label="Keyboard controls">
+            <span>
+              <kbd>Space</kbd> Play / pause
+            </span>
+            <span>
+              <kbd>←</kbd> <kbd>→</kbd> / <kbd>N</kbd> Back / next
+            </span>
+            <span>
+              <kbd>R</kbd> Restart
+            </span>
+            <button
+              type="button"
+              onClick={() => setFullscreenHint((current) => !current)}
+              disabled={!isReady}
+            >
+              <kbd>F</kbd> Fullscreen hint
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDetails((current) => !current)}
+              disabled={!isReady}
+            >
+              <kbd>D</kbd> {showDetails ? "Hide detail" : "Show detail"}
+            </button>
+          </div>
+        )}
       </footer>
 
       {fullscreenHint && (

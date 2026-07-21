@@ -213,6 +213,22 @@ describe("Round 1 visual acceptance contracts", () => {
     );
   });
 
+  it("keeps the public presentation trace pending and independent from mission state", async () => {
+    const [presentation, trace] = await Promise.all([
+      readSource("components", "presentation", "PresentationController.tsx"),
+      readSource("components", "investigation", "TraceLedger.tsx"),
+    ]);
+
+    expect(presentation).toContain("publicPreview");
+    expect(presentation).toContain("NO APPROVAL RECORDED IN THIS TOUR");
+    expect(presentation).not.toMatch(/<TraceLedger[^>]*approved(?:=|\s|\/)/);
+    expect(presentation).not.toMatch(
+      /missionId|authoritySource|approvalIdentity/,
+    );
+    expect(trace).toContain("AUTHORIZATION PENDING");
+    expect(trace).toContain("POLICY TRACE COMPLETE");
+  });
+
   it("shows all seven bounded workstreams, including the independent visual critic", async () => {
     const [buildPage, worktreeMap, styles] = await Promise.all([
       readSource("app", "build-with-codex", "page.tsx"),
