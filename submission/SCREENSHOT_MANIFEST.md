@@ -4,6 +4,8 @@
 
 **Rendered product commit:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
 
+**Deployed release source:** `66d6540476bf8f4105db77b29c91bf2df3a8105c` (`build-week-2026-release`)
+
 **Capture session completed:** 2026-07-21 01:18 PDT
 
 **Browser:** Playwright Chromium

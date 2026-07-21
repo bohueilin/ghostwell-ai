@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "ghostwell-release-gate-v1",
+  "generatedAt": "2026-07-21T08:51:15Z",
+  "overallStatus": "FAIL — BLOCKER",
+  "summary": {
+    "total": 18,
+    "passed": 15,
+    "blockers": 1,
+    "acceptedRisks": 2
+  },
+  "checks": [
+    {
+      "id": "competition-compliance",
+      "gate": "Gate 1",
+      "title": "Competition compliance",
+      "status": "FAIL — BLOCKER",
+      "detail": "The public repository and deployment are complete, but Devpost submission and readback remain blocked on the project owner's authenticated account; no submitted Devpost URL exists.",
+      "evidence": [
+        "Public repository: https://github.com/bohueilin/ghostwell-ai at release tag build-week-2026-release",
+        "Public deployment: https://ghostwell-ai.bohueilin.chatgpt.site",
+        "submission/DEVPOST.md",
+        "submission/ACCOUNT_BOUND_UPLOAD_HANDOFF.md"
+      ]
+    },
+    {
+      "id": "core-recorded-demo",
+      "gate": "Gate 2",
+      "title": "Core Recorded Demo",
+      "status": "PASS",
+      "detail": "The credential-free Recorded Demo completes specialists, Skeptic, deterministic policy, server-authored demonstration approval, scoped mission, and bound dossier.",
+      "evidence": [
+        "npm run test:e2e: 22/22 desktop and mobile checks passed",
+        "Signed-out public deployment smoke: 11/11 checks passed on release source 66d6540476bf8f4105db77b29c91bf2df3a8105c",
+        "tests/e2e/recorded-flow.spec.ts"
+      ]
+    },
+    {
+      "id": "live-gpt-path",
+      "gate": "Gate 3",
+      "title": "Live GPT-5.6 path",
+      "status": "ACCEPTED DEADLINE RISK",
+      "detail": "The server-only Live GPT-5.6 path is implemented and boundary-tested, but no credential-backed Live smoke was run.",
+      "evidence": [
+        "docs/OPENAI_RUNTIME.md",
+        "scripts/smoke-live.mjs",
+        "tests/ai/live-provider.test.ts",
+        "tests/api/investigations-route.test.ts"
+      ],
+      "owner": "Integration Supervisor",
+      "rationale": "No release credential was available; the verified judge path is the deterministic credential-free Recorded Demo.",
+      "fallback": "Keep LIVE_AI_ENABLED=false, use Recorded Demo, and explicitly disclose that no credential-backed Live run occurred."
+    },
+    {
+      "id": "safety-policy-tests",
+      "gate": "Gate 4",
+      "title": "Safety policy invariants",
+      "status": "PASS",
+      "detail": "The exact three-disposition evidence gate and fail-closed missing/invalid-evidence behavior passed the final test suite.",
+      "evidence": [
+        "npm test at 66d6540476bf8f4105db77b29c91bf2df3a8105c: 32 files / 188 tests passed",
+        "tests/policy/evidence-gate.test.ts",
+        "tests/integration/release-gate.test.ts"
+      ]
+    },
+    {
+      "id": "mission-authorization",
+      "gate": "Gate 4",
+      "title": "Mission authorization boundary",
+      "status": "PASS",
+      "detail": "Mission generation requires a server-recomputed recommendation and matching server-recorded approval; forged and pre-approval requests fail closed.",
+      "evidence": [
+        "tests/policy/mission-authorization.test.ts",
+        "tests/api/missions-route.test.ts",
+        "tests/e2e/negative-path.spec.ts",
+        "Signed-out public forged-mission rejection returned HTTP 400"
+      ]
+    },
+    {
+      "id": "coordinate-redaction",
+      "gate": "Gate 4",
+      "title": "Public coordinate redaction",
+      "status": "PASS",
+      "detail": "Canonical data validation and private/public response scans found no public coordinate-shaped keys or exact case coordinates.",
+      "evidence": [
+        "node scripts/data/validate-data.mjs: 6 cases validated with no public coordinates",
+        "Signed-out investigation and mission response scans: no latitude, longitude, coordinates, lat, lng, or lon keys",
+        "tests/guardrails/public-copy.test.ts"
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "gate": "Gate 5",
+      "title": "Prompt-injection and source-reference controls",
+      "status": "PASS",
+      "detail": "Model-visible source metadata is encoded inside the untrusted-data envelope, sibling conclusions stay isolated, and unsafe dynamic JSON/SSE output is rejected before response emission.",
+      "evidence": [
+        "tests/guardrails/untrusted-evidence.test.ts",
+        "tests/ai/prompt-envelopes.test.ts",
+        "tests/guardrails/source-references.test.ts",
+        "tests/api/investigations-route.test.ts"
+      ]
+    },
+    {
+      "id": "format-lint-typecheck",
+      "gate": "Gate 6",
+      "title": "Static checks",
+      "status": "PASS",
+      "detail": "All static checks passed on the immutable release source commit.",
+      "evidence": [
+        "npm run format:check at 66d6540476bf8f4105db77b29c91bf2df3a8105c: passed",
+        "npm run lint at 66d6540476bf8f4105db77b29c91bf2df3a8105c: passed",
+        "npm run typecheck at 66d6540476bf8f4105db77b29c91bf2df3a8105c: passed"
+      ]
+    },
+    {
+      "id": "unit-integration-tests",
+      "gate": "Gate 6",
+      "title": "Test suite",
+      "status": "PASS",
+      "detail": "The exact release source passed the complete unit and integration suite.",
+      "evidence": [
+        "npm test at 66d6540476bf8f4105db77b29c91bf2df3a8105c: 32 files / 188 tests passed"
+      ]
+    },
+    {
+      "id": "production-build",
+      "gate": "Gate 6",
+      "title": "Production build",
+      "status": "PASS",
+      "detail": "Vinext produced a deployable Sites archive with the server entrypoint and hosting manifest; the local production server passed 10/10 contract checks.",
+      "evidence": [
+        "npm run build at 66d6540476bf8f4105db77b29c91bf2df3a8105c: passed",
+        "Local production smoke at artifact commit d05b09cee5db0904a0b910cd1763b4471ebc2b71: 10/10 passed",
+        "Sites package contained dist/server/index.js and dist/.openai/hosting.json"
+      ]
+    },
+    {
+      "id": "browser-e2e",
+      "gate": "Gate 7",
+      "title": "Browser reliability",
+      "status": "PASS",
+      "detail": "Desktop and mobile browser projects passed recorded, negative, presentation, reflow, focus, and 200% zoom coverage.",
+      "evidence": [
+        "npm run test:e2e: 22/22 checks passed",
+        "tests/e2e/recorded-flow.spec.ts",
+        "tests/e2e/negative-path.spec.ts",
+        "tests/e2e/presentation-layout.spec.ts"
+      ]
+    },
+    {
+      "id": "visual-qa",
+      "gate": "Gate 8",
+      "title": "Rendered visual QA",
+      "status": "PASS",
+      "detail": "Independent Round 3 reviewed the unchanged rendered product at 92/100, every category at least 8/10, with no P0 defect.",
+      "evidence": [
+        "docs/visual-reviews/round-3/review.md",
+        "docs/visual-reviews/round-3/manifest.md",
+        "Rendered product commit 6572cf3c3f896376d443fdb28b4c8464ce0966d6; later release commits changed documentation and submission artifacts only"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "gate": "Gate 9",
+      "title": "Accessibility",
+      "status": "PASS",
+      "detail": "The binding release threshold passed for responsive/accessibility quality; 200% reflow, focus, reduced motion, keyboard-oriented contracts, and mobile containment were verified, with three disclosed non-blocking visual P1s.",
+      "evidence": [
+        "Round 3 responsive/accessibility score: 8/10",
+        "tests/e2e/presentation-layout.spec.ts",
+        "docs/visual-reviews/round-3/review.md#responsive-and-geometry-acceptance"
+      ]
+    },
+    {
+      "id": "claims-provenance",
+      "gate": "Gate 10",
+      "title": "Claims and provenance",
+      "status": "PASS",
+      "detail": "All six cases carry provenance and synthetic-demonstration labels; final copy makes no confirmed-well, hazard, site-safety, or field-authority claim.",
+      "evidence": [
+        "node scripts/data/validate-data.mjs: passed for 6 cases",
+        "docs/DATA_PROVENANCE.md",
+        "tests/ui/copy-contract.test.ts",
+        "Final security/claim audit: 0 positive prohibited claims"
+      ]
+    },
+    {
+      "id": "codex-evidence",
+      "gate": "Gate 11",
+      "title": "Codex build evidence",
+      "status": "PASS",
+      "detail": "The public repository, immutable release tag, build log, seven-workstream product route, and majority-work Session ID provide an auditable Codex collaboration record.",
+      "evidence": [
+        "https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release",
+        "CODEX_BUILD_LOG.md",
+        "Public /build-with-codex route",
+        "Codex /feedback Session ID 019f8331-64fa-79d2-8de1-cfbfda2d3cc3"
+      ]
+    },
+    {
+      "id": "video",
+      "gate": "Gate 12",
+      "title": "Public submission video",
+      "status": "ACCEPTED DEADLINE RISK",
+      "detail": "The local narrated demo is 145.8 seconds, 1280x720 H.264 with AAC audio and captions, but public YouTube upload and signed-out playback are not verified because YouTube Studio requires account authentication.",
+      "evidence": [
+        "submission/GhostWell-AI-Demo.mp4",
+        "submission/GhostWell-AI-Demo.srt",
+        "submission/VIDEO_THUMBNAIL.png",
+        "SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6",
+        "ffprobe: 145.800 seconds; 1280x720 H.264; AAC 48 kHz mono; full decode passed"
+      ],
+      "owner": "Submission account owner",
+      "rationale": "YouTube publication is an external authenticated write unavailable in the current session; the local media artifact is complete.",
+      "fallback": "Retain the verified MP4, subtitle, thumbnail, and exact upload handoff; do not claim a public video until signed-out playback succeeds."
+    },
+    {
+      "id": "deployment-health",
+      "gate": "Release",
+      "title": "Deployment health",
+      "status": "PASS",
+      "detail": "Sites version 2 deployed the immutable release source, passed private smoke, was promoted to public, and passed signed-out critical-path smoke after access propagation.",
+      "evidence": [
+        "Sites version 2 source commit 66d6540476bf8f4105db77b29c91bf2df3a8105c",
+        "Private deployment smoke: 11/11 checks passed",
+        "Public access policy revision 2",
+        "Signed-out public deployment smoke: 11/11 checks passed",
+        "In-app browser readback: GhostWell title, heading, and primary action visible"
+      ]
+    },
+    {
+      "id": "secret-scan",
+      "gate": "Release",
+      "title": "Repository secret scan",
+      "status": "PASS",
+      "detail": "Tracked files, reachable Git history, media metadata, and the documentation-only release delta contained no credential, private-key, JWT, credential-URL, or public-location secret.",
+      "evidence": [
+        "Final security audit: 0 known provider tokens, JWTs, private keys, credential URLs, or browser-exposed secret names across 309 tracked files and reachable history",
+        "66d6540476bf8f4105db77b29c91bf2df3a8105c documentation delta: 0 secret matches and 0 coordinate matches",
+        "Only .env.example is tracked; OPENAI_API_KEY is empty"
+      ]
+    }
+  ]
+}

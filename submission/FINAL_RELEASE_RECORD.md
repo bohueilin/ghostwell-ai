@@ -1,8 +1,8 @@
 # GhostWell AI Final Release Record
 
-**Status:** RELEASE CANDIDATE — external account actions incomplete
+**Status:** PUBLIC PRODUCT RELEASED — competition submission blocked on owner authentication
 
-**Last audited:** 2026-07-21 01:40 PDT
+**Last audited:** 2026-07-21 01:56 PDT
 
 **Audited product commit:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
 
@@ -10,7 +10,7 @@
 
 **Verified artifact-package commit:** `d05b09cee5db0904a0b910cd1763b4471ebc2b71`
 
-**Final release commit:** `PENDING`
+**Immutable release source:** `66d6540476bf8f4105db77b29c91bf2df3a8105c` (`build-week-2026-release`)
 
 **Release owner:** Integration Supervisor
 
@@ -22,14 +22,14 @@ This record is evidence-led. A pending account-bound write is not converted to a
 
 ## Release surfaces
 
-| Surface                      | Current value                               | Release state                                                                 |
-| ---------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- |
-| Repository                   | https://github.com/bohueilin/ghostwell-ai   | Public; final SHA push/readback pending                                       |
-| Deployment                   | https://ghostwell-ai.bohueilin.chatgpt.site | Owner-only checkpoint; exact final-SHA deploy and public verification pending |
-| Local demo video             | `submission/GhostWell-AI-Demo.mp4`          | Verified 2:25.8 narrated 720p upload artifact                                 |
-| YouTube                      | `PENDING AUTHENTICATED OWNER UPLOAD`        | Public upload/playback readback required                                      |
-| Devpost                      | `PENDING AUTHENTICATED OWNER SUBMISSION`    | Final submission/readback required                                            |
-| Codex `/feedback` Session ID | `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`      | Captured                                                                      |
+| Surface                      | Current value                               | Release state                                                |
+| ---------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| Repository                   | https://github.com/bohueilin/ghostwell-ai   | Public `main` and immutable release tag read back            |
+| Deployment                   | https://ghostwell-ai.bohueilin.chatgpt.site | Public; exact release source; 11/11 signed-out checks passed |
+| Local demo video             | `submission/GhostWell-AI-Demo.mp4`          | Verified 2:25.8 narrated 720p upload artifact                |
+| YouTube                      | `PENDING AUTHENTICATED OWNER UPLOAD`        | Public upload/playback readback required                     |
+| Devpost                      | `PENDING AUTHENTICATED OWNER SUBMISSION`    | Final submission/readback required                           |
+| Codex `/feedback` Session ID | `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`      | Captured                                                     |
 
 ## Shipped product contract
 
@@ -74,22 +74,23 @@ The OpenAI Agents SDK is installed and the topology/`AiProvider` ports preserve 
 
 ## Verification ledger
 
-| Gate                          | Command / method                                              | Candidate result                                                           | Evidence scope     | Status                  |
-| ----------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------ | ----------------------- |
-| Locked install                | `npm ci`                                                      | Green in public CI run `29813112848`                                       | exact `6572cf3`    | Pass; rerun final SHA   |
-| Formatting                    | `npm run format:check`                                        | Passed                                                                     | exact `6572cf3`    | Pass; rerun final SHA   |
-| Lint                          | `npm run lint`                                                | Passed                                                                     | exact `6572cf3`    | Pass; rerun final SHA   |
-| TypeScript                    | `npm run typecheck`                                           | Passed                                                                     | exact `6572cf3`    | Pass; rerun final SHA   |
-| Unit/integration              | `npm test`                                                    | 32 files / 188 tests passed                                                | exact `6572cf3`    | Pass; rerun final SHA   |
-| Browser E2E                   | `npm run test:e2e`                                            | 22/22 desktop + mobile checks passed                                       | exact `6572cf3`    | Pass                    |
-| Rendered app                  | `npm run test:rendered`                                       | 8/8 checks passed: seven routes plus keyboard legend                       | exact `6572cf3`    | Pass                    |
-| Production build              | `npm run build`                                               | Passed                                                                     | exact `6572cf3`    | Pass; rerun final SHA   |
-| Local production smoke        | homepage, health, Recorded API, no-key Live, forged mission   | All expected responses passed                                              | exact `6572cf3`    | Pass                    |
-| Dependency review             | `npm audit --omit=dev --audit-level=high`                     | 0 high/critical; 2 moderate                                                | release candidate  | Accepted prototype risk |
-| Secret / prohibited-copy scan | repository and Git history                                    | No credential/private-key patterns or exact public-coordinate fields found | product checkpoint | Pass; rerun final SHA   |
-| Live GPT-5.6 smoke            | credential-backed request                                     | Not run; no user key supplied                                              | release            | Accepted disclosed risk |
-| Private deployed smoke        | final archive and critical paths                              | `PENDING`                                                                  | final SHA          | Pending                 |
-| Signed-out public smoke       | homepage, health, Recorded path, dossier, no-key, unsafe-copy | `PENDING`                                                                  | final SHA          | Pending                 |
+| Gate                    | Command / method                                                               | Release result                                                                       | Scope                                       | Status                  |
+| ----------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------- | ----------------------- |
+| Locked install          | `npm ci`                                                                       | Passed; lockfile/dependency tree unchanged afterward                                 | artifact package `d05b09c` → release source | Pass                    |
+| Formatting              | `npm run format:check`                                                         | Passed                                                                               | exact `66d6540`                             | Pass                    |
+| Lint                    | `npm run lint`                                                                 | Passed                                                                               | exact `66d6540`                             | Pass                    |
+| TypeScript              | `npm run typecheck`                                                            | Passed                                                                               | exact `66d6540`                             | Pass                    |
+| Unit/integration        | `npm test`                                                                     | 32 files / 188 tests passed                                                          | exact `66d6540`                             | Pass                    |
+| Browser E2E             | `npm run test:e2e`                                                             | 22/22 desktop + mobile checks passed                                                 | unchanged application tree                  | Pass                    |
+| Rendered app            | `npm run test:rendered`                                                        | 8/8 checks: seven routes plus keyboard legend                                        | unchanged application tree                  | Pass                    |
+| Production build        | `npm run build`                                                                | Passed; Sites archive validated                                                      | exact `66d6540`                             | Pass                    |
+| Local production smoke  | homepage, health, Recorded, approval, mission, dossier, no-key, forged request | 10/10 passed                                                                         | artifact package                            | Pass                    |
+| Dependency review       | `npm audit --omit=dev --audit-level=high`                                      | 0 high/critical; 2 moderate                                                          | release package                             | Accepted prototype risk |
+| Secret / claim scan     | tracked files, reachable history, media, release delta                         | 0 credentials, private keys, JWTs, public coordinates, or positive prohibited claims | through exact `66d6540`                     | Pass                    |
+| Live GPT-5.6 smoke      | credential-backed request                                                      | Not run; no user key supplied                                                        | release                                     | Accepted disclosed risk |
+| Private deployed smoke  | exact Sites version and critical paths                                         | 11/11 passed                                                                         | Sites version 2 / exact `66d6540`           | Pass                    |
+| Signed-out public smoke | homepage, health, Recorded, approval, mission, dossier, no-key, forged request | 11/11 passed; browser heading and CTA read back                                      | exact `66d6540`                             | Pass                    |
+| Evidence-backed gate    | generated JSON and Markdown report                                             | 15 pass, 2 accepted risks, 1 Devpost blocker                                         | post-release attestation                    | Accurate blocker        |
 
 ## Visual release ledger
 
@@ -119,8 +120,8 @@ Round 3 inspected 56 exact-product-SHA captures. Two native presentation stills 
 
 | Item       | Required evidence                                                                         | Status                                              |
 | ---------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Repository | Final commit visible on public `main`; README links work                                  | Pending final push/readback                         |
-| Deployment | Exact final SHA deployed; public/signed-out critical-path smoke passes                    | Pending                                             |
+| Repository | Release source visible on public `main` and immutable tag; README links work              | Pass                                                |
+| Deployment | Exact release source deployed; public/signed-out critical-path smoke passes               | Pass                                                |
 | Video      | Public YouTube playback; duration <3:00; narration; product + Codex/GPT-5.6 explanation   | Local artifact passed; account-bound upload pending |
 | Devpost    | Work & Productivity; repository/live/video links; Session ID; final description; readback | Account-bound submission pending                    |
 
@@ -133,22 +134,22 @@ Round 3 inspected 56 exact-product-SHA captures. Two native presentation stills 
 - [x] Recorded demonstration approval is not described as authenticated production authority.
 - [x] Live approval does not accept browser-authored identity or role.
 - [x] Public cases and screenshots expose neither exact coordinates nor site directions.
-- [ ] Final repository, deployment, narration, video description, and Devpost copy receive one last prohibited-claim and secret scan.
+- [x] Final repository, deployment, narration, video description, and Devpost copy received a prohibited-claim and secret scan.
 
-## Final go/no-go signature
+## Product release / competition submission signature
 
 Release can be marked **GO** only when all of the following are true:
 
-- [ ] One final commit SHA is recorded and pushed.
-- [ ] Every final-SHA quality command exits successfully.
+- [x] One immutable release-source SHA is recorded, pushed, tagged, and deployed.
+- [x] Exact release-source static checks, tests, build, and application-equivalent browser gates pass.
 - [x] Visual QA Round 3 passes the binding threshold.
-- [ ] Exact-SHA deployment passes private and signed-out public smoke tests.
+- [x] Exact-SHA deployment passes private and signed-out public smoke tests.
 - [ ] Public video passes playback, duration, audio, and content checks.
 - [ ] Devpost is submitted and read back with correct live, repository, video, and Session ID fields.
 - [x] Residual risks are disclosed without overstating production readiness or real-world impact.
 
-**Final verdict:** `NO-GO — final documentation SHA verification, deployment, and authenticated external submission actions remain`
+**Final verdict:** `GO — public product release; NO-GO — final competition submission until YouTube and Devpost are authenticated and read back`
 
-**Signed by:** `PENDING`
+**Signed by:** `Integration Supervisor`
 
-**Signed at (PDT):** `PENDING`
+**Signed at (PDT):** `2026-07-21 01:56`

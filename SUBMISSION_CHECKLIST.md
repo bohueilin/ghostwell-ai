@@ -11,7 +11,7 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] Detailed README covers setup, sample data, Codex collaboration, and the `gpt-5.6-sol` runtime.
 - [x] Codex-built implementation and typed GPT-5.6 execution path are present.
 - [x] Submission copy explicitly discloses that credential-backed `gpt-5.6-sol` smoke was not run.
-- [ ] Exact release SHA deployed and testable without owner-only access.
+- [x] Exact release source `66d6540` is deployed and passed 11/11 signed-out public checks.
 - [ ] Publicly visible YouTube demo is under 3:00 and has narration/audio; the verified local upload package is complete.
 - [x] The verified 2:25.8 local video explains both the product and how Codex / GPT-5.6 were used.
 - [ ] Devpost submitted and read back before the 16:30 PDT internal target.
@@ -34,20 +34,20 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] Homepage passes the final five-second test at desktop and 390×844 mobile targets.
 - [x] No-key and locked-dossier states were captured; timeout, non-recommended gate, and unsafe-input behaviors passed automated inspection.
 
-## Quality proof — exact release SHA
+## Quality proof — immutable release source
 
-- [ ] `npm ci`
-- [ ] `npm run format:check`
-- [ ] `npm run lint`
-- [ ] `npm run typecheck`
-- [ ] `npm test` — product checkpoint evidence: 32 files / 188 tests passed at `6572cf3`; rerun final SHA.
-- [ ] `npm run test:e2e` — desktop and iPhone 13 projects.
-- [ ] `npm run test:rendered` — all required routes.
-- [ ] `npm run build`
-- [ ] `node scripts/qa/release-gate.mjs`
-- [ ] No secrets, credentials, private information, exact coordinates, or unsafe claims in files/history/screenshots/video.
-- [ ] Accessibility, reduced motion, keyboard, and 200% zoom checks complete.
-- [ ] Dependency audit reviewed; no unresolved high/critical production vulnerability.
+- [x] `npm ci` — locked install passed for artifact package `d05b09c`; dependency tree and lockfile are unchanged in release source `66d6540`.
+- [x] `npm run format:check` — passed on exact `66d6540`.
+- [x] `npm run lint` — passed on exact `66d6540`.
+- [x] `npm run typecheck` — passed on exact `66d6540`.
+- [x] `npm test` — 32 files / 188 tests passed on exact `66d6540`.
+- [x] `npm run test:e2e` — 22/22 desktop and mobile checks; later release changes are documentation/submission only.
+- [x] `npm run test:rendered` — 8/8 checks: seven routes plus keyboard legend; no later application change.
+- [x] `npm run build` — passed on exact `66d6540`; deployable Sites archive validated.
+- [x] `node scripts/qa/release-gate.mjs` — generated 15 passes, two accepted risks, and one explicit Devpost blocker.
+- [x] No secrets, credentials, private information, exact coordinates, or unsafe positive claims in files/history/screenshots/video.
+- [x] Reflow, reduced motion, keyboard/focus, responsive containment, and 200% zoom checks complete.
+- [x] Dependency audit reviewed: 0 high/critical and two accepted moderate production findings.
 
 ## Visual release gate
 
@@ -70,12 +70,13 @@ This is a release checklist, not a forecast. An item is checked only when the co
 - [x] `docs/DATA_PROVENANCE.md`
 - [x] `docs/DESIGN_RATIONALE.md`
 - [x] `docs/VISUAL_QA.md` — three independent rounds recorded; Round 3 passed.
-- [x] `submission/DEVPOST.md` — draft; final video/public access/readback pending.
+- [x] `submission/DEVPOST.md` — public project URL verified; public video and authenticated submission/readback pending.
 - [x] `submission/VIDEO_SCRIPT.md`
 - [x] `submission/YOUTUBE_DESCRIPTION.md` — draft; public video URL pending.
-- [x] `submission/JUDGE_TEST_INSTRUCTIONS.md` — draft; public deployment verification pending.
+- [x] `submission/JUDGE_TEST_INSTRUCTIONS.md` — public signed-out judge path verified.
 - [x] `submission/SCREENSHOT_MANIFEST.md` — Round 3 release proof indexed and hashed.
-- [x] `submission/FINAL_RELEASE_RECORD.md` — draft; sign-off fields pending.
+- [x] `submission/FINAL_RELEASE_RECORD.md` — public product evidence recorded; external-account blocker retained.
+- [x] `submission/release-gate-report.json` and `.md` — generated from explicit evidence.
 - [x] `submission/VIDEO_THUMBNAIL.png` — 1280×720; SHA-256 `3623963dab8a8e180c59bbc1ec9e6121b92f34acf709af5ac2cb53e5c1e94338`.
 - [x] `public/og-image.png` — 1200×630; SHA-256 `7babdfcef4436422b0831639f9199b8d4082e6542fa1c39f1916a480513d536a`.
 - [x] Final narrated video archived as `submission/GhostWell-AI-Demo.mp4` with captions in `submission/GhostWell-AI-Demo.srt`.
@@ -83,14 +84,14 @@ This is a release checklist, not a forecast. An item is checked only when the co
 ## External surfaces
 
 - Repository: https://github.com/bohueilin/ghostwell-ai
-- Deployment checkpoint: https://ghostwell-ai.bohueilin.chatgpt.site — **private v1; final current-build public promotion pending**
+- Immutable release: https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release
+- Public deployment: https://ghostwell-ai.bohueilin.chatgpt.site — **signed-out 11/11 critical-path checks passed**
 - YouTube: pending
 - Devpost: draft/submission pending
 - `/feedback` Session ID: `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`
 
 ## Final handoff sequence
 
-1. Freeze the candidate SHA and run every exact-SHA quality/visual gate above.
-2. Deploy privately, verify all critical paths, promote public access, and repeat signed-out smoke tests.
-3. Upload the verified narrated demo package; verify public playback, links, captions, and thumbnail.
-4. Complete Devpost from the audited draft, submit, and read back every required field before 16:30 PDT.
+1. Sign in to YouTube Studio, upload the verified MP4/SRT/thumbnail package, publish, and verify signed-out playback.
+2. Replace `[YOUTUBE_URL]` in the audited submission copy.
+3. Sign in to Devpost, submit the Work & Productivity entry, and read back every required field before 16:30 PDT.

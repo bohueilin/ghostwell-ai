@@ -1,6 +1,6 @@
 # Account-bound upload handoff
 
-The release package is complete locally. The in-app browser reached sign-in screens for both YouTube Studio and Devpost, so these writes require the project owner's authenticated sessions.
+The product is public at <https://ghostwell-ai.bohueilin.chatgpt.site>, the immutable source is tagged `build-week-2026-release`, and the upload package is complete locally. The in-app browser reached sign-in screens for both YouTube Studio and Devpost, so only these two writes require the project owner's authenticated sessions.
 
 ## 1. Publish the YouTube demo
 

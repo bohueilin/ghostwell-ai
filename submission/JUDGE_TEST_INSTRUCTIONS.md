@@ -1,6 +1,6 @@
 # Judge Test Instructions
 
-> **Release-draft note:** the URL below is currently an owner-only checkpoint. Remove this note only after the exact release commit passes signed-out public verification. Until then, these steps describe the intended judge path, not a claim that anonymous access is already available.
+The public Recorded Demo requires no account, API key, or test credential.
 
 ## Fast path — no credentials (under three minutes)
 
@@ -16,7 +16,7 @@
 
 ### Expected behavior
 
-- After final public promotion, no account, test credential, or API key is required for Recorded Demo.
+- No account, test credential, or API key is required for Recorded Demo.
 - The replay is labeled `Recorded Demo` throughout.
 - The gate returns only `REJECTED`, `DESK_REVIEW`, or `FIELD_VERIFICATION_RECOMMENDED`.
 - Mission generation remains unavailable before both a recommendation and matching server-recorded approval. Live mode additionally requires authenticated server-side reviewer authority and currently fails closed before mission generation.
@@ -37,6 +37,6 @@ GhostWell is a decision-support prototype for authorized program reviewers. It d
 
 ## Links
 
-- Live checkpoint: https://ghostwell-ai.bohueilin.chatgpt.site — private; final public verification pending
+- Live project: https://ghostwell-ai.bohueilin.chatgpt.site — public; signed-out critical path verified
 - Repository: https://github.com/bohueilin/ghostwell-ai
 - Demo video: `[YOUTUBE_URL]`

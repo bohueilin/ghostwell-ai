@@ -8,7 +8,7 @@ GhostWell is an evidence-first multimodal investigation workspace for authorized
 
 GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`. In production use, a field brief must remain blocked until an authenticated, authorized reviewer approves that case and run; the credential-free Recorded Demo uses a clearly identified server-authored demonstration approval event to exercise this boundary without pretending to authenticate a real program reviewer.
 
-**Private deployment checkpoint:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) (final public promotion pending) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai)
+**Public deployment:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai) · **Immutable release:** [`build-week-2026-release`](https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release)
 
 ## Why this problem
 
