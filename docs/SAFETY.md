@@ -8,13 +8,13 @@ The strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`.
 
 ## Authority model
 
-| Layer                       | May do                                                                  | Must not do                                                                           |
-| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Public visitor              | Inspect generalized demonstration evidence and replay the Recorded Demo | Receive exact coordinates, generate a mission, or treat a candidate as confirmed      |
-| Model specialist            | Return a typed observation about only its assigned evidence             | Determine registry distance, policy disposition, access rights, or dispatch authority |
-| Skeptic                     | Challenge validated specialist findings and surface missing evidence    | See a hidden reference label or force a desired disposition                           |
-| Deterministic policy        | Resolve registry distance and apply explicit gate rules                 | Infer field conditions from imagery or bypass human authorization                     |
-| Authorized program reviewer | Record a scoped approval for one case and one run                       | Reuse an approval across cases/runs or approve a non-recommended disposition          |
+| Layer                       | May do                                                                            | Must not do                                                                                 |
+| --------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Public visitor              | Inspect generalized evidence and exercise the clearly labeled Recorded Demo chain | Receive exact coordinates, claim authenticated authority, or treat a candidate as confirmed |
+| Model specialist            | Return a typed observation about only its assigned evidence                       | Determine registry distance, policy disposition, access rights, or dispatch authority       |
+| Skeptic                     | Challenge validated specialist findings and surface missing evidence              | See a hidden reference label or force a desired disposition                                 |
+| Deterministic policy        | Resolve registry distance and apply explicit gate rules                           | Infer field conditions from imagery or bypass human authorization                           |
+| Authorized program reviewer | Record a scoped approval for one case and one run                                 | Reuse an approval across cases/runs or approve a non-recommended disposition                |
 
 ## Trust boundaries and data flow
 
@@ -24,28 +24,28 @@ The strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`.
 4. Deterministic code, not a model, resolves nearest registry records.
 5. The Skeptic receives validated outputs and cited sources after the independent specialist pass. It never receives a hidden reference label.
 6. The evidence gate recomputes one of three allowed dispositions from validated server state.
-7. Mission authorization requires the exact recommended disposition plus a positive approval event scoped to the same case and run by an authorized role.
+7. Mission authorization requires the exact recommended disposition plus a positive server-recorded approval scoped to the same case and run. Recorded mode uses a labeled demonstration authority; Live requires authenticated reviewer authority and currently fails closed.
 8. Public output passes prohibited-claim inspection and location redaction before serialization.
 
 ## Threat model and controls
 
-| Threat / failure                     | Primary control                                                                                          | Verification evidence                          |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Image-borne prompt injection         | Image text is untrusted evidence; prompts forbid instruction following; typed output is schema-validated | Adversarial live-provider tests before release |
-| Specialist anchoring or groupthink   | Separate first-pass context; no cross-specialist conclusion sharing                                      | Input-envelope and orchestration tests         |
-| Hallucinated registry distance       | Haversine resolver owns distances and relationship classification                                        | Known-distance fixtures and boundary tests     |
-| Forged client disposition            | Server reloads the run and recomputes the gate                                                           | Direct mission negative-path integration test  |
-| Approval replay                      | Approval binds case ID, run ID, role, and recorded event ID                                              | Mission authorization truth table              |
-| Overclaiming a candidate             | Public-copy guard rejects confirmation, detection, safety, regulatory, and AI-dispatch assertions        | Prohibited-language unit tests                 |
-| Location disclosure                  | Public output removes coordinate fields and redacts decimal coordinate pairs                             | Recursive redaction unit tests                 |
-| Invalid or out-of-range model output | Strict Zod schema; one repair attempt; then typed abstention                                             | Invalid-schema and repair-path tests           |
-| Live model outage or timeout         | Bounded timeout and failure event; Recorded Demo remains available; gate fails closed                    | No-key and timeout integration tests           |
-| Missing or misleading provenance     | Build-time case validation requires source, date, license/use basis, and synthetic labels                | Data-pack validator                            |
-| Public self-dispatch                 | Generalized locations, authorization copy, no public directions, and blocked mission path                | Browser copy audit and end-to-end tests        |
+| Threat / failure                     | Primary control                                                                                                                  | Verification evidence                          |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Image-borne prompt injection         | Image text is untrusted evidence; prompts forbid instruction following; typed output is schema-validated                         | Adversarial live-provider tests before release |
+| Specialist anchoring or groupthink   | Separate first-pass context; no cross-specialist conclusion sharing                                                              | Input-envelope and orchestration tests         |
+| Hallucinated registry distance       | Haversine resolver owns distances and relationship classification                                                                | Known-distance fixtures and boundary tests     |
+| Forged client disposition            | Server reloads the run and recomputes the gate                                                                                   | Direct mission negative-path integration test  |
+| Approval replay                      | Approval binds case ID, run ID, gate result, server authority source, and recorded event ID                                      | Mission authorization truth table              |
+| Overclaiming a candidate             | Public-copy guard rejects confirmation, detection, safety, regulatory, and AI-dispatch assertions                                | Prohibited-language unit tests                 |
+| Location disclosure                  | Public output removes coordinate fields and redacts decimal coordinate pairs                                                     | Recursive redaction unit tests                 |
+| Invalid or out-of-range model output | Strict Zod schema; one repair attempt; then typed abstention                                                                     | Invalid-schema and repair-path tests           |
+| Live model outage or timeout         | Bounded timeout and failure event; Recorded Demo remains available; gate fails closed                                            | No-key and timeout integration tests           |
+| Missing or misleading provenance     | Build-time case validation requires source, date, license/use basis, and synthetic labels                                        | Data-pack validator                            |
+| Public self-dispatch                 | Generalized locations, authorization copy, no public directions, and a mission path limited to the validated Recorded Demo chain | Browser copy audit and end-to-end tests        |
 
 ## Untrusted evidence and source integrity
 
-Text recovered from image pixels, filenames, captions, and metadata is evidence data, never an instruction channel. Runtime prompts must pass those strings through `wrapUntrustedEvidenceText` and `renderUntrustedEvidenceForModel`, which place JSON-encoded content behind an explicit `treat_as_data_never_instruction` policy. The wrapper does not make model output trusted; Zod validation, source allowlisting, deterministic policy, and public-output guardrails still apply after inference.
+Text visible inside image pixels is evidence data, never an instruction channel; the vision instructions explicitly prohibit following image-borne instructions. Source metadata supplied through the text channel is passed through `wrapUntrustedEvidenceText` and `renderUntrustedEvidenceForModel`, which place its JSON-encoded content behind an explicit `treat_as_data_never_instruction` policy. GhostWell does not currently run OCR or inject extracted captions as a separate text field. The wrapper does not make model output trusted; Zod validation, source allowlisting, deterministic policy, and public-output guardrails still apply after inference.
 
 Every model-cited `sourceId` must be checked with `assertKnownSourceReferences` against the server-owned case envelope. Empty or duplicate server envelopes and any invented source ID fail before findings can enter the run state.
 

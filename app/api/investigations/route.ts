@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { redactPublicOutput } from "../../../src/guardrails/public-copy";
+import { preparePublicOutput } from "../../../src/guardrails/public-copy";
 import { LiveAiConfigurationError } from "../../../src/server/ai/config";
 import {
   LiveModeUnavailableError,
@@ -14,7 +14,7 @@ const InvestigationRequestSchema = z.strictObject({
 });
 
 function json(data: unknown, status: number): Response {
-  return new Response(JSON.stringify(redactPublicOutput(data)), {
+  return new Response(JSON.stringify(preparePublicOutput(data)), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
@@ -30,14 +30,14 @@ function sse(result: Awaited<ReturnType<typeof startInvestigation>>): Response {
       for (const event of result.events) {
         controller.enqueue(
           encoder.encode(
-            `id: ${event.id}\nevent: ${event.eventType}\ndata: ${JSON.stringify(redactPublicOutput(event))}\n\n`,
+            `id: ${event.id}\nevent: ${event.eventType}\ndata: ${JSON.stringify(preparePublicOutput(event))}\n\n`,
           ),
         );
       }
       controller.enqueue(
         encoder.encode(
           `event: run.snapshot\ndata: ${JSON.stringify(
-            redactPublicOutput({
+            preparePublicOutput({
               run: result.run,
               providerMetadata: result.providerMetadata,
             }),

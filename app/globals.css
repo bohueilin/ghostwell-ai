@@ -2454,10 +2454,13 @@ svg {
   padding: 8px 14px;
   align-items: center;
   grid-template-columns:
-    58px minmax(150px, 1.7fr) minmax(82px, 0.8fr) minmax(74px, 0.6fr)
-    minmax(70px, 0.7fr);
+    58px minmax(150px, 1.45fr) minmax(82px, 0.65fr) minmax(118px, 1.15fr)
+    minmax(70px, 0.55fr);
   gap: 10px;
   border-bottom: 1px solid var(--hairline-dark);
+}
+.policy-row > span {
+  min-width: 0;
 }
 .policy-row > span:first-child {
   color: var(--survey-amber);
@@ -2468,6 +2471,11 @@ svg {
 .policy-row > span:nth-child(5) {
   font-family: var(--font-evidence), monospace;
   font-size: 0.56rem;
+}
+.policy-row > span:nth-child(3),
+.policy-row > span:nth-child(4) {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 .policy-row--header {
   min-height: 34px;
@@ -2482,6 +2490,7 @@ svg {
   align-items: center;
   gap: 6px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .rule-result i {
   display: grid;
@@ -4378,8 +4387,8 @@ kbd {
   }
   .policy-row {
     grid-template-columns:
-      48px minmax(135px, 1.5fr) minmax(74px, 0.8fr) minmax(68px, 0.6fr)
-      minmax(62px, 0.7fr);
+      48px minmax(135px, 1.35fr) minmax(74px, 0.65fr)
+      minmax(118px, 1.15fr) minmax(62px, 0.55fr);
   }
   .product-window {
     grid-template-columns: 150px minmax(0, 1fr) 240px;
@@ -5259,6 +5268,202 @@ kbd {
   }
   .presentation-visual {
     min-height: 280px;
+  }
+  .presentation-visual .lens-source {
+    max-width: 44%;
+    padding: 6px 8px;
+  }
+  .presentation-visual .lens-source b {
+    font-size: 0.76rem;
+    line-height: 1.2;
+  }
+  .presentation-visual .lens-source small {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+  .presentation-visual .lens-source--archive {
+    top: 3%;
+    left: 3%;
+  }
+  .presentation-visual .lens-source--current {
+    top: 3%;
+    right: 3%;
+    left: auto;
+  }
+  .presentation-visual .lens-source--records {
+    top: 47%;
+    right: 3%;
+    left: auto;
+    max-width: 62%;
+  }
+  .presentation-visual .lens-footnote {
+    right: 3%;
+    bottom: 2.5%;
+    left: 3%;
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 30px;
+    gap: 2px;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+  }
+  .presentation-visual .lens-footnote span:last-child {
+    justify-self: end;
+  }
+  .presentation-visual .policy-ledger {
+    padding: 6px;
+    align-content: stretch;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .presentation-visual .policy-ledger > header {
+    min-height: 48px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .presentation-visual .policy-ledger > header p {
+    margin-bottom: 2px;
+    font-size: 0.38rem;
+  }
+  .presentation-visual .policy-ledger > header h2 {
+    font-size: 1.28rem;
+    line-height: 1;
+  }
+  .presentation-visual .policy-engine {
+    max-width: 72px;
+    font-size: 0.36rem;
+    line-height: 1.3;
+    text-align: right;
+  }
+  .presentation-visual .policy-table {
+    min-width: 0;
+    overflow: visible;
+    font-size: 0.5rem;
+  }
+  .presentation-visual .policy-row {
+    min-width: 0;
+    min-height: 0;
+    padding: 3px 4px;
+    grid-template-columns: 34px minmax(0, 1fr) 48px;
+    grid-template-areas:
+      "rule requirement result"
+      "rule observed result"
+      "rule threshold result";
+    column-gap: 4px;
+    row-gap: 1px;
+    font-size: 0.47rem;
+    line-height: 1.18;
+  }
+  .presentation-visual .policy-row > span:first-child {
+    grid-area: rule;
+  }
+  .presentation-visual .policy-row > span:nth-child(2) {
+    grid-area: requirement;
+  }
+  .presentation-visual .policy-row > span:nth-child(3) {
+    grid-area: observed;
+  }
+  .presentation-visual .policy-row > span:nth-child(4) {
+    grid-area: threshold;
+  }
+  .presentation-visual .policy-row > span:nth-child(5) {
+    grid-area: result;
+  }
+  .presentation-visual
+    .policy-row:not(.policy-row--header)
+    > span:nth-child(3)::before {
+    color: var(--fog);
+    content: "OBS ";
+  }
+  .presentation-visual
+    .policy-row:not(.policy-row--header)
+    > span:nth-child(4)::before {
+    color: var(--fog);
+    content: "THR ";
+  }
+  .presentation-visual .policy-row > span:nth-child(3),
+  .presentation-visual .policy-row > span:nth-child(4),
+  .presentation-visual .policy-row > span:nth-child(5) {
+    font-size: 0.41rem;
+  }
+  .presentation-visual .policy-row--header {
+    min-height: 18px;
+    grid-template-areas: "rule requirement result";
+    font-size: 0.38rem;
+  }
+  .presentation-visual .policy-row--header > span:nth-child(3),
+  .presentation-visual .policy-row--header > span:nth-child(4) {
+    display: none;
+  }
+  .presentation-visual .rule-result {
+    gap: 3px;
+  }
+  .presentation-visual .rule-result i {
+    width: 12px;
+    height: 12px;
+  }
+  .presentation-visual .policy-ledger > footer {
+    min-height: 42px;
+    padding: 5px 7px;
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+  .presentation-visual .policy-ledger > footer span {
+    font-size: 0.36rem;
+  }
+  .presentation-visual .policy-ledger > footer strong {
+    font-size: 0.5rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .presentation-visual .policy-ledger > footer p {
+    font-size: 0.41rem;
+    line-height: 1.15;
+  }
+  .presentation-visual .trace-ledger {
+    margin: 0;
+    padding: 14px;
+    align-content: center;
+    overflow: hidden;
+  }
+  .presentation-visual .trace-ledger header {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+    font-size: 0.52rem;
+    line-height: 1.3;
+  }
+  .presentation-visual .trace-ledger ol {
+    min-width: 0;
+    margin-top: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+  .presentation-visual .trace-ledger li {
+    min-width: 0;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 7px;
+  }
+  .presentation-visual .trace-ledger li::after {
+    display: none;
+  }
+  .presentation-visual .trace-ledger li > span {
+    width: 28px;
+    height: 28px;
+    font-size: 0.55rem;
+  }
+  .presentation-visual .trace-ledger li div {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+  }
+  .presentation-visual .trace-ledger li b {
+    overflow-wrap: anywhere;
+    font-size: 0.7rem;
+  }
+  .presentation-visual .trace-ledger li small {
+    font-size: 0.5rem;
   }
   .presentation-controls {
     padding: 7px 10px;

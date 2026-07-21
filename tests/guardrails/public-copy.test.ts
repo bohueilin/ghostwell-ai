@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 
 import {
   assertSafePublicCopy,
@@ -137,5 +138,17 @@ describe("redactPublicOutput", () => {
         nested: { summary: "RGB imagery confirms an undocumented well." },
       }),
     ).toThrow(/Unsafe public copy blocked/);
+  });
+
+  it("keeps final inspection wired at every public mutation API boundary", () => {
+    for (const route of [
+      "app/api/investigations/route.ts",
+      "app/api/missions/approvals/route.ts",
+      "app/api/missions/route.ts",
+    ]) {
+      const source = readFileSync(route, "utf8");
+      expect(source).toContain("preparePublicOutput");
+      expect(source).not.toContain("redactPublicOutput");
+    }
   });
 });

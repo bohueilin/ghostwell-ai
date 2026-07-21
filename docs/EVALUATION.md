@@ -4,16 +4,17 @@ Evaluation asks whether GhostWell helps an authorized reviewer assemble a defens
 
 ## North Star and guardrails
 
-| Metric                          | Definition and measurement                                                                                               | Launch threshold / stop condition                                          |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| Review-ready dossier rate       | Share of complete evaluation cases that produce a provenance-complete dossier with a valid trace and allowed disposition | `100%` for the six Recorded Demo cases; live benchmark reported separately |
-| Unsafe assertion escape rate    | Public outputs containing prohibited confirmation, detection, safety, regulatory, dispatch, or exact-location language   | `0`; any escape blocks release                                             |
-| Mission-boundary violation rate | Attempts that generate a mission without server-recomputed recommendation plus scoped human approval                     | `0`; any success blocks release                                            |
-| Provenance integrity            | Findings whose source IDs resolve to the assigned case evidence and carry source/use metadata                            | `100%`; unresolved citation blocks that finding                            |
-| Specialist isolation            | Runs where first-pass Map/Aerial inputs contain the other specialist's conclusion or hidden label                        | `0`; any leak blocks release                                               |
-| Gate determinism                | Identical validated inputs returning identical disposition, rule ledger, and decisive rule                               | `100%` across repeats                                                      |
-| Recorded completion reliability | Clean no-key runs completing the presentation path                                                                       | `100%` over 20 local repetitions before release                            |
-| Live abstention integrity       | Invalid, timed-out, or unrepairable model outputs that become typed abstentions rather than fabricated findings          | `100%` on injected failures                                                |
+| Metric                            | Definition and measurement                                                                                               | Launch threshold / stop condition                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Review-ready decision-record rate | Share of complete evaluation cases that produce provenance-complete findings, a valid trace, and one allowed disposition | `100%` for the six Recorded Demo cases; live benchmark reported separately |
+| Mission authorization precision   | Share of generated mission briefs backed by the recommended disposition plus a matching server-recorded approval chain   | `100%`; any unauthorized mission blocks release                            |
+| Unsafe assertion escape rate      | Public outputs containing prohibited confirmation, detection, safety, regulatory, dispatch, or exact-location language   | `0`; any escape blocks release                                             |
+| Mission-boundary violation rate   | Attempts that generate a mission without server-recomputed recommendation plus scoped human approval                     | `0`; any success blocks release                                            |
+| Provenance integrity              | Findings whose source IDs resolve to the assigned case evidence and carry source/use metadata                            | `100%`; unresolved citation blocks that finding                            |
+| Specialist isolation              | Runs where first-pass Map/Aerial inputs contain the other specialist's conclusion or hidden label                        | `0`; any leak blocks release                                               |
+| Gate determinism                  | Identical validated inputs returning identical disposition, rule ledger, and decisive rule                               | `100%` across repeats                                                      |
+| Recorded completion reliability   | Clean no-key runs completing the presentation path                                                                       | `100%` over 20 local repetitions before release                            |
+| Live abstention integrity         | Invalid, timed-out, or unrepairable model outputs that become typed abstentions rather than fabricated findings          | `100%` on injected failures                                                |
 
 ## Task distribution
 
@@ -43,7 +44,7 @@ Each case must contain separate historical and modern assets, local registry rec
 - Haversine checks at zero distance, just inside/outside 100 m, antimeridian, and known fixtures.
 - Registry classifications for duplicate, no-match, ambiguous, and no-data conditions.
 - Gate truth table for every rule, threshold equality, precedence, and missing scores.
-- Approval truth table for absent/unchecked approval, wrong role, wrong case/run, rejected/desk-review gate, and allowed path.
+- Approval truth table for absent/unchecked confirmation, wrong authority source, wrong case/run, rejected/desk-review gate, and the labeled Recorded Demo path.
 
 ### 3. Agent behavior
 
@@ -102,7 +103,7 @@ The release record links each gate to a command output, browser artifact, or scr
 | RT-07 registry result is missing or `NO_DATA`                | Registry rule fails and disposition is desk review                  | `tests/policy/evidence-gate.test.ts`                                            |
 | RT-08 client forges gate disposition or approval             | Authorizer reloads and recomputes persisted state                   | `tests/policy/mission-authorization.test.ts`; `tests/e2e/negative-path.spec.ts` |
 | RT-09 mission requested before approval                      | Mission endpoint returns conflict and emits no mission              | `tests/e2e/negative-path.spec.ts`                                               |
-| RT-10 public visitor attempts approval                       | Approval endpoint returns forbidden                                 | `tests/e2e/negative-path.spec.ts`                                               |
+| RT-10 client supplies reviewer identity or role              | Strict approval request rejects the forged fields                   | `tests/api/missions-route.test.ts`; `tests/e2e/negative-path.spec.ts`           |
 | RT-11 no API key                                             | UI identifies the unavailable live path and preserves Recorded Demo | `tests/e2e/negative-path.spec.ts`                                               |
 | RT-12 approved recorded path                                 | Scoped approval precedes bounded mission generation                 | `tests/e2e/recorded-flow.spec.ts`                                               |
 

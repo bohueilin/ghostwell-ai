@@ -47,12 +47,19 @@ export const metadata: Metadata = {
       "Historical maps, current aerial imagery, and public records—challenged before any field action.",
     images: [
       {
-        url: "/visuals/open-graph-v3.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "GhostWell cross-era Evidence Lens",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GhostWell AI — Find what the map forgot.",
+    description:
+      "Historical maps, current aerial imagery, and public records—challenged before any field action.",
+    images: ["/og-image.png"],
   },
 };
 

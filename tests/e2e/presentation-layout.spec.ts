@@ -1,0 +1,184 @@
+import { expect, test } from "@playwright/test";
+
+test("mobile presentation evidence labels stay inside the frame without collisions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/present");
+
+  const visual = page.locator(".presentation-visual");
+  const archive = visual.locator(".lens-source--archive");
+  const current = visual.locator(".lens-source--current");
+  const footnote = visual.locator(".lens-footnote");
+  await expect(archive).toBeVisible();
+  await expect(current).toBeVisible();
+  await expect(footnote).toBeVisible();
+
+  const [visualBox, archiveBox, currentBox, footnoteBox] = await Promise.all([
+    visual.boundingBox(),
+    archive.boundingBox(),
+    current.boundingBox(),
+    footnote.boundingBox(),
+  ]);
+  expect(visualBox).not.toBeNull();
+  expect(archiveBox).not.toBeNull();
+  expect(currentBox).not.toBeNull();
+  expect(footnoteBox).not.toBeNull();
+
+  expect(archiveBox!.x + archiveBox!.width).toBeLessThanOrEqual(currentBox!.x);
+  for (const box of [archiveBox!, currentBox!, footnoteBox!]) {
+    expect(box.x).toBeGreaterThanOrEqual(visualBox!.x);
+    expect(box.x + box.width).toBeLessThanOrEqual(
+      visualBox!.x + visualBox!.width,
+    );
+    expect(box.y + box.height).toBeLessThanOrEqual(
+      visualBox!.y + visualBox!.height,
+    );
+  }
+
+  expect(
+    await footnote.evaluate(
+      (element) =>
+        element.scrollWidth <= element.clientWidth &&
+        element.scrollHeight <= element.clientHeight,
+    ),
+  ).toBe(true);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("policy threshold values remain contained across release viewports", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/investigate");
+  const runRecorded = page.getByRole("button", {
+    name: "Run recorded investigation",
+  });
+  await expect(async () => {
+    await runRecorded.click();
+    await expect(
+      page.getByText("Recorded events in progress", { exact: true }),
+    ).toBeVisible();
+  }).toPass();
+  await expect(
+    page.getByRole("button", { name: "Record explicit approval" }),
+  ).toBeEnabled({ timeout: 8_000 });
+
+  for (const viewport of [
+    { width: 1440, height: 1000 },
+    { width: 1024, height: 1366 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const rows = page.locator(".policy-row:not(.policy-row--header)");
+    await expect(rows).toHaveCount(6);
+
+    for (let index = 0; index < (await rows.count()); index += 1) {
+      const cells = rows.nth(index).locator(":scope > span");
+      const threshold = cells.nth(3);
+      const result = cells.nth(4);
+      const [thresholdBox, resultBox] = await Promise.all([
+        threshold.boundingBox(),
+        result.boundingBox(),
+      ]);
+      expect(thresholdBox).not.toBeNull();
+      expect(resultBox).not.toBeNull();
+      expect(thresholdBox!.x + thresholdBox!.width).toBeLessThanOrEqual(
+        resultBox!.x,
+      );
+      expect(
+        await threshold.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth + 1,
+        ),
+      ).toBe(true);
+    }
+  }
+});
+
+test("mobile presentation policy shows all six rules without a nested scroll trap", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/present");
+  const stageButton = page.getByRole("button", {
+    name: "Open stage 5: Permission is code",
+  });
+  await expect(async () => {
+    await stageButton.click();
+    await expect(page.locator(".presentation-copy h1")).toHaveText(
+      "Permission is code",
+    );
+  }).toPass();
+
+  const visual = page.locator(".presentation-visual");
+  const ledger = visual.locator(".policy-ledger");
+  const table = ledger.locator(".policy-table");
+  const rows = table.locator(".policy-row:not(.policy-row--header)");
+  await expect(rows).toHaveCount(6);
+
+  expect(
+    await table.evaluate(
+      (element) =>
+        element.scrollWidth <= element.clientWidth + 1 &&
+        element.scrollHeight <= element.clientHeight + 1,
+    ),
+  ).toBe(true);
+
+  const visualBox = await visual.boundingBox();
+  expect(visualBox).not.toBeNull();
+  for (let index = 0; index < (await rows.count()); index += 1) {
+    const rowBox = await rows.nth(index).boundingBox();
+    expect(rowBox).not.toBeNull();
+    expect(rowBox!.x).toBeGreaterThanOrEqual(visualBox!.x);
+    expect(rowBox!.x + rowBox!.width).toBeLessThanOrEqual(
+      visualBox!.x + visualBox!.width,
+    );
+    expect(rowBox!.y + rowBox!.height).toBeLessThanOrEqual(
+      visualBox!.y + visualBox!.height,
+    );
+  }
+});
+
+test("mobile presentation trace keeps all six audit stages visible", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/present");
+  const stageButton = page.getByRole("button", {
+    name: "Open stage 7: The trace proves why",
+  });
+  await expect(async () => {
+    await stageButton.click();
+    await expect(page.locator(".presentation-copy h1")).toHaveText(
+      "The trace proves why",
+    );
+  }).toPass();
+
+  const visual = page.locator(".presentation-visual");
+  const trace = visual.locator(".trace-ledger");
+  const stages = trace.locator("li");
+  await expect(stages).toHaveCount(6);
+  expect(
+    await trace.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+  ).toBe(true);
+
+  const visualBox = await visual.boundingBox();
+  expect(visualBox).not.toBeNull();
+  for (let index = 0; index < (await stages.count()); index += 1) {
+    const stageBox = await stages.nth(index).boundingBox();
+    expect(stageBox).not.toBeNull();
+    expect(stageBox!.x).toBeGreaterThanOrEqual(visualBox!.x);
+    expect(stageBox!.x + stageBox!.width).toBeLessThanOrEqual(
+      visualBox!.x + visualBox!.width,
+    );
+    expect(stageBox!.y + stageBox!.height).toBeLessThanOrEqual(
+      visualBox!.y + visualBox!.height,
+    );
+  }
+});

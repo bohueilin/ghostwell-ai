@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { redactPublicOutput } from "../../../../src/guardrails/public-copy";
+import { preparePublicOutput } from "../../../../src/guardrails/public-copy";
 import {
   MissionConflictError,
   MissionForbiddenError,
@@ -13,7 +13,7 @@ const ApprovalRequestSchema = z.strictObject({
 });
 
 function json(data: unknown, status: number): Response {
-  return new Response(JSON.stringify(redactPublicOutput(data)), {
+  return new Response(JSON.stringify(preparePublicOutput(data)), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",

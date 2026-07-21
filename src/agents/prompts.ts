@@ -3,6 +3,10 @@ import type {
   MapAnalysisInput,
   SkepticAnalysisInput,
 } from "../domain/services";
+import {
+  renderUntrustedEvidenceForModel,
+  wrapUntrustedEvidenceText,
+} from "../guardrails/untrusted-evidence";
 
 export type ImageAgentName = "map_archaeologist" | "aerial_analyst";
 
@@ -14,8 +18,7 @@ export interface ImageRequestEnvelope {
     assetType: "historical_map" | "aerial";
     imageUrl: string;
     mediaType: string;
-    sourceName: string;
-    acquisitionDate: string | null;
+    untrustedSourceMetadata: string;
     reviewedSourceId: string;
   };
 }
@@ -60,13 +63,22 @@ function imageInput(
       `Unsupported live image media type: ${input.asset.mediaType}.`,
     );
   }
+  const untrustedSourceMetadata = renderUntrustedEvidenceForModel(
+    wrapUntrustedEvidenceText({
+      sourceId: input.asset.id,
+      channel: "source_metadata",
+      text: JSON.stringify({
+        sourceName: input.provenance.sourceName,
+        acquisitionDate: input.provenance.acquisitionDate ?? null,
+      }),
+    }),
+  );
   return {
     assetId: input.asset.id,
     assetType: input.asset.assetType as "historical_map" | "aerial",
     imageUrl: absoluteImageUrl(input.asset.uri, assetBaseUrl),
     mediaType: input.asset.mediaType,
-    sourceName: input.provenance.sourceName,
-    acquisitionDate: input.provenance.acquisitionDate ?? null,
+    untrustedSourceMetadata,
     reviewedSourceId: input.asset.id,
   };
 }
