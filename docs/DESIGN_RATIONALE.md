@@ -23,14 +23,14 @@ The signature seam is not decoration. It registers a historical map against a co
 
 ## Semantic system
 
-| Meaning | Visual grammar |
-|---|---|
-| Source / evidence | Limestone field or verdigris observation with solid/dashed evidence geometry |
-| Registry tool | Registry blue, straight vector, explicit measured distance |
-| Skeptic | Vermilion broken path and left rule; framed as an alternative, not an error |
-| Policy | Mechanical rule ledger with observed value, threshold, and pass/hold/fail text |
-| Human authorization | Separate amber control; never automatic or implied by gate color |
-| Trace | Monospaced ordered ledger with timestamps and safe summaries |
+| Meaning             | Visual grammar                                                                 |
+| ------------------- | ------------------------------------------------------------------------------ |
+| Source / evidence   | Limestone field or verdigris observation with solid/dashed evidence geometry   |
+| Registry tool       | Registry blue, straight vector, explicit measured distance                     |
+| Skeptic             | Vermilion broken path and left rule; framed as an alternative, not an error    |
+| Policy              | Mechanical rule ledger with observed value, threshold, and pass/hold/fail text |
+| Human authorization | Separate amber control; never automatic or implied by gate color               |
+| Trace               | Monospaced ordered ledger with timestamps and safe summaries                   |
 
 ## Motion
 
@@ -45,4 +45,3 @@ No purple gradient, glass-card wall, chat bubbles, confidence donuts, literal gh
 - Reuse and improve the supplied original v3 assets instead of spending the P0 window on generated atmosphere.
 - Favor deterministic state transitions and intentional recorded pacing over broad upload/GIS features.
 - Use a deployment-compatible Next.js App Router runtime so visual QA and judge access remain reliable.
-

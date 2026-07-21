@@ -65,4 +65,3 @@
 - YouTube: pending
 - Devpost draft/submission: pending
 - `/feedback` Session ID: pending owner capture from this task
-

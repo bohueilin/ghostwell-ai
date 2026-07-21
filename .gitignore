@@ -13,5 +13,5 @@ coverage/
 .worktrees/
 .superpowers/
 *.log
+*.tsbuildinfo
 submission/captures/raw/
-

@@ -72,4 +72,3 @@ If a command is temporarily unavailable during scaffold work, state that precise
 ## Handoff format
 
 Return: status; files changed; behavior delivered; exact commands and results; screenshots when visual; assumptions; residual risks; commit SHA. Do not include private reasoning.
-

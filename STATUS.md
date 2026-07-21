@@ -1,11 +1,11 @@
 # GhostWell AI Live Status
 
-**Updated:** 2026-07-20 22:53 PDT  
+**Updated:** 2026-07-20 23:01 PDT
 **Internal target:** 2026-07-21 16:30 PDT  
 **Hard deadline:** 2026-07-21 17:00 PDT  
 **Branch:** `build-week/ghostwell-main`  
-**Current phase:** Bootstrap and contracts  
-**Overall release verdict:** NO-GO — implementation has not started
+**Current phase:** Bootstrap complete; Parallel Wave 1 next
+**Overall release verdict:** NO-GO — product UI and recorded path not yet implemented
 
 ## Deadline budget
 
@@ -18,28 +18,28 @@
 
 These are evidence-based current-state scores, not projected scores.
 
-| Dimension | Score /5 | Evidence | Highest-value gap |
-|---|---:|---|---|
-| Technological Implementation | 1.0 | Approved architecture only; no runnable code | Recorded path, deterministic tools, substantive GPT-5.6 path, tests |
-| Design | 1.5 | Strong original reference system; no rendered product | Implement responsive product and complete three independent review loops |
-| Potential Impact | 4.0 | Specific orphan-well user, workflow, safety boundary, and credible thesis | Make operational value visible in the working product |
-| Quality of the Idea | 4.5 | Cross-era evidence, skeptic, policy gate, human authorization, trace | Demonstrate the idea coherently rather than describe it |
+| Dimension                    | Score /5 | Evidence                                                                  | Highest-value gap                                                        |
+| ---------------------------- | -------: | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Technological Implementation |      1.5 | Runnable strict TypeScript scaffold, health endpoint, test/build harness  | Recorded path, deterministic tools, substantive GPT-5.6 path             |
+| Design                       |      1.5 | Strong original reference system; no rendered product                     | Implement responsive product and complete three independent review loops |
+| Potential Impact             |      4.0 | Specific orphan-well user, workflow, safety boundary, and credible thesis | Make operational value visible in the working product                    |
+| Quality of the Idea          |      4.5 | Cross-era evidence, skeptic, policy gate, human authorization, trace      | Demonstrate the idea coherently rather than describe it                  |
 
 ## P0 status
 
-| Area | State | Blocker / next proof |
-|---|---|---|
-| Repository evidence | In progress | Bootstrap/docs commit after supplied-package baseline |
-| Working skeleton | Not started | Scaffold and first deploy |
-| Six cases | Not started | Validated case pack and provenance |
-| Recorded Demo | Not started | End-to-end deterministic event path |
-| Live GPT-5.6 | Not started | Server-only typed multimodal path; no key currently available |
-| Deterministic gate | Not started | Rule tests and visible ledger |
-| Human approval | Not started | Server-recomputed gate + approval invariant |
-| Required pages | Not started | Seven route surfaces |
-| Visual QA | Not started | Three screenshot rounds; final >=88/100 and every category >=8 |
-| Submission package | Not started | README, video, Devpost, judge instructions, links |
-| Deployment | Not started | Sites production preview and signed-out health check |
+| Area                | State       | Blocker / next proof                                                   |
+| ------------------- | ----------- | ---------------------------------------------------------------------- |
+| Repository evidence | In progress | Bootstrap commit follows explicit supplied-package baseline commits    |
+| Working skeleton    | In progress | Runtime builds; replace disposable view with final identity and deploy |
+| Six cases           | Not started | Validated case pack and provenance                                     |
+| Recorded Demo       | Not started | End-to-end deterministic event path                                    |
+| Live GPT-5.6        | Not started | Server-only typed multimodal path; no key currently available          |
+| Deterministic gate  | Not started | Rule tests and visible ledger                                          |
+| Human approval      | Not started | Server-recomputed gate + approval invariant                            |
+| Required pages      | Not started | Seven route surfaces                                                   |
+| Visual QA           | Not started | Three screenshot rounds; final >=88/100 and every category >=8         |
+| Submission package  | Not started | README, video, Devpost, judge instructions, links                      |
+| Deployment          | Not started | Sites production preview and signed-out health check                   |
 
 ## Current risks
 
@@ -55,4 +55,3 @@ These are evidence-based current-state scores, not projected scores.
 - [ ] Recorded happy path passes unit + browser smoke tests.
 - [ ] First deployed skeleton is reachable.
 - [ ] Visual QA Round 1 issues and preserve list are recorded.
-

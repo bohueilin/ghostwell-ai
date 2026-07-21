@@ -68,4 +68,3 @@ P0 is the complete recorded investigation, one substantive live path, six cases,
 - `FIELD_VERIFICATION_RECOMMENDED` is the sole strongest disposition.
 - The design is one integrated P0 and is decomposed into testable path-owned workstreams.
 - The plan preserves the owner’s explicit autonomy instruction and does not broaden the product.
-

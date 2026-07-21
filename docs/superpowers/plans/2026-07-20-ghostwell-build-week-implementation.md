@@ -23,11 +23,13 @@
 ### Task 1: Bootstrap, commands, and test harness
 
 **Files:**
+
 - Create: `package.json`, `package-lock.json`, `vite.config.ts`, `next.config.ts`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`, `.env.example`, `.openai/hosting.json`
 - Create: `app/layout.tsx`, `app/page.tsx`, `app/globals.css`, `app/api/health/route.ts`
 - Create: `tests/bootstrap/health.test.ts`
 
 **Interfaces:**
+
 - Produces scripts: `dev`, `build`, `format:check`, `lint`, `typecheck`, `test`, `test:e2e`.
 - Produces `GET /api/health -> { status: 'ok', service: 'ghostwell', mode: 'recorded' | 'live-capable' }`.
 
@@ -40,11 +42,13 @@
 ### Task 2: Domain schemas and closed state machine
 
 **Files:**
+
 - Create: `src/domain/schemas.ts`, `src/domain/types.ts`, `src/domain/state-machine.ts`
 - Create: `src/lib/audit/events.ts`
 - Test: `tests/domain/schemas.test.ts`, `tests/domain/state-machine.test.ts`
 
 **Interfaces:**
+
 - Produces `GateDispositionSchema`, `CaseSchema`, `MapFindingSchema`, `AerialFindingSchema`, `RegistryResultSchema`, `SkepticFindingSchema`, `GateRuleSchema`, `ApprovalEventSchema`, `MissionBriefSchema`, `AuditEventSchema`, `InvestigationRunSchema`.
 - Produces `transitionRun(run: InvestigationRun, event: RunEvent): InvestigationRun`.
 - Produces `createAuditEvent(input: SafeAuditInput): AuditEvent`.
@@ -59,12 +63,14 @@
 ### Task 3: Six-case data pack and deterministic registry
 
 **Files:**
+
 - Create: `data/cases/*.json`, `data/registry/records.json`, `data/provenance.json`
 - Create: `public/demo/**`, `src/data/case-repository.ts`, `src/geo/haversine.ts`, `scripts/data/validate-data.mjs`
 - Create: `docs/DATA_PROVENANCE.md`
 - Test: `tests/data/cases.test.ts`, `tests/geo/haversine.test.ts`
 
 **Interfaces:**
+
 - Produces `listPublicCases(): PublicCaseSummary[]`, `getPublicCase(id): PublicCase`, `getServerCase(id): ServerCase`.
 - Produces `haversineMeters(a: Coordinate, b: Coordinate): number` and `resolveRegistry(caseId): RegistryResult`.
 
@@ -78,12 +84,14 @@
 ### Task 4: Evidence gate, guardrails, and mission authorization
 
 **Files:**
+
 - Create: `src/policy/evidence-gate.ts`, `src/policy/mission-authorization.ts`
 - Create: `src/guardrails/public-copy.ts`, `src/guardrails/redaction.ts`
 - Create: `app/api/missions/route.ts`
 - Test: `tests/policy/evidence-gate.test.ts`, `tests/policy/mission-authorization.test.ts`, `tests/guardrails/public-copy.test.ts`
 
 **Interfaces:**
+
 - Produces `evaluateEvidence(input: GateInput, config?: GateConfig): GateResult`.
 - Produces `authorizeMission(input: MissionAuthorizationInput): AuthorizationResult`.
 - Produces `assertSafePublicCopy(text: string): void` and `redactPublicOutput<T>(value: T): T`.
@@ -98,11 +106,13 @@
 ### Task 5: Recorded orchestration and API stream
 
 **Files:**
+
 - Create: `src/server/recorded/fixtures.ts`, `src/server/recorded/orchestrator.ts`
 - Create: `app/api/investigations/route.ts`, `src/client/investigation-reducer.ts`
 - Test: `tests/server/recorded-run.test.ts`, `tests/client/investigation-reducer.test.ts`
 
 **Interfaces:**
+
 - Produces `createRecordedRun(caseId): InvestigationRun`.
 - Produces `recordedEvents(caseId): AsyncGenerator<PublicRunEvent>`.
 - POST `/api/investigations` accepts `{ caseId, mode: 'recorded' | 'live' }` and emits validated events.
@@ -115,11 +125,13 @@
 ### Task 6: Live GPT-5.6 provider and specialist separation
 
 **Files:**
+
 - Create: `src/agents/prompts.ts`, `src/agents/schemas.ts`, `src/server/ai/config.ts`, `src/server/ai/provider.ts`, `src/server/ai/orchestrator.ts`
 - Create: `scripts/smoke-live.mjs`, `docs/OPENAI_RUNTIME.md`
 - Test: `tests/ai/orchestrator.test.ts`, `tests/ai/prompts.test.ts`, `tests/ai/schema-repair.test.ts`
 
 **Interfaces:**
+
 - Produces `runMapSpecialist(input: MapOnlyInput, deps): Promise<MapFinding>`.
 - Produces `runAerialSpecialist(input: AerialOnlyInput, deps): Promise<AerialFinding>`.
 - Produces `runSkeptic(input: ValidatedEvidenceInput, deps): Promise<SkepticFinding>`.
@@ -135,12 +147,14 @@
 ### Task 7: Product UI and responsive investigation
 
 **Files:**
+
 - Replace: `app/page.tsx`, `app/globals.css`
 - Create: `app/investigate/page.tsx`, `app/case/[id]/page.tsx`, `app/method/page.tsx`, `app/impact/page.tsx`, `app/build-with-codex/page.tsx`, `app/present/page.tsx`
 - Create: `components/**`, `public/visuals/**`
 - Test: `tests/ui/copy-contract.test.ts`, `tests/e2e/recorded-flow.spec.ts`
 
 **Interfaces:**
+
 - Consumes public case summaries and `PublicRunEvent` only.
 - Produces accessible controls for run, pause, reset, next stage, approval, dossier, and presentation keyboard shortcuts.
 
@@ -153,10 +167,12 @@
 ### Task 8: Safety, evaluation, and release gates
 
 **Files:**
+
 - Create: `tests/integration/failure-modes.test.ts`, `tests/e2e/negative-path.spec.ts`
 - Create: `scripts/qa/release-gate.mjs`, `docs/SAFETY.md`, `docs/EVALUATION.md`
 
 **Interfaces:**
+
 - Produces `npm run release:gate` and machine-readable plus Markdown reports.
 
 - [ ] Add failing red-team cases RT-01 through RT-12 from `07_RELEASE_GATES_AND_RED_TEAM.md`.
@@ -167,10 +183,12 @@
 ### Task 9: Three independent visual QA loops
 
 **Files:**
+
 - Update: `docs/VISUAL_QA.md`, `docs/DESIGN_RATIONALE.md`
 - Create: `docs/visual-reviews/round-{1,2,3}/**`, `submission/SCREENSHOT_MANIFEST.md`
 
 **Interfaces:**
+
 - Produces the complete screenshot matrix and exact P0/P1 tickets with acceptance tests.
 
 - [ ] Capture Round 1 homepage desktop/mobile and investigation initial; Agent G scores composition and five-second comprehension.
@@ -183,11 +201,13 @@
 ### Task 10: Documentation, submission, and deployment
 
 **Files:**
+
 - Replace: `README.md`
 - Create: `LICENSE`, `submission/DEVPOST.md`, `submission/VIDEO_SCRIPT.md`, `submission/YOUTUBE_DESCRIPTION.md`, `submission/JUDGE_TEST_INSTRUCTIONS.md`, `submission/VIDEO_THUMBNAIL.png`, `submission/FINAL_RELEASE_RECORD.md`, `public/og-image.png`
 - Update: `CODEX_BUILD_LOG.md`, `STATUS.md`, `SUBMISSION_CHECKLIST.md`
 
 **Interfaces:**
+
 - Produces a clean setup path, verified judge path, Sites deployment, and exact owner-only external actions.
 
 - [ ] Write docs from verified code/test facts and label every unresolved external link explicitly.
@@ -204,4 +224,3 @@
 - Placeholder scan: external URLs are explicit release inputs rather than hidden implementation placeholders.
 - Type consistency: the common `InvestigationRun`, `PublicRunEvent`, and three exact dispositions flow through domain, runtime, policy, UI, and tests.
 - Scope: P1 features are absent from task dependencies and can be added only after all P0 gates are green.
-

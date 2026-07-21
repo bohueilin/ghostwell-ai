@@ -36,3 +36,8 @@
 - **Decision:** Commit the supplied planning/reference package first (`0286f72`), then keep implementation, tests, visual QA, and submission assets in dated follow-on commits on `build-week/ghostwell-main`.
 - **Why:** The rules require a clear distinction between prior work and new Build Week work.
 
+## D-007 — No database in P0
+
+- **Time:** 2026-07-20 22:59 PDT
+- **Decision:** Remove the starter D1/Drizzle sample and keep case/run state file-backed and ephemeral.
+- **Why:** Authentication, persistence, and multi-user state are explicitly out of scope. The unused sample also referenced a nonexistent binding and weakened the strict type gate.

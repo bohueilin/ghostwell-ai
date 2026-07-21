@@ -28,18 +28,18 @@ Do not treat the reference score as a product score; no runnable interface exist
 
 ## Screenshot matrix
 
-| Screen | Viewport | Round | Status | Artifact |
-|---|---|---:|---|---|
-| Homepage | 1440x900 | 1 | Pending | — |
-| Homepage | 390x844 | 1 | Pending | — |
-| Investigation initial | 1440x900 | 1 | Pending | — |
-| Specialists complete | 1440x900 | 2 | Pending | — |
-| Skeptic challenge | 1440x900 | 2 | Pending | — |
-| Gate result | 1440x900 | 2 | Pending | — |
-| Case dossier | 1440x900 / 390x844 | 2/3 | Pending | — |
-| Presentation stages | 1280x720 | 3 | Pending | — |
-| No-key / error | desktop / mobile | 3 | Pending | — |
-| Video thumbnail | 1280x720 and 320 px preview | 3 | Pending | — |
+| Screen                | Viewport                    | Round | Status  | Artifact |
+| --------------------- | --------------------------- | ----: | ------- | -------- |
+| Homepage              | 1440x900                    |     1 | Pending | —        |
+| Homepage              | 390x844                     |     1 | Pending | —        |
+| Investigation initial | 1440x900                    |     1 | Pending | —        |
+| Specialists complete  | 1440x900                    |     2 | Pending | —        |
+| Skeptic challenge     | 1440x900                    |     2 | Pending | —        |
+| Gate result           | 1440x900                    |     2 | Pending | —        |
+| Case dossier          | 1440x900 / 390x844          |   2/3 | Pending | —        |
+| Presentation stages   | 1280x720                    |     3 | Pending | —        |
+| No-key / error        | desktop / mobile            |     3 | Pending | —        |
+| Video thumbnail       | 1280x720 and 320 px preview |     3 | Pending | —        |
 
 ## Round template
 
@@ -47,19 +47,19 @@ Do not treat the reference score as a product score; no runnable interface exist
 
 #### Score
 
-| Category | Score /10 | Evidence |
-|---|---:|---|
-| Immediate comprehension |  |  |
-| Originality and art direction |  |  |
-| Typography and hierarchy |  |  |
-| Composition and whitespace |  |  |
-| Evidence semantics |  |  |
-| Interaction and motion |  |  |
-| Product completeness |  |  |
-| Responsive/accessibility |  |  |
-| Video readiness |  |  |
-| Restraint/credibility |  |  |
-| **Total** | **/100** |  |
+| Category                      | Score /10 | Evidence |
+| ----------------------------- | --------: | -------- |
+| Immediate comprehension       |           |          |
+| Originality and art direction |           |          |
+| Typography and hierarchy      |           |          |
+| Composition and whitespace    |           |          |
+| Evidence semantics            |           |          |
+| Interaction and motion        |           |          |
+| Product completeness          |           |          |
+| Responsive/accessibility      |           |          |
+| Video readiness               |           |          |
+| Restraint/credibility         |           |          |
+| **Total**                     |  **/100** |          |
 
 #### P0 fixes
 
@@ -76,4 +76,3 @@ Do not treat the reference score as a product score; no runnable interface exist
 #### Verdict
 
 - REJECT / CONDITIONAL PASS / PASS
-
