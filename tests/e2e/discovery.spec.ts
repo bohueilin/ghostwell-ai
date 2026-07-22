@@ -15,13 +15,13 @@ const PUBLIC_PATHS = [
   "/case/gw-disagreement",
 ] as const;
 
-const FAQ_QUESTIONS = [
-  "What is GhostWell AI?",
-  "What evidence does it reconcile?",
-  "Does GhostWell confirm a well or detect methane?",
-  "Can the AI authorize field work?",
-  "What is the difference between Recorded Demo and Live GPT-5.6?",
-  "Are the displayed cases and locations real operational sites?",
+const CASES = [
+  ["gw-strong-candidate", "Ledger Gap 07"],
+  ["gw-documented-duplicate", "Record Echo 12"],
+  ["gw-aerial-confounder", "Tank Shadow 04"],
+  ["gw-poor-modern-imagery", "Cloud Deck 09"],
+  ["gw-negative-control", "Control Parcel 02"],
+  ["gw-disagreement", "Split Signal 15"],
 ] as const;
 
 test("homepage exposes six visible answers and exactly one inert JSON-LD graph", async ({
@@ -31,48 +31,82 @@ test("homepage exposes six visible answers and exactly one inert JSON-LD graph",
 
   const faq = page.getByRole("region", { name: "Questions judges ask" });
   await expect(faq).toBeVisible();
-  for (const question of FAQ_QUESTIONS) {
-    await expect(faq.getByRole("heading", { name: question })).toBeVisible();
-  }
-
   const scripts = page.locator('script[type="application/ld+json"]');
   await expect(scripts).toHaveCount(1);
   const graph = JSON.parse((await scripts.textContent()) ?? "{}");
   expect(
     graph["@graph"].map((node: { "@type": string }) => node["@type"]),
   ).toEqual(["WebSite", "SoftwareApplication", "FAQPage"]);
-  expect(
-    graph["@graph"][2].mainEntity.map((entry: { name: string }) => entry.name),
-  ).toEqual(FAQ_QUESTIONS);
+  const schemaFaq = graph["@graph"][2].mainEntity.map(
+    (entry: { name: string; acceptedAnswer: { text: string } }) => ({
+      question: entry.name,
+      answer: entry.acceptedAnswer.text,
+    }),
+  );
+  const visibleFaq = await faq.locator("article").evaluateAll((articles) =>
+    articles.map((article) => ({
+      question: article.querySelector("h3")?.textContent?.trim() ?? "",
+      answer: article.querySelector("p")?.textContent?.trim() ?? "",
+    })),
+  );
+  expect(visibleFaq).toHaveLength(6);
+  expect(visibleFaq).toEqual(schemaFaq);
 });
 
-test("case query tokens never enter public metadata or signed-out output", async ({
+test("all worked cases keep clean/query metadata equivalent and query tokens private", async ({
   page,
 }) => {
-  await page.goto(
-    "/case/gw-strong-candidate?runId=run-secret&missionId=mission-secret",
-  );
+  const seenTitles = new Set<string>();
 
-  await expect(page).toHaveTitle(/Ledger Gap 07/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    "href",
-    "https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate",
-  );
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-    "content",
-    /^Synthetic, generalized demonstration\./,
-  );
-  const publicSurface = [
-    await page.title(),
-    await page.locator('meta[name="description"]').getAttribute("content"),
-    await page.locator('meta[property="og:title"]').getAttribute("content"),
-    await page.locator('meta[property="og:url"]').getAttribute("content"),
-    await page.locator('meta[name="twitter:title"]').getAttribute("content"),
-    await page.locator('link[rel="canonical"]').getAttribute("href"),
-    await page.locator("main").innerText(),
-  ].join("\n");
-  expect(publicSurface).not.toContain("run-secret");
-  expect(publicSurface).not.toContain("mission-secret");
+  for (const [caseId, caseTitle] of CASES) {
+    const cleanPath = `/case/${caseId}`;
+    const readTuple = async () => ({
+      title: await page.title(),
+      description: await page
+        .locator('meta[name="description"]')
+        .getAttribute("content"),
+      canonical: await page
+        .locator('link[rel="canonical"]')
+        .getAttribute("href"),
+      ogTitle: await page
+        .locator('meta[property="og:title"]')
+        .getAttribute("content"),
+      ogUrl: await page
+        .locator('meta[property="og:url"]')
+        .getAttribute("content"),
+      twitterTitle: await page
+        .locator('meta[name="twitter:title"]')
+        .getAttribute("content"),
+    });
+
+    await page.goto(cleanPath);
+    const cleanTuple = await readTuple();
+    await expect(page).toHaveTitle(`${caseTitle} — Worked Case · GhostWell AI`);
+    expect(cleanTuple.canonical).toBe(
+      `https://ghostwell-ai.bohueilin.chatgpt.site${cleanPath}`,
+    );
+    expect(cleanTuple.description).toMatch(
+      /^Synthetic, generalized demonstration\./,
+    );
+    seenTitles.add(cleanTuple.title);
+
+    await page.goto(
+      `${cleanPath}?runId=run-secret-${caseId}&missionId=mission-secret-${caseId}`,
+    );
+    const queryTuple = await readTuple();
+    expect(queryTuple).toEqual(cleanTuple);
+    const publicSurface = [
+      ...Object.values(queryTuple),
+      await page.locator("main").innerText(),
+    ].join("\n");
+    expect(publicSurface).not.toContain("run-secret");
+    expect(publicSurface).not.toContain("mission-secret");
+  }
+
+  expect(seenTitles.size).toBe(6);
+
+  const invalid = await page.goto("/case/not-a-public-case");
+  expect(invalid?.status()).toBe(404);
 });
 
 test("discovery endpoints publish only canonical public routes and safe summaries", async ({

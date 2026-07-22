@@ -67,6 +67,11 @@ describe("canonical discovery contract", () => {
     expect(resolveCanonicalOrigin("https://localhost:3000")).toBe(
       CANONICAL_ORIGIN,
     );
+    expect(resolveCanonicalOrigin("https://localhost.")).toBe(CANONICAL_ORIGIN);
+    expect(resolveCanonicalOrigin("https://[::1]")).toBe(CANONICAL_ORIGIN);
+    expect(resolveCanonicalOrigin("https://0.0.0.0")).toBe(CANONICAL_ORIGIN);
+    expect(resolveCanonicalOrigin("https://127.0.0.2")).toBe(CANONICAL_ORIGIN);
+    expect(resolveCanonicalOrigin("https://0177.0.0.1")).toBe(CANONICAL_ORIGIN);
     expect(resolveCanonicalOrigin("https://ghostwell.example/")).toBe(
       "https://ghostwell.example",
     );

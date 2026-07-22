@@ -123,17 +123,26 @@ test("homepage renders six visible FAQ answers and exactly one safe JSON-LD grap
   const response = await render("/");
   const html = await response.text();
 
-  for (const question of [
-    "What is GhostWell AI?",
-    "What evidence does it reconcile?",
-    "Does GhostWell confirm a well or detect methane?",
-    "Can the AI authorize field work?",
-    "What is the difference between Recorded Demo and Live GPT-5.6?",
-    "Are the displayed cases and locations real operational sites?",
-  ]) {
-    assert.match(html, new RegExp(question.replace(/[?.]/g, "\\$&")));
-  }
   assert.equal((html.match(/type="application\/ld\+json"/g) ?? []).length, 1);
+  const schemaText = html.match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+  )?.[1];
+  assert.ok(schemaText);
+  const schema = JSON.parse(schemaText);
+  const schemaFaq = schema["@graph"][2].mainEntity;
+  assert.equal(schemaFaq.length, 6);
+  for (const entry of schemaFaq) {
+    assert.match(
+      html,
+      new RegExp(entry.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    );
+    assert.match(
+      html,
+      new RegExp(
+        entry.acceptedAnswer.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+      ),
+    );
+  }
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
 });
 
@@ -196,6 +205,26 @@ const canonicalMetadataRoutes = [
     "/case/gw-strong-candidate?runId=run-secret&missionId=mission-secret",
     "Ledger Gap 07 — Worked Case · GhostWell AI",
   ],
+  [
+    "/case/gw-documented-duplicate?runId=run-secret&missionId=mission-secret",
+    "Record Echo 12 — Worked Case · GhostWell AI",
+  ],
+  [
+    "/case/gw-aerial-confounder?runId=run-secret&missionId=mission-secret",
+    "Tank Shadow 04 — Worked Case · GhostWell AI",
+  ],
+  [
+    "/case/gw-poor-modern-imagery?runId=run-secret&missionId=mission-secret",
+    "Cloud Deck 09 — Worked Case · GhostWell AI",
+  ],
+  [
+    "/case/gw-negative-control?runId=run-secret&missionId=mission-secret",
+    "Control Parcel 02 — Worked Case · GhostWell AI",
+  ],
+  [
+    "/case/gw-disagreement?runId=run-secret&missionId=mission-secret",
+    "Split Signal 15 — Worked Case · GhostWell AI",
+  ],
 ];
 
 test("renders unique HTTPS route metadata instead of generic layout metadata", async () => {
@@ -233,4 +262,34 @@ test("renders unique HTTPS route metadata instead of generic layout metadata", a
   }
 
   assert.equal(descriptions.size, canonicalMetadataRoutes.length);
+});
+
+test("all worked-case metadata is query-independent and invalid cases fail closed", async () => {
+  const casePaths = canonicalMetadataRoutes
+    .map(([pathname]) => pathname)
+    .filter((pathname) => pathname.startsWith("/case/"))
+    .map((pathname) => pathname.split("?")[0]);
+
+  for (const cleanPath of casePaths) {
+    const [cleanResponse, queryResponse] = await Promise.all([
+      render(cleanPath),
+      render(`${cleanPath}?runId=run-secret&missionId=mission-secret`),
+    ]);
+    assert.equal(cleanResponse.status, 200);
+    assert.equal(queryResponse.status, 200);
+    const cleanHtml = await cleanResponse.text();
+    const queryHtml = await queryResponse.text();
+    const metadataTuple = (html) => [
+      html.match(/<title>([^<]*)<\/title>/)?.[1] ?? null,
+      metaContent(html, "name", "description"),
+      canonicalHref(html),
+      metaContent(html, "property", "og:title"),
+      metaContent(html, "property", "og:url"),
+      metaContent(html, "name", "twitter:title"),
+    ];
+    assert.deepEqual(metadataTuple(queryHtml), metadataTuple(cleanHtml));
+  }
+
+  const invalidResponse = await render("/case/not-a-public-case");
+  assert.equal(invalidResponse.status, 404);
 });

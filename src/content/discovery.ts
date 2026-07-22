@@ -5,12 +5,41 @@ export const CANONICAL_FALLBACK_ORIGIN =
   "https://ghostwell-ai.bohueilin.chatgpt.site";
 
 function isLocalHostname(hostname: string): boolean {
-  const normalized = hostname.toLowerCase();
+  const normalized = hostname
+    .toLowerCase()
+    .replace(/\.$/, "")
+    .replace(/^\[|\]$/g, "");
+
+  const ipv4 = normalized.split(".").map(Number);
+  const isIpv4 =
+    ipv4.length === 4 &&
+    ipv4.every((part) => Number.isInteger(part) && part >= 0 && part <= 255);
+
+  if (isIpv4) {
+    const [first, second] = ipv4;
+    return (
+      first === 0 ||
+      first === 10 ||
+      first === 127 ||
+      (first === 169 && second === 254) ||
+      (first === 172 && second >= 16 && second <= 31) ||
+      (first === 192 && second === 168)
+    );
+  }
+
+  if (normalized === "localhost" || normalized.endsWith(".localhost")) {
+    return true;
+  }
+
+  const isIpv6 = normalized.includes(":");
   return (
-    normalized === "localhost" ||
-    normalized.endsWith(".localhost") ||
-    normalized === "127.0.0.1" ||
-    normalized === "::1"
+    isIpv6 &&
+    (normalized === "::" ||
+      normalized === "::1" ||
+      normalized.startsWith("fc") ||
+      normalized.startsWith("fd") ||
+      /^fe[89ab]/.test(normalized) ||
+      normalized.startsWith("::ffff:7f"))
   );
 }
 
