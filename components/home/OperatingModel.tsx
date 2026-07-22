@@ -1,24 +1,4 @@
-const OPERATING_STEPS = [
-  {
-    title: "Reconcile evidence",
-    description: "Align historical maps, aerial imagery, and public records.",
-  },
-  {
-    title: "Inspect and challenge",
-    description:
-      "Bounded specialists inspect independently; typed validation verifies evidence integrity, and the Skeptic must produce the strongest alternative.",
-  },
-  {
-    title: "Apply policy",
-    description:
-      "Deterministic rules expose inputs, thresholds, rationales, and disposition.",
-  },
-  {
-    title: "Authorize and prove",
-    description:
-      "A human records a separate scoped event; the trace preserves the sequence.",
-  },
-] as const;
+import { DISCOVERY } from "@/src/content/discovery";
 
 export function OperatingModel() {
   return (
@@ -33,10 +13,10 @@ export function OperatingModel() {
         </h2>
       </header>
       <ol className="operating-model__steps">
-        {OPERATING_STEPS.map((step, index) => (
-          <li key={step.title}>
+        {DISCOVERY.workflow.map((step, index) => (
+          <li key={step.name}>
             <span>{String(index + 1).padStart(2, "0")}</span>
-            <h3>{step.title}</h3>
+            <h3>{step.name}</h3>
             <p>{step.description}</p>
           </li>
         ))}

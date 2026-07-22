@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { PRODUCT_COPY } from "@/src/content/product-copy";
+import { DISCOVERY } from "@/src/content/discovery";
+
+const PRODUCT_COPY = DISCOVERY.productCopy;
 
 const HERO_ALT =
   "Conceptual illustration transitioning from a historical map into an aerial landscape with a highlighted evidence-review ring; it is not site evidence.";

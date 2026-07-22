@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseDossier } from "@/components/case/CaseDossier";
 import type { AuthorizedMissionView } from "@/components/case/types";
 import { CASES } from "@/components/investigation/presentation-models";
+import { createCaseMetadata } from "@/src/lib/metadata";
 import { readAuthorizedMission } from "../../../src/server/runs/mission-service";
 
 type CasePageProps = {
@@ -13,9 +14,16 @@ type CasePageProps = {
   }>;
 };
 
-export const metadata: Metadata = {
-  title: "Evidence dossier",
-};
+export async function generateMetadata({
+  params,
+}: Pick<CasePageProps, "params">): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    return createCaseMetadata(id);
+  } catch {
+    notFound();
+  }
+}
 
 export default async function CasePage({
   params,

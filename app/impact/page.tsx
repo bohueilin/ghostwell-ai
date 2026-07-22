@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SectionEyebrow } from "@/components/shared/SectionEyebrow";
+import { getDiscoveryRoute } from "@/src/content/discovery";
+import { createPageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Impact",
-  description:
-    "A credible path from fragmented infrastructure records to governed field verification and reusable evidence operations.",
-};
+export const metadata = createPageMetadata(getDiscoveryRoute("/impact"));
 
 export default function ImpactPage() {
   return (

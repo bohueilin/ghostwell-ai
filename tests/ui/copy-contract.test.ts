@@ -44,6 +44,7 @@ describe("GhostWell public copy contract", () => {
     expect(pageSource).toContain("<CinematicHero />");
     expect(pageSource).toContain("<OperatingModel />");
     expect(pageSource).toContain("<WorkedCasePreview />");
+    expect(pageSource).toContain("<DiscoveryFaq />");
     expect(homepage).toContain("AI EVIDENCE SYSTEM FOR ORPHAN-WELL REVIEW");
     expect(homepage).toContain("Find what the map forgot.");
     expect(homepage).toContain(
@@ -59,6 +60,27 @@ describe("GhostWell public copy contract", () => {
     );
     expect(homepage).toContain("Conceptual illustration — not site evidence.");
     expect(homepage).not.toContain("See a real case");
+  });
+
+  it("keeps all six canonical discovery answers visible on the homepage", async () => {
+    const discovery = await readOptional(
+      path.join(contentRoot, "discovery.ts"),
+    );
+    const faq = await readOptional(
+      path.join(componentsRoot, "discovery", "DiscoveryFaq.tsx"),
+    );
+
+    expect(faq).toContain("DISCOVERY.faq.map");
+    for (const question of [
+      "What is GhostWell AI?",
+      "What evidence does it reconcile?",
+      "Does GhostWell confirm a well or detect methane?",
+      "Can the AI authorize field work?",
+      "What is the difference between Recorded Demo and Live GPT-5.6?",
+      "Are the displayed cases and locations real operational sites?",
+    ]) {
+      expect(discovery).toContain(question);
+    }
   });
 
   it("makes the tour primary while preserving the full investigation surface", async () => {

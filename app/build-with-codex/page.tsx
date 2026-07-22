@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SectionEyebrow } from "@/components/shared/SectionEyebrow";
+import { getDiscoveryRoute } from "@/src/content/discovery";
+import { createPageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Built with Codex",
-  description:
-    "How GhostWell used isolated Codex worktrees, explicit ownership, integration gates, tests, and visual critique loops.",
-};
+export const metadata = createPageMetadata(
+  getDiscoveryRoute("/build-with-codex"),
+);
 
 const WORKTREES = [
   ["A", "Architecture", "Contracts · state · audit"],

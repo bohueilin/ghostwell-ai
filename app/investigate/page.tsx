@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import { InvestigationWorkspace } from "@/components/investigation/InvestigationWorkspace";
+import { getDiscoveryRoute } from "@/src/content/discovery";
+import { createPageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Investigation instrument",
-  description:
-    "Run the deterministic GhostWell Recorded Demo and inspect evidence, specialist boundaries, challenge, policy, authorization, and trace.",
-};
+export const metadata = createPageMetadata(getDiscoveryRoute("/investigate"));
 
 export default function InvestigatePage() {
   return <InvestigationWorkspace />;

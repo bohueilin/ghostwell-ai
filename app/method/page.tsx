@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { ModeBadge } from "@/components/shared/ModeBadge";
 import { SectionEyebrow } from "@/components/shared/SectionEyebrow";
+import { getDiscoveryRoute } from "@/src/content/discovery";
+import { createPageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Method",
-  description:
-    "How GhostWell separates evidence, interpretation, adversarial challenge, policy, human authorization, and trace.",
-};
+export const metadata = createPageMetadata(getDiscoveryRoute("/method"));
 
 const METHOD_STEPS = [
   ["01", "Source", "Attach provenance and disclose transformation history."],

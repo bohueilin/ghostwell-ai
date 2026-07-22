@@ -964,7 +964,8 @@ svg {
 }
 
 .operating-model,
-.worked-case-preview {
+.worked-case-preview,
+.discovery-faq {
   width: 100%;
   padding: clamp(76px, 9vw, 132px) var(--page-gutter);
 }
@@ -1148,6 +1149,77 @@ svg {
   color: var(--ink-on-paper);
 }
 
+.discovery-faq {
+  display: grid;
+  width: min(100%, var(--page-max));
+  margin: 0 auto;
+  background: var(--limestone-100);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(36px, 7vw, 108px);
+}
+
+.discovery-faq__heading > p:first-child {
+  margin: 0;
+  color: var(--verdigris-700);
+  font-family: var(--font-evidence), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.discovery-faq__heading h2 {
+  max-width: 8ch;
+  margin: 28px 0 20px;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(48px, 5.4vw, 82px);
+  font-weight: 430;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.discovery-faq__heading > p:last-child {
+  max-width: 40ch;
+  margin: 0;
+  color: #504c43;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.discovery-faq__list {
+  border-top: 2px solid var(--ink-on-paper);
+}
+
+.discovery-faq__list article {
+  display: grid;
+  min-width: 0;
+  padding: 22px 0 24px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 18px;
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.discovery-faq__list article > span {
+  color: var(--verdigris-700);
+  font-family: var(--font-evidence), monospace;
+  font-size: 11px;
+}
+
+.discovery-faq__list h3 {
+  margin: 0;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 480;
+  line-height: 1.1;
+}
+
+.discovery-faq__list p {
+  max-width: 68ch;
+  margin: 13px 0 0;
+  color: #504c43;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
 @media (max-width: 980px) {
   .worked-case-preview {
     grid-template-columns: 1fr 1fr;
@@ -1254,13 +1326,15 @@ svg {
   }
 
   .operating-model,
-  .worked-case-preview {
+  .worked-case-preview,
+  .discovery-faq {
     padding-top: 72px;
     padding-bottom: 72px;
   }
 
   .operating-model__heading,
-  .worked-case-preview {
+  .worked-case-preview,
+  .discovery-faq {
     grid-template-columns: 1fr;
   }
 
@@ -1290,6 +1364,16 @@ svg {
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
+  }
+
+  .discovery-faq__heading h2 {
+    max-width: 10ch;
+    font-size: 48px;
+  }
+
+  .discovery-faq__list article {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
   }
 }
 

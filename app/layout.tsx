@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { DISCOVERY } from "@/src/content/discovery";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,49 +18,16 @@ const newsreader = Newsreader({
   subsets: ["latin"],
 });
 
-function resolveMetadataBase() {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configuredUrl) {
-    try {
-      return new URL(configuredUrl);
-    } catch {
-      // Invalid deployment configuration falls back to the local preview URL.
-    }
-  }
-  return new URL("http://localhost:3000");
-}
-
 export const metadata: Metadata = {
-  metadataBase: resolveMetadataBase(),
+  metadataBase: new URL(DISCOVERY.canonicalOrigin),
   title: {
-    default: "GhostWell AI — Find what the map forgot.",
-    template: "%s · GhostWell AI",
+    default: DISCOVERY.productName,
+    template: `%s · ${DISCOVERY.productName}`,
   },
-  description:
-    "An evidence operating system for America's forgotten infrastructure—independent inspection, adversarial challenge, deterministic policy, human authorization, and full trace.",
+  description: DISCOVERY.summary,
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
-  },
-  openGraph: {
-    title: "GhostWell AI — Find what the map forgot.",
-    description:
-      "Historical maps, current aerial imagery, and public records—challenged before any field action.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "GhostWell cross-era Evidence Lens",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "GhostWell AI — Find what the map forgot.",
-    description:
-      "Historical maps, current aerial imagery, and public records—challenged before any field action.",
-    images: ["/og-image.png"],
   },
 };
 

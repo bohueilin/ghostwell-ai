@@ -22,6 +22,26 @@ async function render(pathname = "/") {
   );
 }
 
+function tagAttribute(tag, name) {
+  return tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? null;
+}
+
+function metaContent(html, selectorName, selectorValue) {
+  const tags = html.match(/<meta\b[^>]*>/g) ?? [];
+  const tag = tags.find(
+    (candidate) => tagAttribute(candidate, selectorName) === selectorValue,
+  );
+  return tag ? tagAttribute(tag, "content") : null;
+}
+
+function canonicalHref(html) {
+  const tags = html.match(/<link\b[^>]*>/g) ?? [];
+  const tag = tags.find(
+    (candidate) => tagAttribute(candidate, "rel") === "canonical",
+  );
+  return tag ? tagAttribute(tag, "href") : null;
+}
+
 test("server-renders the complete first-viewport trust contract", async () => {
   const response = await render();
   assert.equal(response.status, 200);
@@ -97,4 +117,120 @@ test("presentation output exposes the deliberate tour and deterministic controls
   assert.match(html, />F</);
   assert.match(html, />D</);
   assert.match(html, /Recorded Demo/);
+});
+
+test("homepage renders six visible FAQ answers and exactly one safe JSON-LD graph", async () => {
+  const response = await render("/");
+  const html = await response.text();
+
+  for (const question of [
+    "What is GhostWell AI?",
+    "What evidence does it reconcile?",
+    "Does GhostWell confirm a well or detect methane?",
+    "Can the AI authorize field work?",
+    "What is the difference between Recorded Demo and Live GPT-5.6?",
+    "Are the displayed cases and locations real operational sites?",
+  ]) {
+    assert.match(html, new RegExp(question.replace(/[?.]/g, "\\$&")));
+  }
+  assert.equal((html.match(/type="application\/ld\+json"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
+});
+
+test("renders canonical case metadata without query-token leakage", async () => {
+  const response = await render(
+    "/case/gw-strong-candidate?runId=run-secret&missionId=mission-secret",
+  );
+  const html = await response.text();
+
+  assert.match(html, /<title>Ledger Gap 07/);
+  assert.match(
+    html,
+    /<meta name="description" content="Synthetic, generalized demonstration\./,
+  );
+  assert.match(
+    html,
+    /<link rel="canonical" href="https:\/\/ghostwell-ai\.bohueilin\.chatgpt\.site\/case\/gw-strong-candidate"/,
+  );
+  const publicSurface = [
+    html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "",
+    metaContent(html, "name", "description") ?? "",
+    metaContent(html, "property", "og:title") ?? "",
+    metaContent(html, "property", "og:description") ?? "",
+    metaContent(html, "property", "og:url") ?? "",
+    metaContent(html, "name", "twitter:title") ?? "",
+    metaContent(html, "name", "twitter:description") ?? "",
+    canonicalHref(html) ?? "",
+    html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "",
+  ].join("\n");
+  assert.doesNotMatch(publicSurface, /run-secret|mission-secret/);
+});
+
+for (const [pathname, contentType, marker] of [
+  ["/robots.txt", /^text\/plain/i, /Disallow: \/api\//],
+  ["/sitemap.xml", /^application\/xml/i, /<urlset/],
+  ["/llms.txt", /^text\/plain/i, /Recorded Demo/],
+  ["/ai-summary.json", /^application\/json/i, /ghostwell-ai-summary-v1/],
+]) {
+  test(`server-renders discovery endpoint ${pathname}`, async () => {
+    const response = await render(pathname);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type") ?? "", contentType);
+    const output = await response.text();
+    assert.match(output, marker);
+    assert.doesNotMatch(
+      output,
+      /localhost|runId|missionId|aggregateRating|offers|awards|customers|field results/i,
+    );
+  });
+}
+
+const canonicalMetadataRoutes = [
+  ["/", "GhostWell AI — Find what the map forgot."],
+  ["/investigate", "Run the Recorded Demo · GhostWell AI"],
+  ["/method", "Method and Trust Architecture · GhostWell AI"],
+  ["/impact", "Governed Infrastructure Review · GhostWell AI"],
+  ["/build-with-codex", "Built with Codex and GPT-5.6 · GhostWell AI"],
+  ["/present", "90-Second Product Tour · GhostWell AI"],
+  [
+    "/case/gw-strong-candidate?runId=run-secret&missionId=mission-secret",
+    "Ledger Gap 07 — Worked Case · GhostWell AI",
+  ],
+];
+
+test("renders unique HTTPS route metadata instead of generic layout metadata", async () => {
+  const descriptions = new Set();
+
+  for (const [pathname, expectedTitle] of canonicalMetadataRoutes) {
+    const response = await render(pathname);
+    const html = await response.text();
+    const cleanPath = pathname.split("?")[0];
+    const expectedCanonical = `https://ghostwell-ai.bohueilin.chatgpt.site${cleanPath === "/" ? "/" : cleanPath}`;
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? null;
+    const description = metaContent(html, "name", "description");
+
+    assert.equal(title, expectedTitle);
+    assert.equal(canonicalHref(html), expectedCanonical);
+    assert.equal(metaContent(html, "property", "og:title"), expectedTitle);
+    assert.equal(metaContent(html, "property", "og:url"), expectedCanonical);
+    assert.equal(metaContent(html, "name", "twitter:title"), expectedTitle);
+    assert.equal(
+      metaContent(html, "name", "twitter:image"),
+      "https://ghostwell-ai.bohueilin.chatgpt.site/visuals/open-graph-v3.png",
+    );
+    assert.ok(description);
+    descriptions.add(description);
+    const metadataSurface = [
+      title ?? "",
+      description ?? "",
+      canonicalHref(html) ?? "",
+      metaContent(html, "property", "og:title") ?? "",
+      metaContent(html, "property", "og:url") ?? "",
+      metaContent(html, "name", "twitter:title") ?? "",
+      metaContent(html, "name", "twitter:image") ?? "",
+    ].join("\n");
+    assert.doesNotMatch(metadataSurface, /run-secret|mission-secret|localhost/);
+  }
+
+  assert.equal(descriptions.size, canonicalMetadataRoutes.length);
 });
