@@ -22,7 +22,7 @@ The verified V1 MP4 remains the release video. The V2 script package does not au
 ## Fast path — no credentials (under three minutes)
 
 1. Open https://ghostwell-ai.bohueilin.chatgpt.site in a clean browser window.
-2. Select **Run an evidence investigation**.
+2. Open `/investigate` directly, or select **Product** in the site navigation.
 3. Keep **Recorded Demo** selected and use the default selected case.
 4. Select **Run recorded investigation**.
 5. Watch the independent Map, Aerial, and deterministic Registry stages.

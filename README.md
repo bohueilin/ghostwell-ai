@@ -4,7 +4,7 @@
 
 GhostWell is an evidence-first multimodal investigation workspace for authorized U.S. orphan-well programs. It helps a program reviewer reconcile historical maps, modern aerial imagery, and public well records; challenge the candidate with a Skeptic; apply a deterministic evidence gate; and preserve a review-ready trace before anyone plans field verification.
 
-> Model proposes. Specialists inspect. A skeptic challenges. Policy gates. A human authorizes. The trace proves.
+> Model proposes. Specialists verify. Policy decides. Humans authorize. Trace proves.
 
 GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`. In production use, a field brief must remain blocked until an authenticated, authorized reviewer approves that case and run; the credential-free Recorded Demo uses a clearly identified server-authored demonstration approval event to exercise this boundary without pretending to authenticate a real program reviewer.
 
@@ -101,7 +101,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), select **Run an evidence investigation**, keep **Recorded Demo** selected, and run a case. No API key is needed.
+Open [http://localhost:3000/investigate](http://localhost:3000/investigate) directly, or select **Product** in the site navigation. Keep **Recorded Demo** selected and run a case. No API key is needed.
 
 ### Live GPT-5.6
 
@@ -126,7 +126,7 @@ npm run test:e2e
 npm run build
 ```
 
-The release also requires a signed-out deployed smoke test, a no-secret check, responsive/presentation screenshots, provenance validation, and three independent rendered-visual critique rounds. The visual gate is at least 88/100 with no category below 8/10 and no P0 defect.
+The release also requires a signed-out deployed smoke test, a no-secret check, responsive/presentation screenshots, provenance validation, and an independent exact-candidate review. The current visual gate requires at least **92/100**, every category at least 8/10, zero P0 defects, and no regression from the verified rollback baseline.
 
 The exact Version 3 candidate passed the judge-first gate **19/19**, backed by 21 unique hashed artifacts and 14 rerun commands. Its independent Round 5 visual review inspected 29 captures, scored **92/100**, found no P0 issue, and found no regression from the verified rollback baseline. See the [durable Version 3 release report](docs/release-evidence/judge-first-ddd47d/release-report.md).
 
@@ -177,7 +177,7 @@ Codex served as the integration supervisor and a seven-workstream engineering te
 | D — Data          | Six-case pack, provenance validation, public-safe registry geometry           |
 | E — Safety / QA   | Adversarial evaluation, authorization, redaction, integration tests           |
 | F — Release       | Judge guide, Devpost copy, video script, release record                       |
-| G — Visual critic | Three independent rendered-screenshot reviews and exact design tickets        |
+| G — Visual critic | Five documented review rounds, including the exact-candidate Round 5 review   |
 
 Codex accelerated the work where parallelism and verification mattered most: translating a dense product package into typed contracts; building independent UI/data/runtime tracks; catching policy drift against the authoritative PRD; generating deterministic test matrices; inspecting responsive renders; and maintaining dated, reviewable evidence. It did not replace product judgment: key decisions—separate model authority from permission, prioritize a credential-free replay, generalize locations, use a Skeptic before policy, and make the trace visible—were explicit product choices recorded in [DECISIONS.md](DECISIONS.md).
 
