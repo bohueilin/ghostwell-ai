@@ -15,6 +15,23 @@ type Evidence = {
   timestamp: string;
   type: string;
   detail: string;
+  reviewerId?: string;
+  score?: number;
+  categoryScores?: Record<string, number>;
+  p0Count?: number;
+};
+
+const VALID_VISUAL_CATEGORY_SCORES = {
+  immediateComprehension: 10,
+  originalityArtDirection: 9,
+  typographyHierarchy: 9,
+  compositionWhitespace: 9,
+  evidenceSemantics: 10,
+  interactionMotion: 9,
+  productCompleteness: 9,
+  responsiveAccessibility: 9,
+  videoReadiness: 10,
+  restraintCredibility: 10,
 };
 
 type ReleaseCheck = {
@@ -35,19 +52,150 @@ function evidence(overrides: Partial<Evidence> = {}): Evidence {
   };
 }
 
+function validEvidenceForCheck(id: string): Evidence[] {
+  const evidenceByCheck: Record<string, Evidence[]> = {
+    "hero-conceptual-label": [
+      evidence({
+        type: "screenshot",
+        detail:
+          'Screenshot artifact screenshots/judge-first/home-desktop.png shows the homepage hero label "Conceptual illustration."',
+      }),
+    ],
+    "first-viewport-comprehension": [
+      evidence({
+        type: "independent-review",
+        detail:
+          "Five-second review artifact docs/visual-reviews/candidate/comprehension.md identifies the problem, product, and trust boundary.",
+      }),
+    ],
+    "truthful-worked-case-cta": [
+      evidence({
+        type: "browser-smoke",
+        detail:
+          'Browser smoke on the homepage verified "View a worked case" and "Synthetic, generalized demonstration".',
+      }),
+    ],
+    "responsive-hero-crop": [
+      evidence({
+        type: "screenshot",
+        detail:
+          "Screenshot artifacts screenshots/judge-first/home-desktop.png and screenshots/judge-first/home-mobile.png preserve the evidence ring in desktop and mobile crops.",
+      }),
+    ],
+    "coordinate-safety": [
+      evidence({
+        detail:
+          "npm test -- tests/data/cases.test.ts passed; output confirms no public coordinates.",
+      }),
+    ],
+    "authorization-mission-integrity": [
+      evidence({
+        detail:
+          "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts passed; authorization remains separate and mission details remain server-gated.",
+      }),
+    ],
+    "recorded-live-clarity": [
+      evidence({
+        type: "browser-smoke",
+        detail:
+          "Signed-out browser smoke found Recorded Demo and Live labels unambiguous on /present and /case/gw-strong-candidate.",
+      }),
+    ],
+    "format-lint-type": [
+      evidence({
+        detail:
+          "npm run format:check passed; npm run lint passed; npm run typecheck passed.",
+      }),
+    ],
+    "unit-integration": [
+      evidence({ detail: "npm test passed: 35 files / 243 tests." }),
+    ],
+    "browser-e2e": [
+      evidence({ detail: "npm run test:e2e passed: 62 browser tests." }),
+    ],
+    "rendered-routes": [
+      evidence({ detail: "npm run test:rendered passed: 16 rendered routes." }),
+    ],
+    "production-build": [
+      evidence({ detail: "npm run build passed for the exact candidate." }),
+    ],
+    "accessibility-reflow": [
+      evidence({
+        detail:
+          "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts passed accessibility and reflow checks.",
+      }),
+      evidence({
+        type: "screenshot",
+        detail:
+          "Screenshot artifact screenshots/judge-first/home-195px.png shows 195 CSS px reflow with no horizontal overflow.",
+      }),
+    ],
+    "claims-provenance": [
+      evidence({
+        detail:
+          "npm test -- tests/guardrails/public-copy.test.ts passed the prohibited claims and provenance checks.",
+      }),
+    ],
+    "metadata-discovery": [
+      evidence({
+        detail:
+          "npm test -- tests/discovery/metadata.test.ts passed metadata, JSON-LD, sitemap, robots, llms.txt, and AI summary checks.",
+      }),
+    ],
+    "secret-scan": [
+      evidence({
+        detail:
+          "Repository secret scan command completed against tracked files and history with 0 findings.",
+      }),
+    ],
+    "candidate-signed-out-smoke": [
+      evidence({
+        type: "browser-smoke",
+        detail:
+          "Signed-out browser smoke passed at https://candidate.example for homepage, /present, /case/gw-strong-candidate, and /health; authorization and mission boundaries remained gated.",
+      }),
+    ],
+    "independent-visual-review": [
+      evidence({
+        type: "independent-review",
+        detail:
+          "Same-SHA candidate review artifact docs/visual-reviews/candidate/review.md reports no baseline regression.",
+        reviewerId: "independent-reviewer-a",
+        score: 94,
+        categoryScores: VALID_VISUAL_CATEGORY_SCORES,
+        p0Count: 0,
+      }),
+    ],
+    "video-replacement": [
+      evidence({
+        type: "media-attestation",
+        detail:
+          "Verified submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6.",
+      }),
+      evidence({
+        type: "command",
+        detail:
+          "Candidate-bound command `test ! -e submission/GhostWell-AI-Demo-v2.mp4` exited 0 and proved the V2 MP4 is absent.",
+      }),
+      evidence({
+        type: "decision-record",
+        detail:
+          "Decision V1_RETAINED_NATURAL_VOICE_UNAVAILABLE: eligible natural human narration is unavailable.",
+      }),
+    ],
+  };
+
+  const validEvidence = evidenceByCheck[id];
+  if (!validEvidence)
+    throw new Error(`Missing valid evidence fixture for ${id}.`);
+  return validEvidence;
+}
+
 function allPassChecks(checkIds: readonly string[]): ReleaseCheck[] {
   return checkIds.map((id) => ({
     id,
     status: "PASS",
-    evidence: [
-      evidence({
-        type: id === "video-replacement" ? "media-attestation" : "command",
-        detail:
-          id === "video-replacement"
-            ? "Retained submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6."
-            : `Verified ${id}.`,
-      }),
-    ],
+    evidence: validEvidenceForCheck(id),
     ...(id === "video-replacement"
       ? { decisionToken: "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE" }
       : {}),
@@ -91,6 +239,9 @@ describe("judge-first exact-candidate release gate", () => {
     ]);
     expect(gate.EVIDENCE_FRESHNESS_WINDOW_MS).toBe(24 * 60 * 60 * 1000);
     expect(gate.EVIDENCE_FUTURE_TOLERANCE_MS).toBe(5 * 60 * 1000);
+    expect(Object.keys(gate.JUDGE_FIRST_EVIDENCE_REQUIREMENTS)).toEqual(
+      gate.EXPECTED_JUDGE_FIRST_CHECK_IDS,
+    );
   });
 
   it("emits deterministic exact-SHA JSON and Markdown for a complete PASS", async () => {
@@ -116,7 +267,21 @@ describe("judge-first exact-candidate release gate", () => {
     expect(markdown).toContain(CANDIDATE_SHA);
     expect(markdown).toContain(FALLBACK_SHA);
     expect(markdown).toContain("V1_RETAINED_NATURAL_VOICE_UNAVAILABLE");
+    expect(markdown).toContain("reviewer=independent-reviewer-a");
+    expect(markdown).toContain("score=94/100");
+    expect(markdown).toContain("minimum-category=9/10");
+    expect(markdown).toContain("P0=0");
     expect(markdown).not.toContain("undefined");
+    expect(
+      report.checks.find(
+        ({ id }: { id: string }) => id === "independent-visual-review",
+      )?.evidence[0],
+    ).toMatchObject({
+      reviewerId: "independent-reviewer-a",
+      score: 94,
+      categoryScores: VALID_VISUAL_CATEGORY_SCORES,
+      p0Count: 0,
+    });
   });
 
   it("rejects missing, unknown, and duplicate check IDs", async () => {
@@ -235,6 +400,205 @@ describe("judge-first exact-candidate release gate", () => {
       }),
     ).toThrow(/video decision token/);
   });
+
+  it("rejects generic npm-test evidence for every unrelated PASS check", async () => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const unrelatedCheckIds = gate.EXPECTED_JUDGE_FIRST_CHECK_IDS.filter(
+      (checkId: string) => checkId !== "unit-integration",
+    );
+    const wronglyAccepted = unrelatedCheckIds.filter((checkId: string) => {
+      const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+      const check = releaseInput.checks.find(({ id }) => id === checkId);
+      if (!check) throw new Error(`Missing ${checkId} fixture.`);
+      check.evidence = [
+        evidence({ detail: "npm test passed: all tests passed." }),
+      ];
+      try {
+        gate.buildJudgeFirstReleaseReport(releaseInput, {
+          headSha: CANDIDATE_SHA,
+          now: NOW,
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    });
+
+    expect(wronglyAccepted).toEqual([]);
+  });
+
+  it("rejects tracked-template placeholder evidence for PASS", async () => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+    const hero = releaseInput.checks.find(
+      ({ id }) => id === "hero-conceptual-label",
+    );
+    if (!hero) throw new Error("Missing hero fixture.");
+    hero.evidence[0].detail =
+      "PENDING: Conceptual illustration screenshot artifact home.png.";
+
+    expect(() =>
+      gate.buildJudgeFirstReleaseReport(releaseInput, {
+        headSha: CANDIDATE_SHA,
+        now: NOW,
+      }),
+    ).toThrow(/placeholder evidence/i);
+  });
+
+  it("requires command plus screenshot or review evidence for accessibility reflow", async () => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const commandOnly = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+    const accessibility = commandOnly.checks.find(
+      ({ id }) => id === "accessibility-reflow",
+    );
+    if (!accessibility) throw new Error("Missing accessibility fixture.");
+    accessibility.evidence = accessibility.evidence.filter(
+      ({ type }) => type === "command",
+    );
+
+    expect(() =>
+      gate.buildJudgeFirstReleaseReport(commandOnly, {
+        headSha: CANDIDATE_SHA,
+        now: NOW,
+      }),
+    ).toThrow(/accessibility-reflow.*screenshot or independent-review/i);
+  });
+
+  it.each([
+    ["reviewer identity", { reviewerId: undefined }],
+    ["92/100 score", { score: 91 }],
+    ["category total", { score: 95 }],
+    [
+      "category floor",
+      {
+        categoryScores: {
+          ...VALID_VISUAL_CATEGORY_SCORES,
+          responsiveAccessibility: 7,
+        },
+      },
+    ],
+    [
+      "complete category set",
+      {
+        categoryScores: {
+          immediateComprehension: 10,
+          originalityArtDirection: 9,
+          typographyHierarchy: 9,
+          compositionWhitespace: 9,
+          evidenceSemantics: 10,
+          interactionMotion: 9,
+          productCompleteness: 9,
+          responsiveAccessibility: 9,
+          videoReadiness: 10,
+        },
+      },
+    ],
+    ["P0-free result", { p0Count: 1 }],
+  ])("requires independent visual review %s", async (_name, override) => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+    const visualReview = releaseInput.checks.find(
+      ({ id }) => id === "independent-visual-review",
+    );
+    if (!visualReview) throw new Error("Missing visual-review fixture.");
+    visualReview.evidence[0] = {
+      ...visualReview.evidence[0],
+      ...override,
+    };
+
+    expect(() =>
+      gate.buildJudgeFirstReleaseReport(releaseInput, {
+        headSha: CANDIDATE_SHA,
+        now: NOW,
+      }),
+    ).toThrow(/independent-visual-review/i);
+  });
+
+  it("binds visual-review identity and scores to the same review artifact", async () => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+    const visualReview = releaseInput.checks.find(
+      ({ id }) => id === "independent-visual-review",
+    );
+    if (!visualReview) throw new Error("Missing visual-review fixture.");
+    visualReview.evidence = [
+      evidence({
+        type: "independent-review",
+        detail: "Detached reviewer score record without an artifact binding.",
+        reviewerId: "independent-reviewer-a",
+        score: 94,
+        categoryScores: VALID_VISUAL_CATEGORY_SCORES,
+        p0Count: 0,
+      }),
+      evidence({
+        type: "independent-review",
+        detail:
+          "Same-SHA candidate review artifact docs/visual-reviews/candidate/review.md reports no baseline regression but has no reviewer or score fields.",
+      }),
+    ];
+
+    expect(() =>
+      gate.buildJudgeFirstReleaseReport(releaseInput, {
+        headSha: CANDIDATE_SHA,
+        now: NOW,
+      }),
+    ).toThrow(/independent-visual-review/i);
+  });
+
+  it.each([
+    ["verified V1 media attestation", "media-attestation"],
+    ["candidate-bound V2-absence command", "command"],
+    ["natural-narration decision record", "decision-record"],
+  ])("requires V1 retention %s", async (_name, omittedType) => {
+    const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");
+    const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+    const video = releaseInput.checks.find(
+      ({ id }) => id === "video-replacement",
+    );
+    if (!video) throw new Error("Missing video fixture.");
+    video.evidence = video.evidence.filter(({ type }) => type !== omittedType);
+
+    expect(() =>
+      gate.buildJudgeFirstReleaseReport(releaseInput, {
+        headSha: CANDIDATE_SHA,
+        now: NOW,
+      }),
+    ).toThrow(/V1 retention/i);
+  });
+
+  it.each([
+    [
+      "candidate-bound absence proof",
+      "command",
+      "Candidate-bound command checked the candidate and exited 0.",
+    ],
+    [
+      "natural-narration rationale",
+      "decision-record",
+      "Decision V1_RETAINED_NATURAL_VOICE_UNAVAILABLE was selected.",
+    ],
+  ])(
+    "rejects incomplete V1 retention %s detail",
+    async (_name, type, detail) => {
+      const gate =
+        await import("../../scripts/qa/judge-first-release-gate.mjs");
+      const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+      const video = releaseInput.checks.find(
+        ({ id }) => id === "video-replacement",
+      );
+      if (!video) throw new Error("Missing video fixture.");
+      const evidenceItem = video.evidence.find((item) => item.type === type);
+      if (!evidenceItem) throw new Error(`Missing ${type} fixture.`);
+      evidenceItem.detail = detail;
+
+      expect(() =>
+        gate.buildJudgeFirstReleaseReport(releaseInput, {
+          headSha: CANDIDATE_SHA,
+          now: NOW,
+        }),
+      ).toThrow(/V1 retention/i);
+    },
+  );
 
   it("rejects incomplete V2 superiority claims but accepts complete explicit proof", async () => {
     const gate = await import("../../scripts/qa/judge-first-release-gate.mjs");

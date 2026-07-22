@@ -156,8 +156,14 @@
         {
           "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
           "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: record the exact npm run test:e2e accessibility and reflow command plus passing result."
+        },
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
           "type": "screenshot",
-          "detail": "PENDING: bind accessibility and 195 CSS px reflow evidence to the exact candidate."
+          "detail": "PENDING: identify the screenshot or independent-review artifact proving 195 CSS px reflow with no horizontal overflow."
         }
       ]
     },
@@ -217,7 +223,22 @@
           "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
           "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
           "type": "independent-review",
-          "detail": "PENDING: bind a fresh independent visual score of at least 92/100 to the exact candidate."
+          "detail": "PENDING: identify the same-SHA candidate review artifact and prove no baseline regression.",
+          "reviewerId": "REPLACE_WITH_INDEPENDENT_REVIEWER_IDENTITY",
+          "score": 0,
+          "categoryScores": {
+            "immediateComprehension": 0,
+            "originalityArtDirection": 0,
+            "typographyHierarchy": 0,
+            "compositionWhitespace": 0,
+            "evidenceSemantics": 0,
+            "interactionMotion": 0,
+            "productCompleteness": 0,
+            "responsiveAccessibility": 0,
+            "videoReadiness": 0,
+            "restraintCredibility": 0
+          },
+          "p0Count": 1
         }
       ]
     },
@@ -231,6 +252,18 @@
           "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
           "type": "media-attestation",
           "detail": "PENDING: verify retained submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6."
+        },
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run candidate-bound command `test ! -e submission/GhostWell-AI-Demo-v2.mp4`, record exit 0, and prove the V2 MP4 is absent."
+        },
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "decision-record",
+          "detail": "PENDING: decision V1_RETAINED_NATURAL_VOICE_UNAVAILABLE because eligible natural human narration is unavailable."
         }
       ]
     }

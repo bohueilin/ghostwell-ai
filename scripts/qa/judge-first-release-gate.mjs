@@ -49,6 +49,216 @@ export const ALLOWED_EVIDENCE_TYPES = Object.freeze([
   "media-attestation",
   "screenshot",
 ]);
+export const VISUAL_REVIEW_CATEGORY_IDS = Object.freeze([
+  "immediateComprehension",
+  "originalityArtDirection",
+  "typographyHierarchy",
+  "compositionWhitespace",
+  "evidenceSemantics",
+  "interactionMotion",
+  "productCompleteness",
+  "responsiveAccessibility",
+  "videoReadiness",
+  "restraintCredibility",
+]);
+
+function evidenceRequirement(label, types, detailAllOf, detailAnyOf = []) {
+  return Object.freeze({
+    label,
+    types: Object.freeze(types),
+    detailAllOf: Object.freeze(detailAllOf),
+    detailAnyOf: Object.freeze(
+      detailAnyOf.map((alternatives) => Object.freeze(alternatives)),
+    ),
+  });
+}
+
+export const JUDGE_FIRST_EVIDENCE_REQUIREMENTS = Object.freeze({
+  "hero-conceptual-label": Object.freeze([
+    evidenceRequirement(
+      "hero screenshot",
+      ["screenshot"],
+      ["conceptual illustration"],
+      [[".png", ".webp", ".avif"]],
+    ),
+  ]),
+  "first-viewport-comprehension": Object.freeze([
+    evidenceRequirement(
+      "five-second independent-review",
+      ["independent-review"],
+      ["problem", "product", "trust", "review artifact"],
+      [["five-second", "5-second", "five second", "5 second"]],
+    ),
+  ]),
+  "truthful-worked-case-cta": Object.freeze([
+    evidenceRequirement(
+      "browser-smoke",
+      ["browser-smoke"],
+      ["view a worked case", "synthetic, generalized demonstration"],
+    ),
+  ]),
+  "responsive-hero-crop": Object.freeze([
+    evidenceRequirement(
+      "responsive crop screenshot",
+      ["screenshot"],
+      ["desktop", "mobile", "evidence ring"],
+      [[".png", ".webp", ".avif"]],
+    ),
+  ]),
+  "coordinate-safety": Object.freeze([
+    evidenceRequirement(
+      "coordinate-safety command",
+      ["command"],
+      [
+        "npm test --",
+        "tests/data/cases.test.ts",
+        "no public coordinates",
+        "passed",
+      ],
+    ),
+  ]),
+  "authorization-mission-integrity": Object.freeze([
+    evidenceRequirement(
+      "authorization and mission command",
+      ["command"],
+      [
+        "npm run test:e2e",
+        "tests/e2e/presentation-layout.spec.ts",
+        "authorization",
+        "mission",
+        "passed",
+      ],
+    ),
+  ]),
+  "recorded-live-clarity": Object.freeze([
+    evidenceRequirement(
+      "Recorded Demo and Live browser-smoke",
+      ["browser-smoke"],
+      ["recorded demo", "live", "unambiguous"],
+    ),
+  ]),
+  "format-lint-type": Object.freeze([
+    evidenceRequirement(
+      "format command",
+      ["command"],
+      ["npm run format:check", "passed"],
+    ),
+    evidenceRequirement(
+      "lint command",
+      ["command"],
+      ["npm run lint", "passed"],
+    ),
+    evidenceRequirement(
+      "typecheck command",
+      ["command"],
+      ["npm run typecheck", "passed"],
+    ),
+  ]),
+  "unit-integration": Object.freeze([
+    evidenceRequirement(
+      "unit/integration command",
+      ["command"],
+      ["npm test", "passed"],
+    ),
+  ]),
+  "browser-e2e": Object.freeze([
+    evidenceRequirement(
+      "browser E2E command",
+      ["command"],
+      ["npm run test:e2e", "passed"],
+    ),
+  ]),
+  "rendered-routes": Object.freeze([
+    evidenceRequirement(
+      "rendered-route command",
+      ["command"],
+      ["npm run test:rendered", "passed"],
+    ),
+  ]),
+  "production-build": Object.freeze([
+    evidenceRequirement(
+      "production-build command",
+      ["command"],
+      ["npm run build", "passed"],
+    ),
+  ]),
+  "accessibility-reflow": Object.freeze([
+    evidenceRequirement(
+      "accessibility/reflow command",
+      ["command"],
+      ["npm run test:e2e", "accessibility", "reflow", "passed"],
+    ),
+    evidenceRequirement(
+      "screenshot or independent-review",
+      ["screenshot", "independent-review"],
+      ["195 css px", "reflow", "no horizontal overflow"],
+    ),
+  ]),
+  "claims-provenance": Object.freeze([
+    evidenceRequirement(
+      "claims/provenance command",
+      ["command"],
+      [
+        "npm test --",
+        "tests/guardrails/public-copy.test.ts",
+        "prohibited claims",
+        "provenance",
+        "passed",
+      ],
+    ),
+  ]),
+  "metadata-discovery": Object.freeze([
+    evidenceRequirement(
+      "metadata/discovery command",
+      ["command"],
+      [
+        "npm test --",
+        "tests/discovery/metadata.test.ts",
+        "metadata",
+        "json-ld",
+        "sitemap",
+        "robots",
+        "llms.txt",
+        "ai summary",
+        "passed",
+      ],
+    ),
+  ]),
+  "secret-scan": Object.freeze([
+    evidenceRequirement(
+      "secret-scan command",
+      ["command"],
+      ["secret scan", "tracked files", "0 findings"],
+    ),
+  ]),
+  "candidate-signed-out-smoke": Object.freeze([
+    evidenceRequirement(
+      "signed-out browser-smoke",
+      ["browser-smoke"],
+      [
+        "signed-out",
+        "https://",
+        "homepage",
+        "/present",
+        "/case/",
+        "/health",
+        "authorization",
+        "mission",
+        "passed",
+      ],
+    ),
+  ]),
+  "independent-visual-review": Object.freeze([
+    evidenceRequirement(
+      "independent-review",
+      ["independent-review"],
+      ["same-sha candidate", "review artifact", "no baseline regression"],
+    ),
+  ]),
+  // The video gate has decision-specific evidence contracts below: V1 retention
+  // and V2 replacement intentionally require different evidence sets.
+  "video-replacement": Object.freeze([]),
+});
 
 const SHA_PATTERN = /^[0-9a-f]{40}$/;
 const SHA256_PATTERN = /^[0-9a-f]{64}$/;
@@ -117,13 +327,137 @@ function normalizeEvidence(checkId, evidenceItems, candidateSha, nowEpoch) {
     if (!nonEmptyString(item.detail)) {
       throw new Error(`${label} must contain artifact or command detail.`);
     }
-    return {
+    const normalized = {
       candidateSha: item.candidateSha,
       timestamp: item.timestamp,
       type: item.type,
       detail: item.detail.trim(),
     };
+    for (const field of ["reviewerId", "score", "categoryScores", "p0Count"]) {
+      if (item[field] !== undefined) normalized[field] = item[field];
+    }
+    return normalized;
   });
+}
+
+function normalizedDetailIncludes(detail, marker) {
+  return detail.toLocaleLowerCase("en-US").includes(marker);
+}
+
+function matchesEvidenceRequirement(item, requirement) {
+  if (!requirement.types.includes(item.type)) return false;
+  if (
+    !requirement.detailAllOf.every((marker) =>
+      normalizedDetailIncludes(item.detail, marker),
+    )
+  ) {
+    return false;
+  }
+  return requirement.detailAnyOf.every((alternatives) =>
+    alternatives.some((marker) =>
+      normalizedDetailIncludes(item.detail, marker),
+    ),
+  );
+}
+
+function assertIndependentVisualReview(evidence) {
+  const [reviewRequirement] =
+    JUDGE_FIRST_EVIDENCE_REQUIREMENTS["independent-visual-review"];
+  const review = evidence.find((item) =>
+    matchesEvidenceRequirement(item, reviewRequirement),
+  );
+  if (!review) return;
+
+  if (!nonEmptyString(review.reviewerId)) {
+    throw new Error(
+      "independent-visual-review PASS requires reviewer identity in reviewerId.",
+    );
+  }
+  if (
+    !Number.isFinite(review.score) ||
+    review.score < 92 ||
+    review.score > 100
+  ) {
+    throw new Error("independent-visual-review PASS requires score >= 92/100.");
+  }
+  if (
+    !isObject(review.categoryScores) ||
+    Object.keys(review.categoryScores).length !==
+      VISUAL_REVIEW_CATEGORY_IDS.length ||
+    !VISUAL_REVIEW_CATEGORY_IDS.every((category) =>
+      Object.hasOwn(review.categoryScores, category),
+    )
+  ) {
+    throw new Error(
+      "independent-visual-review PASS requires all ten scorecard categories.",
+    );
+  }
+  const categoryScores = VISUAL_REVIEW_CATEGORY_IDS.map(
+    (category) => review.categoryScores[category],
+  );
+  if (
+    categoryScores.some(
+      (categoryScore) =>
+        !Number.isFinite(categoryScore) ||
+        categoryScore < 8 ||
+        categoryScore > 10,
+    )
+  ) {
+    throw new Error(
+      "independent-visual-review PASS requires every category >= 8/10.",
+    );
+  }
+  const computedScore = categoryScores.reduce(
+    (total, categoryScore) => total + categoryScore,
+    0,
+  );
+  if (review.score !== computedScore) {
+    throw new Error(
+      "independent-visual-review PASS score must equal the ten category scores.",
+    );
+  }
+  if (!Number.isInteger(review.p0Count) || review.p0Count !== 0) {
+    throw new Error(
+      "independent-visual-review PASS requires no P0 findings (p0Count must be 0).",
+    );
+  }
+}
+
+function assertGateSpecificEvidence(checkId, evidence) {
+  const requirements = JUDGE_FIRST_EVIDENCE_REQUIREMENTS[checkId];
+  if (!requirements) {
+    throw new Error(`No evidence contract is defined for ${checkId}.`);
+  }
+  if (
+    evidence.some(
+      ({ detail }) =>
+        normalizedDetailIncludes(detail, "pending:") ||
+        normalizedDetailIncludes(detail, "replace_with"),
+    )
+  ) {
+    throw new Error(
+      `${checkId} PASS cannot use pending or replacement-placeholder evidence.`,
+    );
+  }
+  for (const requirement of requirements) {
+    if (
+      !evidence.some((item) => matchesEvidenceRequirement(item, requirement))
+    ) {
+      const types = requirement.types.join(" or ");
+      const markers = [
+        ...requirement.detailAllOf,
+        ...requirement.detailAnyOf.map((alternatives) =>
+          alternatives.join(" or "),
+        ),
+      ].join(", ");
+      throw new Error(
+        `${checkId} PASS requires ${requirement.label} (${types}) evidence with detail markers: ${markers}.`,
+      );
+    }
+  }
+  if (checkId === "independent-visual-review") {
+    assertIndependentVisualReview(evidence);
+  }
 }
 
 function scoreObject(value, label) {
@@ -266,6 +600,36 @@ function normalizeVideoDecision(check, evidence) {
         "V1 retention requires media evidence with the verified artifact path and SHA-256.",
       );
     }
+    const v2AbsenceProved = evidence.some(
+      ({ type, detail }) =>
+        type === "command" &&
+        normalizedDetailIncludes(detail, "candidate-bound") &&
+        normalizedDetailIncludes(
+          detail,
+          "test ! -e submission/ghostwell-ai-demo-v2.mp4",
+        ) &&
+        normalizedDetailIncludes(detail, "exited 0") &&
+        normalizedDetailIncludes(detail, "absent"),
+    );
+    if (!v2AbsenceProved) {
+      throw new Error(
+        "V1 retention requires a candidate-bound command proving submission/GhostWell-AI-Demo-v2.mp4 is absent.",
+      );
+    }
+    const decisionRecorded = evidence.some(
+      ({ type, detail }) =>
+        type === "decision-record" &&
+        detail.includes(V1_RETAINED_DECISION) &&
+        normalizedDetailIncludes(
+          detail,
+          "eligible natural human narration is unavailable",
+        ),
+    );
+    if (!decisionRecorded) {
+      throw new Error(
+        "V1 retention requires a decision-record proving V1_RETAINED_NATURAL_VOICE_UNAVAILABLE because eligible natural human narration is unavailable.",
+      );
+    }
     if (check.materialSuperiority !== undefined) {
       throw new Error(
         "V1 retention cannot include a V2 material-superiority claim.",
@@ -304,6 +668,9 @@ function normalizeCheck(check, candidateSha, nowEpoch) {
     candidateSha,
     nowEpoch,
   );
+  if (check.status === "PASS") {
+    assertGateSpecificEvidence(check.id, evidence);
+  }
   const videoDecision =
     check.id === "video-replacement"
       ? normalizeVideoDecision(check, evidence)
@@ -400,6 +767,30 @@ function markdownCell(value) {
   return String(value).replaceAll("|", "\\|").replaceAll("\n", " ");
 }
 
+function renderEvidenceMarkdown(item) {
+  const annotations = [];
+  if (nonEmptyString(item.reviewerId)) {
+    annotations.push(`reviewer=${item.reviewerId}`);
+  }
+  if (Number.isFinite(item.score)) {
+    annotations.push(`score=${item.score}/100`);
+  }
+  if (isObject(item.categoryScores)) {
+    const categoryScores = VISUAL_REVIEW_CATEGORY_IDS.map(
+      (category) => item.categoryScores[category],
+    );
+    if (categoryScores.every(Number.isFinite)) {
+      annotations.push(`minimum-category=${Math.min(...categoryScores)}/10`);
+    }
+  }
+  if (Number.isInteger(item.p0Count)) {
+    annotations.push(`P0=${item.p0Count}`);
+  }
+  const annotation =
+    annotations.length > 0 ? ` [${annotations.join("; ")}]` : "";
+  return `${markdownCell(item.type)} @ ${markdownCell(item.timestamp)} — ${markdownCell(item.detail)}${markdownCell(annotation)}`;
+}
+
 export function renderJudgeFirstReleaseMarkdown(report) {
   const lines = [
     "# GhostWell Judge-First Release Report",
@@ -421,12 +812,7 @@ export function renderJudgeFirstReleaseMarkdown(report) {
   ];
 
   for (const check of report.checks) {
-    const evidence = check.evidence
-      .map(
-        ({ type, timestamp, detail }) =>
-          `${markdownCell(type)} @ ${markdownCell(timestamp)} — ${markdownCell(detail)}`,
-      )
-      .join("<br>");
+    const evidence = check.evidence.map(renderEvidenceMarkdown).join("<br>");
     lines.push(`| ${markdownCell(check.id)} | ${check.status} | ${evidence} |`);
     if (check.id === "video-replacement" && check.decisionToken) {
       lines.push("", `Video decision: \`${check.decisionToken}\``);
