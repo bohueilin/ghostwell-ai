@@ -8,7 +8,11 @@ GhostWell is an evidence-first multimodal investigation workspace for authorized
 
 GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`. In production use, a field brief must remain blocked until an authenticated, authorized reviewer approves that case and run; the credential-free Recorded Demo uses a clearly identified server-authored demonstration approval event to exercise this boundary without pretending to authenticate a real program reviewer.
 
-**Public deployment:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Repository:** [bohueilin/ghostwell-ai](https://github.com/bohueilin/ghostwell-ai) · **Immutable release:** [`build-week-2026-release`](https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release)
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
+
+**Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
+
+**Public deployment:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Exact candidate:** [`ddd47d0`](https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de) · **Submission branch:** [`improve/judge-first-retrofit`](https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit) · **Historical rollback:** [`build-week-2026-release`](https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release)
 
 ## Why this problem
 
@@ -89,8 +93,9 @@ See [Architecture](docs/ARCHITECTURE.md), [Safety](docs/SAFETY.md), [Evaluation]
 ### Recorded Demo
 
 ```bash
-git clone https://github.com/bohueilin/ghostwell-ai.git
+git clone --branch improve/judge-first-retrofit --single-branch https://github.com/bohueilin/ghostwell-ai.git
 cd ghostwell-ai
+git checkout ddd47d0294b89f0d179ff5ab320540a443bed7de
 npm ci
 cp .env.example .env.local
 npm run dev
@@ -122,6 +127,16 @@ npm run build
 ```
 
 The release also requires a signed-out deployed smoke test, a no-secret check, responsive/presentation screenshots, provenance validation, and three independent rendered-visual critique rounds. The visual gate is at least 88/100 with no category below 8/10 and no P0 defect.
+
+The exact Version 3 candidate passed the judge-first gate **19/19**, backed by 21 unique hashed artifacts and 14 rerun commands. Its independent Round 5 visual review inspected 29 captures, scored **92/100**, found no P0 issue, and found no regression from the verified rollback baseline. See the [durable Version 3 release report](docs/release-evidence/judge-first-ddd47d/release-report.md).
+
+### Dependency-audit clarification
+
+The full dependency tree reports 18 advisories: 1 low / 9 moderate / 8 high / 0 critical. `npm audit --omit=dev` reports 10 advisories: 0 low / 7 moderate / 3 high / 0 critical. The high findings are inherited through optional or transitive packages; source and worker-bundle inspection did not find the affected implementations.
+
+Static review alone does not prove or disprove exploitability of every production path.
+
+No `npm audit fix --force` was applied because the proposed remediation includes breaking and unreviewed changes.
 
 ## Safety limitations
 

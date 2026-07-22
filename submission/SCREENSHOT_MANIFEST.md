@@ -1,63 +1,72 @@
 # Screenshot Manifest
 
-**Status:** Round 3 release proof complete.
+**Status:** Round 5 exact-candidate proof complete.
 
-**Rendered product commit:** `6572cf3c3f896376d443fdb28b4c8464ce0966d6`
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
 
-**Deployed release source:** `66d6540476bf8f4105db77b29c91bf2df3a8105c` (`build-week-2026-release`)
+**Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
 
-**Capture session completed:** 2026-07-21 01:18 PDT
+**Capture completed:** 2026-07-21 20:59 PDT
 
-**Browser:** Playwright Chromium
+**Browser:** Playwright Chromium 149.0.7827.55
 
-**Formal review:** `docs/visual-reviews/round-3/review.md` — **PASS, 92/100**, every category >=8/10, no P0.
+**Capture policy:** Exact production build; empty browser context per artifact; reduced motion; animations disabled; overwrite refused.
 
-The complete 56-file evidence set, curated proof index, hashes, and exclusions are recorded in `docs/visual-reviews/round-3/manifest.md`. The final release commit is a descendant of the rendered product commit; no product code changed after these captures. Release-document and artifact-only commits do not change the rendered application.
+**Formal review:** [`docs/visual-reviews/round-5/visual-review.json`](../docs/visual-reviews/round-5/visual-review.json) — **PASS, 92/100**, no P0, two non-blocking P1s, no regression from the verified rollback baseline.
 
-## Judge-first retrofit evidence — branch only
+The structured identities and SHA-256 values for all **29 exact-candidate captures** are in [`docs/visual-reviews/round-5/manifest.json`](../docs/visual-reviews/round-5/manifest.json). The current 19/19 release report copied and hash-verified this proof in [`docs/release-evidence/judge-first-ddd47d/`](../docs/release-evidence/judge-first-ddd47d/).
 
-The improvement branch has a separate Round 4 proof set in `docs/visual-reviews/round-4/`. Its independent review is **PASS, 92/100**, every category 9/10 or 10/10, with no P0 or P1 findings. This evidence does not replace the public deployment record until the exact candidate receives fresh signed-out smoke and release attestation.
+## Candidate proof index
 
-| Surface        | Viewports / states                                                              | Evidence                                                                                                                                                                                           |
-| -------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Homepage       | 1440×1000, 390×844, 195 CSS px reflow                                           | `home-desktop-1440x1000.png`, `home-mobile-390x844.png`, `home-reflow-195css-2x.png`                                                                                                               |
-| 90-second tour | opening, registry, policy, authorization, trace at 1280×720; 195 CSS px reflow  | `present-opening-1280x720.png`, `present-registry-1280x720.png`, `present-policy-1280x720.png`, `present-authorization-1280x720.png`, `present-trace-1280x720.png`, `present-reflow-195css-2x.png` |
-| Worked case    | 1440×1000, 390×844, 195 CSS px reflow, evidence/Skeptic/policy/trace/locked CTA | `case-desktop-1440x1000.png`, `case-mobile-390x844.png`, `case-reflow-195css-2x.png`, and section captures                                                                                         |
-| V2 thumbnail   | 1280×720 native plus manually inspected 320×180 downsample                      | `submission/VIDEO_THUMBNAIL_V2.png`; SHA-256 `ef6788b3c75c7c9aa154b87dd0346a15f0e21a8d870959800d2e4cee30894a24`                                                                                    |
+| Surface        | Coverage                                                                                         | Representative artifacts                                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage       | 1440×1000, 390×844, exact 195 CSS px reflow, FAQ                                                 | `home-desktop-1440x1000.png`, `home-mobile-390x844.png`, `home-reflow-195x422-css-dpr2.png`, `home-faq-desktop.png`                                             |
+| 90-second tour | All eight settled 1280×720 stages and all eight 195 CSS px full-page reflows                     | `present-01-the-forgotten-record-1280x720.png` through `present-08-trace-and-outcome-1280x720.png`, plus matching `-reflow-195x422-css-dpr2-fullpage.png` files |
+| Worked case    | Desktop, mobile, 195 CSS px reflow, evidence, Skeptic, policy, trace, mission lock, governed CTA | `case-desktop-1440x1000.png`, `case-mobile-390x844.png`, `case-reflow-195x422-css-dpr2.png`, and six section captures                                           |
 
-The V2 thumbnail contains exactly the three approved text elements. The cinematic hero remains dominant, the focal evidence ring remains complete near 61% x / 55% y, and the left scrim preserves headline readability at both inspected sizes.
+## Representative hashes
 
-## Curated submission proof
+| Artifact                                       | State                                | SHA-256                                                            |
+| ---------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ |
+| `home-desktop-1440x1000.png`                   | Homepage first viewport              | `b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49` |
+| `home-mobile-390x844.png`                      | Homepage first viewport              | `afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f` |
+| `home-reflow-195x422-css-dpr2.png`             | Homepage exact 200% reflow           | `d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28` |
+| `present-01-the-forgotten-record-1280x720.png` | Tour problem/promise                 | `a662b6bc795183fdd2b50be80dd2659aea72370290c7ad1e9c633e8b8aef0a27` |
+| `present-06-policy-gate-1280x720.png`          | Deterministic policy                 | `17b196657d0af96a4ef87b8615c2a0bdc1551c4fe0df4e394af61622cf63ac29` |
+| `present-07-human-authorization-1280x720.png`  | Separate Recorded Demo authorization | `601a295f45c33f46d51e4482940378422dddb3241dd128dfc99c3b1246cf34aa` |
+| `present-08-trace-and-outcome-1280x720.png`    | Trace and platform thesis            | `24f11753b77e78a6b7b28bdd294633425ad461e7ad7f1e0013919cdaa93e46f5` |
+| `case-desktop-1440x1000.png`                   | Signed-out worked-case cover         | `96f05ae689efd378dd16e7b1892c17f0833e3f6d0c52cb0e86bd91ac47c84b85` |
+| `case-skeptic-desktop.png`                     | Recorded Skeptic challenge           | `19faff00ad90a3caf4b6400ebe6bf6971967094ce9de104a3b1a957cfd3c7e10` |
+| `case-policy-desktop.png`                      | Recorded deterministic policy        | `64ccf849acfc46dfe6b6a930aeb9a0cda3b71b3ca7193534b9bcfdb83fb22fb9` |
+| `case-trace-desktop.png`                       | Public-safe trace preview            | `47c9f869bdb5673d5133de6db137392d8e2d0c845b7ed0a751f3aab31b24b001` |
+| `case-locked-mission-boundary-desktop.png`     | Server-gated mission boundary        | `19897c4ea8a3f7a3ec6fceecc6df3f8258b03893d09b9cef6da73409756811fa` |
 
-| ID  | Route / state                                    | Viewport                | Mode / run state                  | Artifact                                                                       | SHA-256                                                            | Review / accepted defect                                       |
-| --- | ------------------------------------------------ | ----------------------- | --------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------- |
-| H-D | `/`, first viewport                              | 1440x1000               | Recorded Demo entry               | `docs/visual-reviews/round-3/home-desktop-1440x1000.png`                       | `36ed06361a713202d7a48ef0aa7e4d73ccf24e696f39a51cf9a812f5a2e596e5` | Round 3 pass; none                                             |
-| H-M | `/`, guided mobile narrative                     | 390x844                 | Recorded Demo entry               | `docs/visual-reviews/round-3/home-mobile-390x844.png`                          | `b5b9471cda98c942527f939268e56ed9012851e9db489aa696ac9d6162c24cfe` | Round 3 pass; none                                             |
-| H-Z | `/`, 200% reflow proxy                           | 195x422 CSS px at DPR 2 | Recorded Demo entry               | `docs/visual-reviews/round-3/home-mobile-zoom200-390x844.png`                  | `46c67541b118d79d7ca5eda8a83f088a3ec697f466ff5944894f8358fb9eb71f` | Round 3 pass; none                                             |
-| I-0 | `/investigate`, initial                          | 1440x1000               | Recorded Demo / idle              | `docs/visual-reviews/round-3/investigate-initial-desktop-1440x1000.png`        | `e4489d3f80556ce2418dd3a1822fde44883afebd057da1a5fa7a459d7a859b91` | Round 3 pass; none                                             |
-| I-S | `/investigate`, specialists complete             | 1440x1000               | Recorded Demo / running           | `docs/visual-reviews/round-3/investigate-specialists-desktop-1440x1000.png`    | `faf1fc3a295cf840e7d905f117636410c9702890e744ccab0cc4af908fe5b72d` | Round 3 pass; none                                             |
-| I-K | `/investigate`, complete Skeptic challenge       | 1440x1000               | Recorded Demo / running           | `docs/visual-reviews/round-3/investigate-skeptic-desktop-1440x1000.png`        | `9cd1c4d23227b33f8a64ea993dbd8cebcbc20d7eb8fa6dbea19f18062edee8e8` | Round 3 pass; none                                             |
-| I-G | `/investigate`, six-rule policy gate             | 1440x1000               | Recorded Demo / gate complete     | `docs/visual-reviews/round-3/investigate-gate-overview-desktop-1440x1000.png`  | `ab8ca0cb5380c8e1a6fd13d482f9487beac8198458bccb4428f4ae17e067890e` | Round 3 pass; mobile discovery cue is accepted P1 G3-VIS-03    |
-| I-A | `/investigate`, separate authorization boundary  | 1440x1000               | Recorded Demo / approved          | `docs/visual-reviews/round-3/investigate-post-approval-desktop-1440x1000.png`  | `db55019b684b79be7e5efdca9b341dc7f1ec4268b2dc198e4102ce0905c56fb2` | Round 3 pass; none                                             |
-| C-L | `/case/gw-strong-candidate`, direct view         | 390x844                 | Mission locked                    | `docs/visual-reviews/round-3/dossier-locked-mobile-390x844.png`                | `429209d824e125d1cf4cf48e8c4953bf73197dcba42bc2ce13a0ef77cf923b53` | Round 3 pass; none                                             |
-| C-D | `/case/gw-strong-candidate`, bound run + mission | 1440x1000               | Recorded Demo / authorized        | `docs/visual-reviews/round-3/dossier-authorized-mission-desktop-1440x1000.png` | `4d7d27cff405ddeb0e7e713ebd37c61de00289217dd6bb55443c924dd2f5a2ab` | Round 3 pass; none                                             |
-| C-M | `/case/gw-strong-candidate`, bound run + mission | 390x844                 | Recorded Demo / authorized        | `docs/visual-reviews/round-3/dossier-authorized-mission-mobile-390x844.png`    | `5e2e05aba4acb416245e9af2570bcae05692e4c0aaa26d8e0d78b7520c9f1caf` | Round 3 pass; none                                             |
-| P-1 | `/present`, Stage 1 archive opening selected     | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage1-native-1280x720.png`               | `fc92f13633e48331fe3de47f124b68b38479011cee9bdcd3f6b2100c34cd2d09` | Round 3 pass; none                                             |
-| P-5 | `/present`, Stage 5 policy gate selected         | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage5-native-1280x720.png`               | `ee373befe393a228ef691cc116a229eaa4c7b83416514195fc6375fab4d58540` | Round 3 pass; mobile policy microtype is accepted P1 G3-VIS-01 |
-| P-7 | `/present`, Stage 7 audit trace selected         | 1280x720                | Deterministic presentation        | `docs/visual-reviews/round-3/present-stage7-native-1280x720.png`               | `5411a075dfe13fd448ab26373e2063d221ccb6a6d60ee16dac86194e650f6429` | Round 3 pass; trace spacing is accepted P1 G3-VIS-02           |
-| N-K | `/investigate`, Live selected without server key | 1440x1000               | Live / typed unavailable fallback | `docs/visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png`         | `3a787bbd02d5887558f391a2b8d57c7838e5494f1ce7b9f1b03ff2a03eae4772` | Round 3 pass; no Live result simulated                         |
-| T-V | Submission thumbnail                             | 1280x720                | Standalone video art              | `submission/VIDEO_THUMBNAIL.png`                                               | `3623963dab8a8e180c59bbc1ec9e6121b92f34acf709af5ac2cb53e5c1e94338` | Round 3 pass; none                                             |
+## Five-second assessment
 
-## Explicit exclusions
+- **Problem:** Historical orphan-well records can disappear from modern maps and databases.
+- **Product:** GhostWell reconciles historical maps, aerial imagery, and public records to prioritize safe field verification.
+- **Trust:** Specialists verify, policy decides, humans authorize, and the trace proves the boundary.
+- **Disclosure:** The hero is conceptual illustration, and the worked case is explicitly synthetic and generalized.
+- **Verdict:** Pass.
 
-`present-stage2-native-1280x720.png` and `present-stage6-native-1280x720.png` were captured during in-progress slide motion. They are retained as raw evidence but excluded from paused-frame proof and the score. The final demo video uses independently recaptured, settled Stage 2 and Stage 6 frames.
+## Non-blocking Round 5 findings
+
+1. At 195 CSS px, tour stages 2–3 retain desktop-oriented artwork overlays; source/safety bands can overlap or clip while the narrative and controls remain readable.
+2. The worked-case evidence composite's lower safety ticker clips at split/frame edges.
+
+These are P1 follow-ups. They did not reduce the score below the verified rollback baseline and are not authorization, coordinate, claim, or comprehension defects.
+
+## Historical evidence
+
+Round 3 remains the immutable Version 2 rollback's historical release proof: 56 captures, 92/100, no P0. Round 4 remains a pre-release retrofit critique. Neither is described as the current deployed release; Round 5 is the canonical Version 3 screenshot set.
 
 ## Capture safety checklist
 
 - [x] No API key, cookie, session token, email, notification, bookmark, or personal data.
-- [x] No exact coordinate pair, latitude/longitude field, actionable site direction, or unredacted private case field.
-- [x] Recorded states visibly say Recorded Demo; no replayed output is labeled Live.
-- [x] Synthetic imagery and generalized location are visible where relevant.
+- [x] No exact coordinate pair, latitude/longitude field, operational direction, or unredacted private case field.
+- [x] Every public case surface shows `Synthetic, generalized demonstration`.
+- [x] Homepage hero shows `Conceptual illustration — not site evidence.`
+- [x] Recorded states say Recorded Demo; no replayed output is labeled Live.
 - [x] Strongest disposition is exactly `FIELD_VERIFICATION_RECOMMENDED`; no confirmed-well claim appears.
-- [x] Approval evidence is described as a demonstration authority, not authenticated production identity.
+- [x] Approval evidence is demonstration authority, not authenticated production identity.
 - [x] Native-resolution files were inspected for clipping, overlap, tiny text, focus artifacts, and stale controls.

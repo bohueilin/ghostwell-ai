@@ -54,8 +54,14 @@
 - **Decision:** Reserve the Sites project immediately but publish only after the first production-identity UI commit passes unit, type, build, and browser smoke checks.
 - **Why:** The ninety-minute deployment gate is evidence of delivery, not a reason to expose a generic starter that could be mistaken for the product.
 
-## D-010 — Accept only the current moderate transitive build advisory
+## D-010 — Historical narrow dependency scope (superseded)
 
 - **Time:** 2026-07-20 23:24 PDT
-- **Decision:** Pin the direct `ws` remediation and require no high/critical production dependency finding. Record the remaining moderate PostCSS advisory inherited through Next.js rather than running `npm audit fix --force`, which proposes a breaking downgrade to Next 9.
-- **Why:** The forced remediation would damage the runtime without resolving the dependency safely. Recheck before final release and update when a compatible upstream patch exists.
+- **Decision:** The original release review pinned the direct `ws` remediation and recorded two moderate findings from `npm audit --omit=dev --omit=optional`. That result excluded optional packages and is retained only as historical Version 2 evidence; it is not the complete production-scope dependency result.
+- **Why:** Collapsing full-tree, `--omit=dev`, and `--omit=dev --omit=optional` counts created an ambiguous release claim. The Version 3 record supersedes it with explicit scopes.
+
+## D-011 — Report dependency scope and reachability separately
+
+- **Time:** 2026-07-21 21:47 PDT
+- **Decision:** Report the current full tree as 18 advisories (1 low / 9 moderate / 8 high / 0 critical) and `npm audit --omit=dev` as 10 advisories (0 low / 7 moderate / 3 high / 0 critical). State separately that the high findings are optional/transitive and their affected implementations were not found in source or worker-bundle inspection.
+- **Why:** Package scope is not proof of runtime exploitability. Static review alone does not prove or disprove every production path. No `npm audit fix --force` was applied because the proposed remediation includes breaking and unreviewed changes.

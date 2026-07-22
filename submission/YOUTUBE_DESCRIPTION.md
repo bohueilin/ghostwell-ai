@@ -1,5 +1,9 @@
 # YouTube Metadata
 
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
+
+**Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
+
 ## Title
 
 GhostWell AI — Find What the Map Forgot | OpenAI Build Week 2026
@@ -13,7 +17,8 @@ In the optional Live path, independent GPT-5.6 specialists inspect historical ma
 Built with GPT-5.6 Sol, Codex, a typed OpenAI Responses API adapter, an Agents SDK-compatible seven-node topology, Next.js, and TypeScript for OpenAI Build Week 2026. The repository includes the OpenAI Agents SDK, while the current execution path uses the Responses API.
 
 - Live demo: https://ghostwell-ai.bohueilin.chatgpt.site
-- Repository: https://github.com/bohueilin/ghostwell-ai
+- Exact candidate source: https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de
+- Submission branch: https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit
 
 The Recorded Demo's approval event is a server-authored demonstration authority, not authenticated production identity. Live approval fails closed until a trusted server-side reviewer identity integration exists.
 

@@ -2,15 +2,20 @@
 
 The public Recorded Demo requires no account, API key, or test credential.
 
-## Judge-first retrofit candidate path
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
 
-The improvement branch is intentionally not the public deployment until its exact candidate passes the complete release gate. To review it locally:
+**Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
 
-1. Check out `improve/judge-first-retrofit`, install dependencies, and run the production candidate locally.
-2. On `/`, confirm the first viewport explains the forgotten-map problem, evidence reconciliation, and human-governed trust boundary within five seconds.
+## Version 3 judge-first path
+
+Version 3 is the public deployment and passed the exact-candidate gate 19/19. To review the public experience:
+
+1. Open <https://ghostwell-ai.bohueilin.chatgpt.site> in a clean browser window.
+2. Confirm the first viewport explains the forgotten-map problem, evidence reconciliation, and human-governed trust boundary within five seconds. The hero must say `Conceptual illustration — not site evidence.`
 3. Select **Start the 90-second tour**. Verify eight descriptive stages, visible progress, Play/Pause, Back, Next, and Restart. During autoplay, secondary keyboard guidance stays hidden; reduced motion remains step-based.
 4. Select **View a worked case**. Confirm `Synthetic, generalized demonstration`, the evidence chain, Skeptic challenge, policy disposition, limitations, trace preview, and governed-investigation CTA are understandable without authorization.
 5. Confirm the public case exposes no exact coordinates, authorization event, mission details, or operational directions.
+6. Visit `/api/health` and confirm `candidateSha` equals `ddd47d0294b89f0d179ff5ab320540a443bed7de`.
 
 The verified V1 MP4 remains the release video. The V2 script package does not authorize a replacement and no V2 MP4 exists.
 
@@ -36,8 +41,9 @@ The verified V1 MP4 remains the release video. The V2 script package does not au
 
 ## Optional local live GPT-5.6 path
 
-    git clone https://github.com/bohueilin/ghostwell-ai.git
+    git clone --branch improve/judge-first-retrofit --single-branch https://github.com/bohueilin/ghostwell-ai.git
     cd ghostwell-ai
+    git checkout ddd47d0294b89f0d179ff5ab320540a443bed7de
     npm ci
     cp .env.example .env.local
 
@@ -50,5 +56,7 @@ GhostWell is a decision-support prototype for authorized program reviewers. It d
 ## Links
 
 - Live project: https://ghostwell-ai.bohueilin.chatgpt.site — public; signed-out critical path verified
-- Repository: https://github.com/bohueilin/ghostwell-ai
+- Exact deployed source: https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de
+- Current submission branch: https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit
+- Historical rollback only: https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release
 - Demo video: `[YOUTUBE_URL]`

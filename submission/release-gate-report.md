@@ -1,5 +1,7 @@
 # GhostWell Release Gate Report
 
+> **Historical Version 2 evidence only.** This 18-check report covers immutable rollback `66d6540476bf8f4105db77b29c91bf2df3a8105c`; it is not the current release attestation. The deployed Version 3 candidate is `ddd47d0294b89f0d179ff5ab320540a443bed7de`. Use [`docs/release-evidence/judge-first-ddd47d/release-report.md`](../docs/release-evidence/judge-first-ddd47d/release-report.md) for the current 19/19 exact-candidate result.
+
 Generated: 2026-07-21T08:51:15Z
 
 Overall status: **FAIL — BLOCKER**

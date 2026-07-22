@@ -4,6 +4,10 @@
 **Audience:** Product, engineering, design, safety, launch reviewers, and external AI critique<br>
 **Release posture:** Judge-first, evidence-bound, rollback-ready
 
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
+
+**Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
+
 ## 1. Executive summary
 
 GhostWell's judge-first retrofit is complete and deployed as Sites version 3. The exact deployable candidate is `ddd47d0294b89f0d179ff5ab320540a443bed7de` on branch `improve/judge-first-retrofit`. The immutable release `66d6540476bf8f4105db77b29c91bf2df3a8105c` remains available as version 2 for immediate rollback.
@@ -56,6 +60,14 @@ The delta contained 12 planning/submission artifacts only:
 There were **no application changes** in that delta, so the improvement branch was correctly based on `9ac0d764…`. The candidate is a linear descendant of the immutable release; there are no merge commits in the retrofit chain. The original master build was not rerun, and the immutable baseline was not modified.
 
 The package lock is unchanged from the immutable release.
+
+### 3.1 Dependency-audit reconciliation
+
+The current full dependency tree reports **18 advisories: 1 low / 9 moderate / 8 high / 0 critical**. `npm audit --omit=dev` reports **10 advisories: 0 low / 7 moderate / 3 high / 0 critical**. The earlier two-moderate count came from the narrower `--omit=dev --omit=optional` scope; it is not the complete production-scope result.
+
+The high findings are inherited through optional or transitive packages. Source and worker-bundle inspection did not find the affected implementations. Static review alone does not prove or disprove exploitability of every production path.
+
+No `npm audit fix --force` was applied because the proposed remediation includes breaking and unreviewed changes.
 
 ## 4. What was done
 
@@ -309,16 +321,16 @@ Rollback triggers:
 
 ## 11. Risks and mitigations
 
-| Risk                                                | Current assessment                                | Mitigation                                                                                                        |
-| --------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 195px visual clipping in two tour stages            | P1, non-blocking                                  | Fix in a narrow follow-up branch; repeat exact reflow captures and independent review.                            |
-| Worked-case composite ticker clipping               | P1, non-blocking                                  | Simplify or reposition the ticker; verify desktop/mobile/reflow.                                                  |
-| One transient full-E2E variance                     | Release-infrastructure risk                       | Preserve child stdout/stderr on failure and track retry rate; do not normalize flaky passes.                      |
-| Sites edge cookies and `networkidle` behavior       | Hosting-specific, disclosed                       | Maintain strict zero-storage local gate plus a separate explicit platform-cookie allowlist for production smoke.  |
-| No natural human V2 narration                       | Media quality constraint                          | Retain verified V1; record and independently compare a human-narrated V2 before replacement.                      |
-| 18 inherited npm advisories reported during install | 1 low, 9 moderate, 8 high; package lock unchanged | Triage reachability and production exposure in a dedicated dependency update; do not use an unreviewed force-fix. |
-| Synthetic demo mistaken for operational proof       | Narrative / trust risk                            | Keep exact public disclosure and conceptual-art label on every relevant surface.                                  |
-| Demo readiness mistaken for customer proof          | Product maturity risk                             | Run customer discovery and collect real workflow evidence separately from launch plumbing.                        |
+| Risk                                          | Current assessment                                                                     | Mitigation                                                                                                                    |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 195px visual clipping in two tour stages      | P1, non-blocking                                                                       | Fix in a narrow follow-up branch; repeat exact reflow captures and independent review.                                        |
+| Worked-case composite ticker clipping         | P1, non-blocking                                                                       | Simplify or reposition the ticker; verify desktop/mobile/reflow.                                                              |
+| One transient full-E2E variance               | Release-infrastructure risk                                                            | Preserve child stdout/stderr on failure and track retry rate; do not normalize flaky passes.                                  |
+| Sites edge cookies and `networkidle` behavior | Hosting-specific, disclosed                                                            | Maintain strict zero-storage local gate plus a separate explicit platform-cookie allowlist for production smoke.              |
+| No natural human V2 narration                 | Media quality constraint                                                               | Retain verified V1; record and independently compare a human-narrated V2 before replacement.                                  |
+| 18 full-tree / 10 `--omit=dev` npm advisories | Full tree: 1 low, 9 moderate, 8 high; `--omit=dev`: 7 moderate, 3 high; lock unchanged | Complete package-by-package runtime-reachability review in a dedicated dependency update; do not use an unreviewed force-fix. |
+| Synthetic demo mistaken for operational proof | Narrative / trust risk                                                                 | Keep exact public disclosure and conceptual-art label on every relevant surface.                                              |
+| Demo readiness mistaken for customer proof    | Product maturity risk                                                                  | Run customer discovery and collect real workflow evidence separately from launch plumbing.                                    |
 
 ## 12. Metrics recommended for the next cycle
 
@@ -381,7 +393,7 @@ Initial launch threshold: ≥80% across at least 10 target-domain reviewers, wit
 
 - When will an eligible human narrator be available for a true V2 comparison?
 - Should the two visual P1s be grouped with the production-smoke logging improvement in one small follow-up candidate or separated?
-- Which inherited npm advisories are reachable in the deployed Sites runtime versus development-only?
+- What dynamic production-path evidence should supplement the completed source and worker-bundle inspection for inherited advisories?
 - What target reviewer cohort will be used for the five-second comprehension metric?
 - Does the Sites platform offer a stable documented visitor-cookie contract that can replace the current explicit allowlist?
 

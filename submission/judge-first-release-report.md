@@ -1,11 +1,16 @@
-# GhostWell Judge-First Release Report — Pending Template
+# GhostWell Judge-First Release Report — Superseded Template
 
-**Report status:** `PENDING_EXTERNAL_EXACT_CANDIDATE_ATTESTATION`  
-**Exact candidate:** not frozen in this tracked template  
-**Immutable fallback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`  
-**Current decision:** retain the immutable baseline until the exact candidate passes every check.
+**Report status:** `SUPERSEDED_BY_DURABLE_VERSION_3_ATTESTATION`
 
-This file is not a release attestation. A tracked report cannot truthfully attest the Git commit that contains it. The release supervisor must:
+**Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
+
+**Immutable fallback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
+
+**Current decision:** keep Version 3 live and retain the immutable Version 2 baseline only as rollback.
+
+This file is retained as the gate-contract template; it is not the current release attestation. The completed, externally generated and hash-verified report is [`docs/release-evidence/judge-first-ddd47d/release-report.md`](../docs/release-evidence/judge-first-ddd47d/release-report.md). It records 19/19 passed, 21 unique evidence artifacts, and 14 commands rerun against the exact candidate.
+
+For a future candidate, the release supervisor must:
 
 1. Freeze candidate commit **C**.
 2. Run all 19 checks against **C** within the 24-hour freshness window.
