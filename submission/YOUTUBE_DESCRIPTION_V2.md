@@ -28,7 +28,7 @@ Built with GPT-5.6 and Codex for OpenAI Build Week 2026. The credential-free pat
 - 0:00 Problem and product promise
 - 0:08 Historical evidence
 - 0:18 Aerial evidence
-- 0:28 Deterministic registry
+- 0:28 Registry check
 - 0:38 Skeptic challenge
 - 0:50 Policy gate
 - 1:04 Human-authorization boundary

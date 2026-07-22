@@ -16,7 +16,7 @@ First, a historical-map specialist isolates archival marks and source dates, / n
 
 Next, an aerial specialist inspects surface patterns in ordinary R-G-B imagery, / while stating what pixels cannot establish / about hazards or identity.
 
-## 0:28–0:38 — Deterministic registry · 21 words
+## 0:28–0:38 — Registry check · 21 words
 
 Deterministic TypeScript checks the registry, calculates distance, / and reports the nearest generalized record. / No model is asked to make that judgment.
 
