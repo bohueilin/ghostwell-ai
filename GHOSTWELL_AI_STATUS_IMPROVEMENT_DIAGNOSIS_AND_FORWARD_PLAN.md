@@ -10,7 +10,7 @@
 
 ## 1. Executive summary
 
-GhostWell's judge-first retrofit is complete and deployed as Sites version 3. The exact deployable candidate is `ddd47d0294b89f0d179ff5ab320540a443bed7de` on branch `improve/judge-first-retrofit`. The immutable release `66d6540476bf8f4105db77b29c91bf2df3a8105c` remains available as version 2 for immediate rollback.
+GhostWell's judge-first retrofit is complete and deployed as Sites version 3. The canonical judge-facing repository is [`main`](https://github.com/bohueilin/ghostwell-ai/tree/main), while the exact deployed application candidate remains `ddd47d0294b89f0d179ff5ab320540a443bed7de`. The immutable release `66d6540476bf8f4105db77b29c91bf2df3a8105c` remains available as version 2 for immediate rollback.
 
 The release decision is **DEPLOY CANDIDATE / RETAIN IMMUTABLE ROLLBACK**.
 
@@ -24,7 +24,7 @@ This remains a **synthetic, generalized product demonstration**, not an operatio
 
 | Item                             | Exact state                                        |
 | -------------------------------- | -------------------------------------------------- |
-| Improvement branch               | `improve/judge-first-retrofit`                     |
+| Canonical repository branch      | `main`                                             |
 | Deployable candidate SHA         | `ddd47d0294b89f0d179ff5ab320540a443bed7de`         |
 | Proposed planning base           | `9ac0d764d21c296903471f556376151fe04bceec`         |
 | Immutable release / rollback SHA | `66d6540476bf8f4105db77b29c91bf2df3a8105c`         |

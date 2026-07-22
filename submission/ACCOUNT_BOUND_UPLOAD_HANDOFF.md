@@ -25,7 +25,7 @@ The Version 3 product is public at <https://ghostwell-ai.bohueilin.chatgpt.site>
 2. Select **Create project / Submit a project**.
 3. Copy the project name, tagline, category, description, technologies, repository, live deployment, and Codex `/feedback` Session ID from `submission/DEVPOST.md`.
 4. Set the category to **Work & Productivity**.
-5. Use the exact candidate commit or `improve/judge-first-retrofit` branch URL and the public deployment URL recorded in `submission/DEVPOST.md`; do not imply Version 3 is already merged to the default branch.
+5. Use the canonical repository URL <https://github.com/bohueilin/ghostwell-ai/tree/main>, the separate exact deployed-candidate link, and the public deployment URL recorded in `submission/DEVPOST.md`.
 6. Add the public YouTube URL from step 1.
 7. Upload the final screenshots listed in `submission/SCREENSHOT_MANIFEST.md` if the form requests a gallery.
 8. Preview every field, verify that no draft caveat or placeholder remains, accept the required attestations, and submit.

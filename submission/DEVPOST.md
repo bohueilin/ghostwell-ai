@@ -9,7 +9,8 @@
 - **Project:** GhostWell AI
 - **Tagline:** Find what the map forgot.
 - **Category:** Work & Productivity
-- **Repository:** https://github.com/bohueilin/ghostwell-ai/tree/ddd47d0294b89f0d179ff5ab320540a443bed7de
+- **Repository:** https://github.com/bohueilin/ghostwell-ai/tree/main
+- **Exact deployed source:** https://github.com/bohueilin/ghostwell-ai/tree/ddd47d0294b89f0d179ff5ab320540a443bed7de
 - **Live project:** https://ghostwell-ai.bohueilin.chatgpt.site — public and signed-out verified
 - **Public YouTube demo:** `[YOUTUBE_URL]`
 - **Codex /feedback Session ID:** `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`

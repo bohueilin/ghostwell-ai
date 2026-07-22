@@ -12,7 +12,7 @@ GhostWell never calls an unverified candidate a confirmed well. Its strongest pr
 
 **Immutable rollback:** `66d6540476bf8f4105db77b29c91bf2df3a8105c`
 
-**Public deployment:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Exact candidate:** [`ddd47d0`](https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de) · **Submission branch:** [`improve/judge-first-retrofit`](https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit) · **Historical rollback:** [`build-week-2026-release`](https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release)
+**Public deployment:** [GhostWell AI](https://ghostwell-ai.bohueilin.chatgpt.site) · **Canonical repository:** [`main`](https://github.com/bohueilin/ghostwell-ai/tree/main) · **Exact deployed candidate:** [`ddd47d0`](https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de) · **Historical rollback:** [`build-week-2026-release`](https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release)
 
 ## Why this problem
 
@@ -93,7 +93,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Safety](docs/SAFETY.md), [Evaluation]
 ### Recorded Demo
 
 ```bash
-git clone --branch improve/judge-first-retrofit --single-branch https://github.com/bohueilin/ghostwell-ai.git
+git clone --branch main --single-branch https://github.com/bohueilin/ghostwell-ai.git
 cd ghostwell-ai
 git checkout ddd47d0294b89f0d179ff5ab320540a443bed7de
 npm ci

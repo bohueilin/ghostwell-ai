@@ -8,7 +8,7 @@
 
 **Public Sites release:** Version 3
 
-**Improvement branch:** `improve/judge-first-retrofit`
+**Canonical repository branch:** [`main`](https://github.com/bohueilin/ghostwell-ai/tree/main)
 
 **Current phase:** The judge-first product retrofit is deployed and its exact candidate passed every release gate. Authenticated YouTube publication and Devpost submission/readback remain account-bound actions.
 
@@ -18,12 +18,12 @@
 
 - Public product: <https://ghostwell-ai.bohueilin.chatgpt.site>
 - Exact deployed source: <https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de>
-- Current submission branch: <https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit>
+- Canonical judge-facing source: <https://github.com/bohueilin/ghostwell-ai/tree/main>
 - Historical rollback source: <https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release>
 - Durable Version 3 evidence: [`docs/release-evidence/judge-first-ddd47d/`](docs/release-evidence/judge-first-ddd47d/)
 - Codex `/feedback` Session ID: `019f8331-64fa-79d2-8de1-cfbfda2d3cc3`
 
-The repository default branch may lag this submission branch. Judge-facing source links therefore use the exact candidate commit or `improve/judge-first-retrofit`; they do not imply that Version 3 has already been merged to `main`.
+The default `main` branch is the canonical judge-facing repository. The exact deployed application remains candidate `ddd47d0294b89f0d179ff5ab320540a443bed7de`; later documentation and test commits on `main` do not replace that deployment identity.
 
 ## Version 3 release proof
 

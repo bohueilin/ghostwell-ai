@@ -73,12 +73,12 @@ No `npm audit fix --force` was applied because the proposed remediation includes
 
 - Product: <https://ghostwell-ai.bohueilin.chatgpt.site>
 - Exact candidate source: <https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de>
-- Submission branch: <https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit>
+- Canonical repository: <https://github.com/bohueilin/ghostwell-ai/tree/main>
 - Historical rollback: <https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release>
 - YouTube: pending authenticated publication
 - Devpost: pending authenticated submission/readback
 
-The default branch may lag this submission branch; use the exact commit or branch links above for Version 3 review.
+Use `main` for the complete judge-facing repository and the exact candidate link above when reviewing the deployed application source.
 
 ## Final handoff sequence
 

@@ -41,7 +41,7 @@ The verified V1 MP4 remains the release video. The V2 script package does not au
 
 ## Optional local live GPT-5.6 path
 
-    git clone --branch improve/judge-first-retrofit --single-branch https://github.com/bohueilin/ghostwell-ai.git
+    git clone --branch main --single-branch https://github.com/bohueilin/ghostwell-ai.git
     cd ghostwell-ai
     git checkout ddd47d0294b89f0d179ff5ab320540a443bed7de
     npm ci
@@ -57,6 +57,6 @@ GhostWell is a decision-support prototype for authorized program reviewers. It d
 
 - Live project: https://ghostwell-ai.bohueilin.chatgpt.site — public; signed-out critical path verified
 - Exact deployed source: https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de
-- Current submission branch: https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit
+- Canonical repository: https://github.com/bohueilin/ghostwell-ai/tree/main
 - Historical rollback only: https://github.com/bohueilin/ghostwell-ai/tree/build-week-2026-release
 - Demo video: `[YOUTUBE_URL]`

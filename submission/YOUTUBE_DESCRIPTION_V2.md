@@ -24,7 +24,7 @@ GhostWell is a decision-support prototype for authorized professional workflows.
 
 - Product: https://ghostwell-ai.bohueilin.chatgpt.site
 - Exact candidate source: https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de
-- Submission branch: https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit
+- Canonical repository: https://github.com/bohueilin/ghostwell-ai/tree/main
 
 Built with GPT-5.6 and Codex for OpenAI Build Week 2026. The credential-free path shown here is explicitly labeled Recorded Demo; it does not imply a credential-backed Live run.
 

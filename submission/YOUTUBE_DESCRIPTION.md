@@ -18,7 +18,7 @@ Built with GPT-5.6 Sol, Codex, a typed OpenAI Responses API adapter, an Agents S
 
 - Live demo: https://ghostwell-ai.bohueilin.chatgpt.site
 - Exact candidate source: https://github.com/bohueilin/ghostwell-ai/commit/ddd47d0294b89f0d179ff5ab320540a443bed7de
-- Submission branch: https://github.com/bohueilin/ghostwell-ai/tree/improve/judge-first-retrofit
+- Canonical repository: https://github.com/bohueilin/ghostwell-ai/tree/main
 
 The Recorded Demo's approval event is a server-authored demonstration authority, not authenticated production identity. Live approval fails closed until a trusted server-side reviewer identity integration exists.
 

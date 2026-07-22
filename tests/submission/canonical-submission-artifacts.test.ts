@@ -8,6 +8,9 @@ const DEPLOYED_CANDIDATE = "ddd47d0294b89f0d179ff5ab320540a443bed7de";
 const IMMUTABLE_ROLLBACK = "66d6540476bf8f4105db77b29c91bf2df3a8105c";
 const DEPLOYED_CANDIDATE_LINE = `**Deployed candidate:** \`${DEPLOYED_CANDIDATE}\``;
 const IMMUTABLE_ROLLBACK_LINE = `**Immutable rollback:** \`${IMMUTABLE_ROLLBACK}\``;
+const MAIN_SOURCE_URL = "https://github.com/bohueilin/ghostwell-ai/tree/main";
+const STALE_PUBLICATION_STATE =
+  /improve\/judge-first-retrofit|default branch may lag|(?:not(?: yet)?|no claim(?: that)?|do not imply)[^\n]{0,100}\bmerged\b[^\n]{0,60}(?:the default branch|`?main`?)/i;
 
 const CANONICAL_ARTIFACTS = [
   "README.md",
@@ -17,6 +20,19 @@ const CANONICAL_ARTIFACTS = [
   "submission/FINAL_RELEASE_RECORD.md",
   "submission/JUDGE_TEST_INSTRUCTIONS.md",
   "submission/SCREENSHOT_MANIFEST.md",
+] as const;
+
+const MAIN_PUBLICATION_ARTIFACTS = [
+  "README.md",
+  "STATUS.md",
+  "SUBMISSION_CHECKLIST.md",
+  "GHOSTWELL_AI_STATUS_IMPROVEMENT_DIAGNOSIS_AND_FORWARD_PLAN.md",
+  "submission/ACCOUNT_BOUND_UPLOAD_HANDOFF.md",
+  "submission/DEVPOST.md",
+  "submission/FINAL_RELEASE_RECORD.md",
+  "submission/JUDGE_TEST_INSTRUCTIONS.md",
+  "submission/YOUTUBE_DESCRIPTION.md",
+  "submission/YOUTUBE_DESCRIPTION_V2.md",
 ] as const;
 
 const V2_PRODUCTION_PACKAGE = [
@@ -59,6 +75,49 @@ async function pathExists(relativePath: string): Promise<boolean> {
 }
 
 describe("canonical submission artifacts", () => {
+  it("publishes main as the canonical judge-facing source without stale branch caveats", async () => {
+    const artifacts = await Promise.all(
+      MAIN_PUBLICATION_ARTIFACTS.map(
+        async (relativePath) =>
+          [relativePath, await readArtifact(relativePath)] as const,
+      ),
+    );
+    const missingMainSource = artifacts
+      .filter(([, markdown]) => !markdown.includes(MAIN_SOURCE_URL))
+      .map(([relativePath]) => relativePath);
+    const staleClaims = artifacts.flatMap(([relativePath, markdown]) =>
+      artifactLines(markdown)
+        .filter((line) => STALE_PUBLICATION_STATE.test(line))
+        .map((line) => `${relativePath}: ${line}`),
+    );
+
+    expect(missingMainSource).toEqual([]);
+    expect(staleClaims).toEqual([]);
+  });
+
+  it("pins the Devpost repository and exact deployed-source fields", async () => {
+    const devpostLines = artifactLines(
+      await readArtifact("submission/DEVPOST.md"),
+    );
+
+    expect(devpostLines).toContain(`- **Repository:** ${MAIN_SOURCE_URL}`);
+    expect(devpostLines).toContain(
+      `- **Exact deployed source:** https://github.com/bohueilin/ghostwell-ai/tree/${DEPLOYED_CANDIDATE}`,
+    );
+  });
+
+  it("detects stale default-branch caveat variants", () => {
+    const staleExamples = [
+      "The default branch may lag this submission branch.",
+      "Do not imply Version 3 is already merged to the default branch.",
+      "No claim that it is merged to `main`.",
+    ];
+
+    expect(
+      staleExamples.filter((line) => !STALE_PUBLICATION_STATE.test(line)),
+    ).toEqual([]);
+  });
+
   it("identifies the exact deployed candidate everywhere judges look", async () => {
     const artifacts = await readCanonicalArtifacts();
     const missingCandidate = artifacts
