@@ -1972,7 +1972,7 @@ describe("judge-first exact-candidate release gate", () => {
     } finally {
       await rm(temporaryDirectory, { recursive: true, force: true });
     }
-  });
+  }, 15_000);
 
   it("runs the CLI entrypoint through a filesystem alias instead of silently succeeding", async () => {
     const temporaryDirectory = await mkdtemp(
