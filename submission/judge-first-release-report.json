@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "ghostwell-judge-first-release-gate-v1",
+  "schemaVersion": "ghostwell-judge-first-release-gate-v2",
   "reportStatus": "PENDING_EXTERNAL_EXACT_CANDIDATE_ATTESTATION",
   "candidateSha": null,
   "immutableFallbackSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c",
