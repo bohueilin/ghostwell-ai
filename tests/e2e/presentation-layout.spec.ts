@@ -915,3 +915,65 @@ test("home, presentation, and direct worked case reflow exactly at 195 CSS pixel
     }
   }
 });
+
+test("195 CSS pixel authorization keeps whole words legible and the pending boundary separate", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 195, height: 422 });
+  await page.goto("/present");
+  await page.getByRole("button", { name: /Human authorization/i }).click();
+
+  const heading = page.locator(".presentation-copy h1");
+  await expect(heading).toHaveText("Human authorization");
+  const authorizationWordLines = await heading.evaluate((element) => {
+    const text = element.textContent ?? "";
+    const word = "authorization";
+    const start = text.indexOf(word);
+    const node = element.firstChild;
+    if (!(node instanceof Text) || start < 0) return Number.POSITIVE_INFINITY;
+    const range = document.createRange();
+    range.setStart(node, start);
+    range.setEnd(node, start + word.length);
+    return range.getClientRects().length;
+  });
+  expect(authorizationWordLines).toBe(1);
+
+  const activeStageLabel = page.locator(
+    ".presentation-progress button.is-active b",
+  );
+  const activeLabelWordLines = await activeStageLabel.evaluate((element) => {
+    const text = element.textContent ?? "";
+    const word = "authorization";
+    const start = text.indexOf(word);
+    const node = element.firstChild;
+    if (!(node instanceof Text) || start < 0) return Number.POSITIVE_INFINITY;
+    const range = document.createRange();
+    range.setStart(node, start);
+    range.setEnd(node, start + word.length);
+    return range.getClientRects().length;
+  });
+  expect(activeLabelWordLines).toBe(1);
+
+  const detail = page.locator(".presentation-authorization small");
+  const boundary = page.locator(".presentation-boundary-note");
+  const [detailBox, boundaryBox] = await Promise.all([
+    detail.boundingBox(),
+    boundary.boundingBox(),
+  ]);
+  expect(detailBox).not.toBeNull();
+  expect(boundaryBox).not.toBeNull();
+  expect(boundaryBox!.y).toBeGreaterThanOrEqual(
+    detailBox!.y + detailBox!.height,
+  );
+
+  const reflow = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    viewportWidth: window.innerWidth,
+  }));
+  expect(reflow).toEqual({
+    documentWidth: 195,
+    clientWidth: 195,
+    viewportWidth: 195,
+  });
+});
