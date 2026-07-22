@@ -2,6 +2,18 @@
 
 The public Recorded Demo requires no account, API key, or test credential.
 
+## Judge-first retrofit candidate path
+
+The improvement branch is intentionally not the public deployment until its exact candidate passes the complete release gate. To review it locally:
+
+1. Check out `improve/judge-first-retrofit`, install dependencies, and run the production candidate locally.
+2. On `/`, confirm the first viewport explains the forgotten-map problem, evidence reconciliation, and human-governed trust boundary within five seconds.
+3. Select **Start the 90-second tour**. Verify eight descriptive stages, visible progress, Play/Pause, Back, Next, and Restart. During autoplay, secondary keyboard guidance stays hidden; reduced motion remains step-based.
+4. Select **View a worked case**. Confirm `Synthetic, generalized demonstration`, the evidence chain, Skeptic challenge, policy disposition, limitations, trace preview, and governed-investigation CTA are understandable without authorization.
+5. Confirm the public case exposes no exact coordinates, authorization event, mission details, or operational directions.
+
+The verified V1 MP4 remains the release video. The V2 script package does not authorize a replacement and no V2 MP4 exists.
+
 ## Fast path — no credentials (under three minutes)
 
 1. Open https://ghostwell-ai.bohueilin.chatgpt.site in a clean browser window.

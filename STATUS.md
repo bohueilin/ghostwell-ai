@@ -18,6 +18,15 @@
 
 **Overall release verdict:** **GO for the public product; NO-GO for final competition submission.** The machine disposition is exactly `FIELD_VERIFICATION_RECOMMENDED`. The release gate records 15 passes, two accepted deadline risks, and one blocker: Devpost cannot be submitted or read back without the project owner's authenticated session.
 
+## Judge-first retrofit — branch only, not deployed
+
+- Branch: `improve/judge-first-retrofit`.
+- Immutable public fallback remains `66d6540476bf8f4105db77b29c91bf2df3a8105c`.
+- The homepage, 90-second tour, worked case, Round 4 evidence, and discovery layer are implemented on the improvement branch; the exact release candidate is not frozen in this status note.
+- The V2 media production package is ready at 192 narrated words, 22 caption cues, eight timed beats, and a deterministic 1280×720 thumbnail derived from the cinematic hero.
+- No V2 MP4 was generated. Decision token: `V1_RETAINED_NATURAL_VOICE_UNAVAILABLE`.
+- The new judge-first gate accepts only PASS/FAIL and requires all 19 checks to carry fresh, exact-candidate-SHA evidence. Until that external attestation passes, retain the immutable public baseline.
+
 ## Deadline budget
 
 - Budget at this update: 14h35m to the 16:30 internal target; 15h05m to the hard deadline.

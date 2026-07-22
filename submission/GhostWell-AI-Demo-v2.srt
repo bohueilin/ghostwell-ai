@@ -1,0 +1,106 @@
+1
+00:00:00,000 --> 00:00:03,500
+GhostWell is an evidence system
+for orphan-well review.
+
+2
+00:00:03,700 --> 00:00:07,600
+It reconciles old maps, aerial imagery,
+and public records.
+
+3
+00:00:08,000 --> 00:00:12,800
+First, a historical-map specialist
+isolates archival marks and source dates,
+
+4
+00:00:13,000 --> 00:00:17,800
+never seeing the aerial conclusion or
+deterministic registry result in advance.
+
+5
+00:00:18,000 --> 00:00:22,700
+Next, an aerial specialist inspects
+surface patterns in ordinary RGB imagery,
+
+6
+00:00:23,000 --> 00:00:27,700
+while stating what pixels cannot establish
+about hazards or identity.
+
+7
+00:00:28,000 --> 00:00:32,700
+Deterministic TypeScript checks the
+registry, calculates distance, and reports
+
+8
+00:00:33,000 --> 00:00:37,800
+the nearest generalized record.
+No model is asked to make that judgment.
+
+9
+00:00:38,000 --> 00:00:40,800
+The Skeptic receives validated
+findings.
+
+10
+00:00:40,900 --> 00:00:45,000
+It challenges the leading explanation
+and surfaces contradictions.
+
+11
+00:00:45,100 --> 00:00:49,800
+It asks which missing evidence would
+disprove the case before a team proceeds.
+
+12
+00:00:50,000 --> 00:00:54,000
+Policy checks six fixed rules:
+source strength, registry distance,
+
+13
+00:00:54,100 --> 00:00:55,500
+and open contradiction.
+
+14
+00:00:55,600 --> 00:01:00,300
+Its strongest result recommends field
+verification; it grants no permission.
+
+15
+00:01:00,400 --> 00:01:03,700
+It cannot itself approve access
+or physical action.
+
+16
+00:01:04,000 --> 00:01:08,000
+In Recorded Demo, authorization stays
+visibly separate and pending.
+
+17
+00:01:08,100 --> 00:01:11,900
+No mission is granted. Live authorization
+remains server-gated
+
+18
+00:01:12,000 --> 00:01:16,000
+behind authenticated reviewer authority
+and explicit human approval.
+
+19
+00:01:16,000 --> 00:01:20,600
+Finally, the trace binds source, finding,
+Skeptic challenge and policy result,
+
+20
+00:01:20,700 --> 00:01:22,600
+limits, and the human boundary.
+
+21
+00:01:22,700 --> 00:01:27,000
+GhostWell turns evidence into governed
+investigation infrastructure teams
+
+22
+00:01:27,100 --> 00:01:30,000
+can inspect, audit, and extend with proof.

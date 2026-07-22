@@ -14,6 +14,19 @@
 
 The complete 56-file evidence set, curated proof index, hashes, and exclusions are recorded in `docs/visual-reviews/round-3/manifest.md`. The final release commit is a descendant of the rendered product commit; no product code changed after these captures. Release-document and artifact-only commits do not change the rendered application.
 
+## Judge-first retrofit evidence — branch only
+
+The improvement branch has a separate Round 4 proof set in `docs/visual-reviews/round-4/`. Its independent review is **PASS, 92/100**, every category 9/10 or 10/10, with no P0 or P1 findings. This evidence does not replace the public deployment record until the exact candidate receives fresh signed-out smoke and release attestation.
+
+| Surface        | Viewports / states                                                              | Evidence                                                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage       | 1440×1000, 390×844, 195 CSS px reflow                                           | `home-desktop-1440x1000.png`, `home-mobile-390x844.png`, `home-reflow-195css-2x.png`                                                                                                               |
+| 90-second tour | opening, registry, policy, authorization, trace at 1280×720; 195 CSS px reflow  | `present-opening-1280x720.png`, `present-registry-1280x720.png`, `present-policy-1280x720.png`, `present-authorization-1280x720.png`, `present-trace-1280x720.png`, `present-reflow-195css-2x.png` |
+| Worked case    | 1440×1000, 390×844, 195 CSS px reflow, evidence/Skeptic/policy/trace/locked CTA | `case-desktop-1440x1000.png`, `case-mobile-390x844.png`, `case-reflow-195css-2x.png`, and section captures                                                                                         |
+| V2 thumbnail   | 1280×720 native plus manually inspected 320×180 downsample                      | `submission/VIDEO_THUMBNAIL_V2.png`; SHA-256 `ef6788b3c75c7c9aa154b87dd0346a15f0e21a8d870959800d2e4cee30894a24`                                                                                    |
+
+The V2 thumbnail contains exactly the three approved text elements. The cinematic hero remains dominant, the focal evidence ring remains complete near 61% x / 55% y, and the left scrim preserves headline readability at both inspected sizes.
+
 ## Curated submission proof
 
 | ID  | Route / state                                    | Viewport                | Mode / run state                  | Artifact                                                                       | SHA-256                                                            | Review / accepted defect                                       |

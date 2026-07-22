@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "ghostwell-judge-first-release-gate-v1",
+  "templateStatus": "PENDING_EXTERNAL_EXACT_CANDIDATE_ATTESTATION",
+  "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+  "immutableFallbackSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c",
+  "generatedAt": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+  "checks": [
+    {
+      "id": "hero-conceptual-label",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "screenshot",
+          "detail": "PENDING: bind conceptual-art label evidence to the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "first-viewport-comprehension",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "independent-review",
+          "detail": "PENDING: bind five-second comprehension evidence to the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "truthful-worked-case-cta",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "browser-smoke",
+          "detail": "PENDING: verify truthful worked-case wording on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "responsive-hero-crop",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "screenshot",
+          "detail": "PENDING: verify wide, mobile, and reflow crops on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "coordinate-safety",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run coordinate and public-payload safety checks on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "authorization-mission-integrity",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run authorization and mission-regression checks on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "recorded-live-clarity",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "browser-smoke",
+          "detail": "PENDING: verify Recorded Demo and Live labels cannot be confused."
+        }
+      ]
+    },
+    {
+      "id": "format-lint-type",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run format, lint, and type checks on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "unit-integration",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run all unit and integration tests on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "browser-e2e",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run the complete browser E2E suite on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "rendered-routes",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run rendered-route verification on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "production-build",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: build the exact candidate from a clean state."
+        }
+      ]
+    },
+    {
+      "id": "accessibility-reflow",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "screenshot",
+          "detail": "PENDING: bind accessibility and 195 CSS px reflow evidence to the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "claims-provenance",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run claims and provenance checks on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "metadata-discovery",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: verify metadata, JSON-LD, sitemap, robots, llms.txt, and AI summary."
+        }
+      ]
+    },
+    {
+      "id": "secret-scan",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "command",
+          "detail": "PENDING: run the repository secret scan on the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "candidate-signed-out-smoke",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "browser-smoke",
+          "detail": "PENDING: run signed-out smoke against an isolated deployment of the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "independent-visual-review",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "independent-review",
+          "detail": "PENDING: bind a fresh independent visual score of at least 92/100 to the exact candidate."
+        }
+      ]
+    },
+    {
+      "id": "video-replacement",
+      "status": "FAIL",
+      "decisionToken": "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE",
+      "evidence": [
+        {
+          "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
+          "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
+          "type": "media-attestation",
+          "detail": "PENDING: verify retained submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6."
+        }
+      ]
+    }
+  ]
+}

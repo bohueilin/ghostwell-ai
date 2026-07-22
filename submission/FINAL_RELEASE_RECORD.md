@@ -20,6 +20,17 @@
 
 This record is evidence-led. A pending account-bound write is not converted to a pass based on intent, and the absence of a credential-backed Live run is disclosed rather than inferred.
 
+## Judge-first retrofit addendum — not a release replacement
+
+Work on `improve/judge-first-retrofit` is a candidate-only improvement stream. It does not modify the immutable release source or replace the public deployment recorded below.
+
+- Immutable fallback: `66d6540476bf8f4105db77b29c91bf2df3a8105c`.
+- V2 production package: complete script, teleprompter, 22-cue SRT, shot list, YouTube description, and cinematic thumbnail.
+- V2 MP4: not generated; no provenance-backed natural human narration is available locally.
+- Video decision: `V1_RETAINED_NATURAL_VOICE_UNAVAILABLE`.
+- Release evidence: pending external exact-candidate attestation. The committed JSON and Markdown files are templates and cannot attest their own containing commit.
+- Deployment decision: retain the baseline unless the frozen candidate passes all 19 judge-first checks, including signed-out candidate smoke and a fresh independent visual review at least as strong as 92/100.
+
 ## Release surfaces
 
 | Surface                      | Current value                               | Release state                                                |
