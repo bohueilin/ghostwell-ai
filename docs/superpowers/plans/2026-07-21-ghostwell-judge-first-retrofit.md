@@ -723,7 +723,7 @@ Capture the deployed candidate at the required matched viewports/states, verify 
 Populate every required check with candidate-bound evidence and run:
 
 ```bash
-node scripts/qa/judge-first-release-gate.mjs submission/judge-first-release-evidence.json
+node scripts/qa/judge-first-release-gate.mjs --input submission/judge-first-release-evidence.json
 ```
 
 Expected: exit 0 only when every check is `PASS`.
