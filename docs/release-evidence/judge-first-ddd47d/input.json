@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "ghostwell-judge-first-release-gate-v2",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "immutableFallbackSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c",
+  "generatedAt": "2026-07-22T04:07:03.021Z",
+  "checks": [
+    {
+      "id": "hero-conceptual-label",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.227Z",
+          "type": "screenshot",
+          "detail": "Desktop .png proves the hero is visibly labeled Conceptual illustration.",
+          "artifactPath": "screenshots/home-desktop-1440x1000.png",
+          "artifactScope": "evidence",
+          "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+          "capture": {
+            "id": "home-desktop-1440x1000",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 1440,
+              "height": 1000,
+              "deviceScaleFactor": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-viewport-comprehension",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:09.301Z",
+          "type": "capture-manifest",
+          "detail": "Exact candidate capture manifest covering all 29 release views.",
+          "artifactPath": "screenshots/manifest.json",
+          "artifactScope": "evidence",
+          "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:05:38.408Z",
+          "type": "independent-review",
+          "detail": "Five-second independent review artifact identifies the problem, product, and trust contract.",
+          "artifactPath": "visual-review.json",
+          "artifactScope": "evidence",
+          "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+          "reviewKind": "visual",
+          "reviewerId": "independent-agent-secret-browser-review",
+          "score": 92,
+          "categoryScores": {
+            "immediateComprehension": 10,
+            "originalityArtDirection": 9,
+            "typographyHierarchy": 9,
+            "compositionWhitespace": 9,
+            "evidenceSemantics": 10,
+            "interactionMotion": 9,
+            "productCompleteness": 9,
+            "responsiveAccessibility": 8,
+            "videoReadiness": 9,
+            "restraintCredibility": 10
+          },
+          "p0Count": 0
+        }
+      ]
+    },
+    {
+      "id": "truthful-worked-case-cta",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Signed-out browser proves View a worked case and Synthetic, generalized demonstration.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS truthful worked-case CTA verifier passed.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "responsive-hero-crop",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.227Z",
+          "type": "screenshot",
+          "detail": "Responsive .png comparison covers desktop and mobile with the focal evidence ring preserved.",
+          "artifactPath": "screenshots/home-desktop-1440x1000.png",
+          "artifactScope": "evidence",
+          "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+          "capture": {
+            "id": "home-desktop-1440x1000",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 1440,
+              "height": 1000,
+              "deviceScaleFactor": 1
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.889Z",
+          "type": "screenshot",
+          "detail": "Responsive .png comparison covers desktop and mobile with the focal evidence ring preserved.",
+          "artifactPath": "screenshots/home-mobile-390x844.png",
+          "artifactScope": "evidence",
+          "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f",
+          "capture": {
+            "id": "home-mobile-390x844",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "deviceScaleFactor": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "coordinate-safety",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.232Z",
+          "type": "command",
+          "detail": "npm test -- tests/data/cases.test.ts passed; no public coordinates.",
+          "artifactPath": "commands/coordinate.json",
+          "artifactScope": "evidence",
+          "sha256": "c24cdd228f326c1ff7cef61f96586ab66431f3c8d8419a9b9269ce68df85ef6b",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/data/cases.test.ts"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "authorization-mission-integrity",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:03:56.018Z",
+          "type": "command",
+          "detail": "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts passed; authorization and mission boundaries hold.",
+          "artifactPath": "commands/presentation.json",
+          "artifactScope": "evidence",
+          "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e",
+            "--",
+            "tests/e2e/presentation-layout.spec.ts"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "recorded-live-clarity",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Recorded Demo and Live are unambiguous in signed-out browser evidence.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS verifier passed; Recorded Demo and Live are unambiguous.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "format-lint-type",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:29.631Z",
+          "type": "command",
+          "detail": "npm run format:check passed.",
+          "artifactPath": "commands/format.json",
+          "artifactScope": "evidence",
+          "sha256": "2e8fa0865363a16792e3c3838844fdfa5770d78999e24d953851ed464615eee6",
+          "command": [
+            "npm",
+            "run",
+            "format:check"
+          ],
+          "exitCode": 0
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:30.689Z",
+          "type": "command",
+          "detail": "npm run lint passed.",
+          "artifactPath": "commands/lint.json",
+          "artifactScope": "evidence",
+          "sha256": "2d1657b0ed0cd0b225255613274108198c0f929668c9eff28ed4b36c55956279",
+          "command": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "exitCode": 0
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.876Z",
+          "type": "command",
+          "detail": "npm run typecheck passed.",
+          "artifactPath": "commands/typecheck.json",
+          "artifactScope": "evidence",
+          "sha256": "437c066d3f484f93da44b46b032ab1a1b22932c5d4404349df04ab72f5fbc7fa",
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "unit-integration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:07.008Z",
+          "type": "command",
+          "detail": "npm test passed.",
+          "artifactPath": "commands/unit.json",
+          "artifactScope": "evidence",
+          "sha256": "f30d2a7e312c507ad153de8d2921aec5c24d4945a1f32d395a6febb9c82a85f2",
+          "command": [
+            "npm",
+            "test"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "browser-e2e",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:39.968Z",
+          "type": "command",
+          "detail": "npm run test:e2e passed.",
+          "artifactPath": "commands/e2e.json",
+          "artifactScope": "evidence",
+          "sha256": "6258667adcbcdabd3b9a77d9985012f353e054cbe3a2674d1f027b4b23aea018",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "rendered-routes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:49.352Z",
+          "type": "command",
+          "detail": "npm run test:rendered passed.",
+          "artifactPath": "commands/rendered.json",
+          "artifactScope": "evidence",
+          "sha256": "657e52d2b7c8560efb1cb6703a7a563c23b5b13c34cfffcae77be55fd1e635f4",
+          "command": [
+            "npm",
+            "run",
+            "test:rendered"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "production-build",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:54.781Z",
+          "type": "command",
+          "detail": "npm run build passed.",
+          "artifactPath": "commands/build.json",
+          "artifactScope": "evidence",
+          "sha256": "d9bc190890514b80229aec1add2ac6fa2230b0eabd786b2d8dc2eaf33c8d473e",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "accessibility-reflow",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:03:56.018Z",
+          "type": "command",
+          "detail": "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts accessibility reflow passed.",
+          "artifactPath": "commands/presentation.json",
+          "artifactScope": "evidence",
+          "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e",
+            "--",
+            "tests/e2e/presentation-layout.spec.ts"
+          ],
+          "exitCode": 0
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:11.545Z",
+          "type": "screenshot",
+          "detail": "195 CSS px reflow .png demonstrates no horizontal overflow.",
+          "artifactPath": "screenshots/home-reflow-195x422-css-dpr2.png",
+          "artifactScope": "evidence",
+          "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28",
+          "capture": {
+            "id": "home-reflow-195x422-css-dpr2",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 195,
+              "height": 422,
+              "deviceScaleFactor": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "claims-provenance",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:27.976Z",
+          "type": "command",
+          "detail": "npm test -- tests/guardrails/public-copy.test.ts passed; prohibited claims and provenance controls hold.",
+          "artifactPath": "commands/claims.json",
+          "artifactScope": "evidence",
+          "sha256": "3868768c60a6e15cc52f6103e2f1db2310ce87faec27d1cff2143b7d5b903d2f",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/guardrails/public-copy.test.ts"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "metadata-discovery",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.051Z",
+          "type": "command",
+          "detail": "npm test -- tests/discovery/metadata.test.ts passed; metadata, JSON-LD, sitemap, robots, llms.txt, and AI summary verified.",
+          "artifactPath": "commands/metadata.json",
+          "artifactScope": "evidence",
+          "sha256": "107caab8209ba56db0446a143126284a17d896f8aa216673ab5834e40b238974",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/discovery/metadata.test.ts"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "secret-scan",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:33.985Z",
+          "type": "command",
+          "detail": "Secret scan of tracked files and reachable history completed with 0 findings.",
+          "artifactPath": "commands/secrets.json",
+          "artifactScope": "evidence",
+          "sha256": "687137d912c8568274970e99fca1850c6bcc006389436a6071587e912b7f275c",
+          "command": [
+            "node",
+            "scripts/qa/scan-tracked-secrets.mjs"
+          ],
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "candidate-signed-out-smoke",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Signed-out https:// candidate passed homepage, /present, /case/, /health, authorization, and mission checks.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS verifier passed for homepage, /present, /case/, /health, authorization, and mission boundaries.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "id": "independent-visual-review",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:09.301Z",
+          "type": "capture-manifest",
+          "detail": "Exact candidate capture manifest covering all 29 release views.",
+          "artifactPath": "screenshots/manifest.json",
+          "artifactScope": "evidence",
+          "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:05:38.408Z",
+          "type": "independent-review",
+          "detail": "Independent same-SHA candidate review artifact confirms no baseline regression.",
+          "artifactPath": "visual-review.json",
+          "artifactScope": "evidence",
+          "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+          "reviewKind": "visual",
+          "reviewerId": "independent-agent-secret-browser-review",
+          "score": 92,
+          "categoryScores": {
+            "immediateComprehension": 10,
+            "originalityArtDirection": 9,
+            "typographyHierarchy": 9,
+            "compositionWhitespace": 9,
+            "evidenceSemantics": 10,
+            "interactionMotion": 9,
+            "productCompleteness": 9,
+            "responsiveAccessibility": 8,
+            "videoReadiness": 9,
+            "restraintCredibility": 10
+          },
+          "p0Count": 0
+        }
+      ]
+    },
+    {
+      "id": "video-replacement",
+      "status": "PASS",
+      "decisionToken": "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:07:03.021Z",
+          "type": "media-attestation",
+          "detail": "Verified V1 media retained at the exact approved hash.",
+          "artifactPath": "submission/GhostWell-AI-Demo.mp4",
+          "artifactScope": "repository",
+          "sha256": "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6"
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:27.259Z",
+          "type": "command",
+          "detail": "Candidate-bound test ! -e submission/GhostWell-AI-Demo-v2.mp4 exited 0; V2 MP4 is absent.",
+          "artifactPath": "commands/v2-absent.json",
+          "artifactScope": "evidence",
+          "sha256": "920caf55c75171dddd9ec935aba1cd0eacce50ba21f8fac088c0633617519d4d",
+          "command": [
+            "/bin/test",
+            "!",
+            "-e",
+            "submission/GhostWell-AI-Demo-v2.mp4"
+          ],
+          "exitCode": 0
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:07:03.021Z",
+          "type": "decision-record",
+          "detail": "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE because eligible natural human narration is unavailable."
+        }
+      ]
+    }
+  ]
+}

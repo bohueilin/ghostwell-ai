@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "ghostwell-command-evidence-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadBefore": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadAfter": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryRoot": "/private/tmp/ghostwell-release.uvkJT3",
+  "startedAt": "2026-07-22T04:02:27.253Z",
+  "finishedAt": "2026-07-22T04:02:27.259Z",
+  "command": [
+    "/bin/test",
+    "!",
+    "-e",
+    "submission/GhostWell-AI-Demo-v2.mp4"
+  ],
+  "environment": {},
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

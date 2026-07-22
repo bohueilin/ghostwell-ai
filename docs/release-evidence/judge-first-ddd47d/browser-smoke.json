@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "ghostwell-signed-out-browser-smoke-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadBefore": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadAfter": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryRoot": "/private/tmp/ghostwell-release.uvkJT3",
+  "baseUrl": "https://127.0.0.1:4443/",
+  "browser": "chromium",
+  "signedOut": true,
+  "initialStorage": {
+    "cookieCount": 0,
+    "originCount": 0
+  },
+  "finalStorage": {
+    "cookieCount": 0,
+    "originCount": 0
+  },
+  "candidateIdentity": {
+    "status": "ok",
+    "service": "ghostwell",
+    "mode": "recorded",
+    "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de"
+  },
+  "startedAt": "2026-07-22T04:01:11.895Z",
+  "finishedAt": "2026-07-22T04:01:15.434Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/",
+      "sameHttpsOrigin": true
+    },
+    {
+      "path": "/present",
+      "status": 200,
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/present",
+      "sameHttpsOrigin": true
+    },
+    {
+      "path": "/case/gw-strong-candidate",
+      "status": 200,
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/case/gw-strong-candidate",
+      "sameHttpsOrigin": true
+    },
+    {
+      "path": "/investigate",
+      "status": 200,
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/investigate",
+      "sameHttpsOrigin": true
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/health",
+      "sameHttpsOrigin": true
+    }
+  ],
+  "apiChecks": [
+    {
+      "id": "recorded-investigation",
+      "method": "POST",
+      "path": "/api/investigations",
+      "status": 200,
+      "outcome": "RECORDED_RUN_CREATED",
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/investigations",
+      "sameHttpsOrigin": true
+    },
+    {
+      "id": "forged-mission-rejected",
+      "method": "POST",
+      "path": "/api/missions",
+      "status": 400,
+      "outcome": "INVALID_MISSION_REQUEST",
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/missions",
+      "sameHttpsOrigin": true
+    },
+    {
+      "id": "preapproval-mission-rejected",
+      "method": "POST",
+      "path": "/api/missions",
+      "status": 409,
+      "outcome": "MISSION_NOT_AUTHORIZED",
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/missions",
+      "sameHttpsOrigin": true
+    },
+    {
+      "id": "unauthorized-approval-rejected",
+      "method": "POST",
+      "path": "/api/missions/approvals",
+      "status": 400,
+      "outcome": "INVALID_APPROVAL_REQUEST",
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/missions/approvals",
+      "sameHttpsOrigin": true
+    },
+    {
+      "id": "live-without-key-rejected",
+      "method": "POST",
+      "path": "/api/investigations",
+      "status": 503,
+      "outcome": "LIVE_MODE_UNAVAILABLE",
+      "passed": true,
+      "finalUrl": "https://127.0.0.1:4443/api/investigations",
+      "sameHttpsOrigin": true
+    }
+  ],
+  "assertions": {
+    "homepageContract": true,
+    "truthfulWorkedCaseCta": true,
+    "exactSyntheticDisclosure": true,
+    "recordedLiveUnambiguous": true,
+    "authorizationPending": true,
+    "missionLocked": true,
+    "sameHttpsOrigin": true,
+    "exactCandidateIdentity": true,
+    "signedOutApiSafety": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": []
+}

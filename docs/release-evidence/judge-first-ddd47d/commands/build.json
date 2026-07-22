@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "ghostwell-command-evidence-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadBefore": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadAfter": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryRoot": "/private/tmp/ghostwell-release.uvkJT3",
+  "startedAt": "2026-07-22T04:04:52.992Z",
+  "finishedAt": "2026-07-22T04:04:54.781Z",
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "environment": {},
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "\n> ghostwell-ai@0.1.0 build\n> WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build\n\n\n  vinext build  (Vite 8.0.13)\n\n[1/5] analyze client references...\n\u001b[2K\rtransforming...✓ 490 modules transformed.\nrendering chunks...\n✓ built in 247ms\n[2/5] analyze server references...\n\u001b[2K\rtransforming...✓ 206 modules transformed.\nrendering chunks...\n✓ built in 79ms\n[3/5] build rsc environment...\n\u001b[2K\rtransforming...✓ 496 modules transformed.\nrendering chunks...\ncomputing gzip size...\n✓ built in 359ms\n[4/5] build client environment...\n\u001b[2K\rtransforming...✓ 213 modules transformed.\nrendering chunks...\ncomputing gzip size...\n✓ built in 106ms\n[5/5] build ssr environment...\n\u001b[2K\rtransforming...✓ 212 modules transformed.\nrendering chunks...\ncomputing gzip size...\n✓ built in 145ms\n\u001b[0m\n  Route (app)\n  ┌ ? /                      \n  ├ λ /ai-summary.json       \n  ├ λ /api/health            \n  ├ λ /api/investigations    \n  ├ λ /api/missions          \n  ├ λ /api/missions/approvals\n  ├ ? /build-with-codex      \n  ├ ƒ /case/:id              \n  ├ ? /impact                \n  ├ ? /investigate           \n  ├ λ /llms.txt              \n  ├ ? /method                \n  └ ? /present               \n\n  λ API  ƒ Dynamic  ? Unknown\n\n  ? Some routes could not be classified. vinext currently uses static analysis\n    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.\n    Automatic classification will be improved in a future release.\n\n  Build complete. Run `vinext start` to start the production server.\n\n",
+  "stderr": "",
+  "stdoutSha256": "9dc698a1f612bdea284f9e474abd0a96139192775ddf76a91bfb4450aaaf2942",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

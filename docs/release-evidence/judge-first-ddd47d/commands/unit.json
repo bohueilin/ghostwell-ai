@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "ghostwell-command-evidence-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadBefore": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadAfter": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryRoot": "/private/tmp/ghostwell-release.uvkJT3",
+  "startedAt": "2026-07-22T04:04:02.468Z",
+  "finishedAt": "2026-07-22T04:04:07.008Z",
+  "command": [
+    "npm",
+    "test"
+  ],
+  "environment": {},
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "\n> ghostwell-ai@0.1.0 test\n> vitest run\n\n\n RUN  v4.1.10 /private/tmp/ghostwell-release.uvkJT3\n\n\n Test Files  38 passed (38)\n      Tests  277 passed (277)\n   Start at  21:04:02\n   Duration  4.24s (transform 1.05s, setup 0ms, import 2.39s, tests 7.76s, environment 2ms)\n\n",
+  "stderr": "",
+  "stdoutSha256": "c4ce18f93773a3910b9b83f085bcfc15108d7470c59b45b97d557215988feb44",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

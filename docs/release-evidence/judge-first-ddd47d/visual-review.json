@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "ghostwell-independent-visual-review-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "reviewerId": "independent-agent-secret-browser-review",
+  "reviewedAt": "2026-07-22T04:05:38.408Z",
+  "score": 92,
+  "categoryScores": {
+    "immediateComprehension": 10,
+    "originalityArtDirection": 9,
+    "typographyHierarchy": 9,
+    "compositionWhitespace": 9,
+    "evidenceSemantics": 10,
+    "interactionMotion": 9,
+    "productCompleteness": 9,
+    "responsiveAccessibility": 8,
+    "videoReadiness": 9,
+    "restraintCredibility": 10
+  },
+  "p0Count": 0,
+  "p1Count": 2,
+  "p1Findings": [
+    "At 195 CSS px, tour stages 2–3 retain desktop-oriented artwork overlays; safety/source bands overlap or clip while narrative and controls remain readable.",
+    "The worked-case evidence composite lower safety ticker clips at split and frame edges, adding non-blocking visual noise."
+  ],
+  "baseline": {
+    "candidateSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c",
+    "score": 92,
+    "noRegression": true
+  },
+  "fiveSecondAssessment": {
+    "passed": true,
+    "problem": "Historical orphan-well records can disappear from modern maps and databases.",
+    "product": "GhostWell reconciles historical maps, aerial imagery, and public records to prioritize safe field verification.",
+    "trust": "Specialists verify, policy decides, humans authorize, and the trace proves the boundary; the hero is conceptual and the case is explicitly synthetic."
+  },
+  "captureManifestSha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b"
+}

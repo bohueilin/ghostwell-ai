@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "ghostwell-command-evidence-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadBefore": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryHeadAfter": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "repositoryRoot": "/private/tmp/ghostwell-release.uvkJT3",
+  "startedAt": "2026-07-22T04:02:27.254Z",
+  "finishedAt": "2026-07-22T04:02:30.689Z",
+  "command": [
+    "npm",
+    "run",
+    "lint"
+  ],
+  "environment": {},
+  "exitCode": 0,
+  "signal": null,
+  "stdout": "\n> ghostwell-ai@0.1.0 lint\n> eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .worktrees\n\n",
+  "stderr": "",
+  "stdoutSha256": "e5f05dc59df4f00413b7c38045f4f58c98dc8df0be5cbb9721c2d2a5468ad5b7",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": "ghostwell-judge-first-release-gate-v2",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "immutableFallbackSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c",
+  "generatedAt": "2026-07-22T04:07:03.021Z",
+  "overallStatus": "PASS",
+  "fallbackDecision": "EXACT_CANDIDATE_ELIGIBLE_FOR_RELEASE_DECISION",
+  "evidenceVerification": {
+    "status": "VERIFIED",
+    "uniqueArtifactCount": 21,
+    "uniqueCommandCount": 14
+  },
+  "evidenceFreshness": {
+    "maximumAgeHours": 24,
+    "futureToleranceMinutes": 5
+  },
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "hero-conceptual-label",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.227Z",
+          "type": "screenshot",
+          "detail": "Desktop .png proves the hero is visibly labeled Conceptual illustration.",
+          "artifactPath": "screenshots/home-desktop-1440x1000.png",
+          "artifactScope": "evidence",
+          "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+          "capture": {
+            "id": "home-desktop-1440x1000",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 1440,
+              "height": 1000,
+              "deviceScaleFactor": 1
+            }
+          },
+          "artifactVerification": {
+            "artifactPath": "screenshots/home-desktop-1440x1000.png",
+            "artifactScope": "evidence",
+            "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+            "sizeBytes": 1439773,
+            "verification": "HASH_VERIFIED",
+            "screenshotVerification": {
+              "format": "png",
+              "width": 1440,
+              "height": 1000,
+              "entropy": 5.537132967592697
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-viewport-comprehension",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:09.301Z",
+          "type": "capture-manifest",
+          "detail": "Exact candidate capture manifest covering all 29 release views.",
+          "artifactPath": "screenshots/manifest.json",
+          "artifactScope": "evidence",
+          "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+          "artifactVerification": {
+            "artifactPath": "screenshots/manifest.json",
+            "artifactScope": "evidence",
+            "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+            "sizeBytes": 23042,
+            "verification": "HASH_VERIFIED",
+            "captureManifestVerification": {
+              "schemaVersion": "ghostwell-exact-candidate-capture-v1",
+              "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+              "captureCount": 29,
+              "captures": {
+                "home-desktop-1440x1000.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1000
+                  },
+                  "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49"
+                },
+                "home-mobile-390x844.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f"
+                },
+                "home-reflow-195x422-css-dpr2.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28"
+                },
+                "home-faq-desktop.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1260
+                  },
+                  "sha256": "8ea8c7842044287adfddd736cd2d9f140cb21413c58a9d6e2be3342d4f7fc07d"
+                },
+                "present-01-the-forgotten-record-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "a662b6bc795183fdd2b50be80dd2659aea72370290c7ad1e9c633e8b8aef0a27"
+                },
+                "present-02-historical-evidence-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "2286196b48b4f8b2cb71f8651a5c04a05f5a81ad452760ff98404973b1a111d1"
+                },
+                "present-03-aerial-evidence-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "7ef71a546b2448f3118dd0262b3b3d0e23beb9019eed9c97f35326f015b1febc"
+                },
+                "present-04-registry-check-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "dd9bb094a29d7edc5656b0a9993a2b1d802a33c330701c0953a5d253eda1f80e"
+                },
+                "present-05-skeptic-challenge-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "c2d788b9f1a92108db1a067714ef4c96b033f7b1e7c718530ca78b2e720fa8dd"
+                },
+                "present-06-policy-gate-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "17b196657d0af96a4ef87b8615c2a0bdc1551c4fe0df4e394af61622cf63ac29"
+                },
+                "present-07-human-authorization-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "601a295f45c33f46d51e4482940378422dddb3241dd128dfc99c3b1246cf34aa"
+                },
+                "present-08-trace-and-outcome-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "24f11753b77e78a6b7b28bdd294633425ad461e7ad7f1e0013919cdaa93e46f5"
+                },
+                "present-01-the-forgotten-record-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2296
+                  },
+                  "sha256": "1bc4cd1319d3c737b3c58efd6d6b63e9d8fa697e86e3ba814e956971e14c01f6"
+                },
+                "present-02-historical-evidence-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2296
+                  },
+                  "sha256": "ce9c8160ae909bed5cae090ed4f0a4d4d82d1a26ab38776c4adf7b35c14a047e"
+                },
+                "present-03-aerial-evidence-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2218
+                  },
+                  "sha256": "50d3b3705705996606cdc703f3a67cdb749586f57c084c3a18913b174c7072e8"
+                },
+                "present-04-registry-check-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2218
+                  },
+                  "sha256": "0a51ea5e4596d735f54a52facd2557ffd70f0ff4c837d640f6d061ecf8b9e0c4"
+                },
+                "present-05-skeptic-challenge-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2372
+                  },
+                  "sha256": "865f204165c5881e5a99e8999c1dfc16eaac2e29cffdf5f8fb0c5eb63240bf63"
+                },
+                "present-06-policy-gate-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2542
+                  },
+                  "sha256": "12a0d0481c60da717c3be89611859424303a596043ea1495c3c513cf1c14ea5f"
+                },
+                "present-07-human-authorization-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2380
+                  },
+                  "sha256": "2f7c24d29bb51d7928085e180ead101743212a95d8eae4cc7c6383a0b28f2489"
+                },
+                "present-08-trace-and-outcome-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2266
+                  },
+                  "sha256": "67c700a9554adbf4dd8d334fcfb9cdf9d7408d821ae04e28cf219e3009dbc277"
+                },
+                "case-desktop-1440x1000.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1000
+                  },
+                  "sha256": "96f05ae689efd378dd16e7b1892c17f0833e3f6d0c52cb0e86bd91ac47c84b85"
+                },
+                "case-mobile-390x844.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "f608518f162590b43e389c01cc37814cde8e5ee463886dba0d9046d7c8b14dcc"
+                },
+                "case-reflow-195x422-css-dpr2.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "0f0b03140733091e9bdb145d6794b3120b83bf60a48eff3eaba4c598976564f7"
+                },
+                "case-evidence-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1294
+                  },
+                  "sha256": "f4dc56f6dd05582864817045f086e9c8aae830ed3698dd433eec7b4bc3ece9c6"
+                },
+                "case-skeptic-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 510
+                  },
+                  "sha256": "19faff00ad90a3caf4b6400ebe6bf6971967094ce9de104a3b1a957cfd3c7e10"
+                },
+                "case-policy-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 657
+                  },
+                  "sha256": "64ccf849acfc46dfe6b6a930aeb9a0cda3b71b3ca7193534b9bcfdb83fb22fb9"
+                },
+                "case-trace-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 543
+                  },
+                  "sha256": "47c9f869bdb5673d5133de6db137392d8e2d0c845b7ed0a751f3aab31b24b001"
+                },
+                "case-locked-mission-boundary-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 400
+                  },
+                  "sha256": "19897c4ea8a3f7a3ec6fceecc6df3f8258b03893d09b9cef6da73409756811fa"
+                },
+                "case-governed-investigation-cta-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 205
+                  },
+                  "sha256": "f280af838b92c67df6ce35136ece5dedcec55691a889ade47559a9114649b73f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:05:38.408Z",
+          "type": "independent-review",
+          "detail": "Five-second independent review artifact identifies the problem, product, and trust contract.",
+          "artifactPath": "visual-review.json",
+          "artifactScope": "evidence",
+          "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+          "reviewKind": "visual",
+          "reviewerId": "independent-agent-secret-browser-review",
+          "score": 92,
+          "categoryScores": {
+            "immediateComprehension": 10,
+            "originalityArtDirection": 9,
+            "typographyHierarchy": 9,
+            "compositionWhitespace": 9,
+            "evidenceSemantics": 10,
+            "interactionMotion": 9,
+            "productCompleteness": 9,
+            "responsiveAccessibility": 8,
+            "videoReadiness": 9,
+            "restraintCredibility": 10
+          },
+          "p0Count": 0,
+          "artifactVerification": {
+            "artifactPath": "visual-review.json",
+            "artifactScope": "evidence",
+            "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+            "sizeBytes": 1589,
+            "verification": "HASH_VERIFIED",
+            "independentReviewVerification": {
+              "schemaVersion": "ghostwell-independent-visual-review-v1",
+              "reviewerId": "independent-agent-secret-browser-review",
+              "score": 92,
+              "p0Count": 0,
+              "reviewedAt": "2026-07-22T04:05:38.408Z",
+              "captureManifestSha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+              "fiveSecondAssessmentPassed": true,
+              "noBaselineRegression": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "truthful-worked-case-cta",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Signed-out browser proves View a worked case and Synthetic, generalized demonstration.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+          "artifactVerification": {
+            "artifactPath": "browser-smoke.json",
+            "artifactScope": "evidence",
+            "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+            "sizeBytes": 3539,
+            "verification": "HASH_VERIFIED",
+            "browserSmokeVerification": {
+              "schemaVersion": "ghostwell-signed-out-browser-smoke-v1",
+              "baseUrl": "https://127.0.0.1:4443/",
+              "browser": "chromium",
+              "signedOut": true,
+              "routeCount": 5,
+              "apiCheckCount": 5,
+              "candidateIdentity": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+              "sameHttpsOrigin": true,
+              "finishedAt": "2026-07-22T04:01:15.434Z"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS truthful worked-case CTA verifier passed.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "exitCode": 0,
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "artifactVerification": {
+            "artifactPath": "commands/signedout.json",
+            "artifactScope": "evidence",
+            "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+            "sizeBytes": 935,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.254Z",
+              "finishedAt": "2026-07-22T04:02:31.250Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "environment": {
+                "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+              },
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/bin/node",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:37.331Z",
+              "finishedAt": "2026-07-22T04:09:40.845Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "responsive-hero-crop",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.227Z",
+          "type": "screenshot",
+          "detail": "Responsive .png comparison covers desktop and mobile with the focal evidence ring preserved.",
+          "artifactPath": "screenshots/home-desktop-1440x1000.png",
+          "artifactScope": "evidence",
+          "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+          "capture": {
+            "id": "home-desktop-1440x1000",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 1440,
+              "height": 1000,
+              "deviceScaleFactor": 1
+            }
+          },
+          "artifactVerification": {
+            "artifactPath": "screenshots/home-desktop-1440x1000.png",
+            "artifactScope": "evidence",
+            "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+            "sizeBytes": 1439773,
+            "verification": "HASH_VERIFIED",
+            "screenshotVerification": {
+              "format": "png",
+              "width": 1440,
+              "height": 1000,
+              "entropy": 5.537132967592697
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:10.889Z",
+          "type": "screenshot",
+          "detail": "Responsive .png comparison covers desktop and mobile with the focal evidence ring preserved.",
+          "artifactPath": "screenshots/home-mobile-390x844.png",
+          "artifactScope": "evidence",
+          "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f",
+          "capture": {
+            "id": "home-mobile-390x844",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "deviceScaleFactor": 1
+            }
+          },
+          "artifactVerification": {
+            "artifactPath": "screenshots/home-mobile-390x844.png",
+            "artifactScope": "evidence",
+            "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f",
+            "sizeBytes": 343304,
+            "verification": "HASH_VERIFIED",
+            "screenshotVerification": {
+              "format": "png",
+              "width": 390,
+              "height": 844,
+              "entropy": 5.435051401655073
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "coordinate-safety",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.232Z",
+          "type": "command",
+          "detail": "npm test -- tests/data/cases.test.ts passed; no public coordinates.",
+          "artifactPath": "commands/coordinate.json",
+          "artifactScope": "evidence",
+          "sha256": "c24cdd228f326c1ff7cef61f96586ab66431f3c8d8419a9b9269ce68df85ef6b",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/data/cases.test.ts"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/coordinate.json",
+            "artifactScope": "evidence",
+            "sha256": "c24cdd228f326c1ff7cef61f96586ab66431f3c8d8419a9b9269ce68df85ef6b",
+            "sizeBytes": 1051,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/data/cases.test.ts"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.252Z",
+              "finishedAt": "2026-07-22T04:02:28.232Z",
+              "stdoutSha256": "2cb1d44714ef7a68cba262bc5e8914b602aa34a8d3d8119909f1518894b2b2cf",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/data/cases.test.ts"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:40.864Z",
+              "finishedAt": "2026-07-22T04:09:41.403Z",
+              "stdoutSha256": "6522e2d693330315b7d77f285cd1bcbda39a083a2ad65e7c0c747cb98aae5fec",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "authorization-mission-integrity",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:03:56.018Z",
+          "type": "command",
+          "detail": "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts passed; authorization and mission boundaries hold.",
+          "artifactPath": "commands/presentation.json",
+          "artifactScope": "evidence",
+          "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e",
+            "--",
+            "tests/e2e/presentation-layout.spec.ts"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/presentation.json",
+            "artifactScope": "evidence",
+            "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+            "sizeBytes": 7809,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "test:e2e",
+                "--",
+                "tests/e2e/presentation-layout.spec.ts"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:03:27.705Z",
+              "finishedAt": "2026-07-22T04:03:56.018Z",
+              "stdoutSha256": "63a83b313477df48682995d432aadbc99fe4c7b90ea47d938064b21c7cbf5e64",
+              "stderrSha256": "6ec5f40b1b9546872f205fb56c0aca92c7d915b2022703f22b1292a057d459cb"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "test:e2e",
+                "--",
+                "tests/e2e/presentation-layout.spec.ts"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:41.422Z",
+              "finishedAt": "2026-07-22T04:10:09.579Z",
+              "stdoutSha256": "34c7490da6f198b5a15b3cac01daa22196c7e748727c41b6d9532ee51614b6a1",
+              "stderrSha256": "38f4d97a2ab93a01a7e48237d72394dec536c1e8a78b84af01cea010e821323b"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "recorded-live-clarity",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Recorded Demo and Live are unambiguous in signed-out browser evidence.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+          "artifactVerification": {
+            "artifactPath": "browser-smoke.json",
+            "artifactScope": "evidence",
+            "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+            "sizeBytes": 3539,
+            "verification": "HASH_VERIFIED",
+            "browserSmokeVerification": {
+              "schemaVersion": "ghostwell-signed-out-browser-smoke-v1",
+              "baseUrl": "https://127.0.0.1:4443/",
+              "browser": "chromium",
+              "signedOut": true,
+              "routeCount": 5,
+              "apiCheckCount": 5,
+              "candidateIdentity": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+              "sameHttpsOrigin": true,
+              "finishedAt": "2026-07-22T04:01:15.434Z"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS verifier passed; Recorded Demo and Live are unambiguous.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "exitCode": 0,
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "artifactVerification": {
+            "artifactPath": "commands/signedout.json",
+            "artifactScope": "evidence",
+            "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+            "sizeBytes": 935,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.254Z",
+              "finishedAt": "2026-07-22T04:02:31.250Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "environment": {
+                "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+              },
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/bin/node",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:37.331Z",
+              "finishedAt": "2026-07-22T04:09:40.845Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "format-lint-type",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:29.631Z",
+          "type": "command",
+          "detail": "npm run format:check passed.",
+          "artifactPath": "commands/format.json",
+          "artifactScope": "evidence",
+          "sha256": "2e8fa0865363a16792e3c3838844fdfa5770d78999e24d953851ed464615eee6",
+          "command": [
+            "npm",
+            "run",
+            "format:check"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/format.json",
+            "artifactScope": "evidence",
+            "sha256": "2e8fa0865363a16792e3c3838844fdfa5770d78999e24d953851ed464615eee6",
+            "sizeBytes": 854,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "format:check"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.253Z",
+              "finishedAt": "2026-07-22T04:02:29.631Z",
+              "stdoutSha256": "2d95a7a6d5776045053e13dff63603db10135a7d63db162ec0ee6b21cea279e8",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "format:check"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:09.599Z",
+              "finishedAt": "2026-07-22T04:10:11.403Z",
+              "stdoutSha256": "2d95a7a6d5776045053e13dff63603db10135a7d63db162ec0ee6b21cea279e8",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:30.689Z",
+          "type": "command",
+          "detail": "npm run lint passed.",
+          "artifactPath": "commands/lint.json",
+          "artifactScope": "evidence",
+          "sha256": "2d1657b0ed0cd0b225255613274108198c0f929668c9eff28ed4b36c55956279",
+          "command": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/lint.json",
+            "artifactScope": "evidence",
+            "sha256": "2d1657b0ed0cd0b225255613274108198c0f929668c9eff28ed4b36c55956279",
+            "sizeBytes": 833,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "lint"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.254Z",
+              "finishedAt": "2026-07-22T04:02:30.689Z",
+              "stdoutSha256": "e5f05dc59df4f00413b7c38045f4f58c98dc8df0be5cbb9721c2d2a5468ad5b7",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "lint"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:11.422Z",
+              "finishedAt": "2026-07-22T04:10:13.400Z",
+              "stdoutSha256": "e5f05dc59df4f00413b7c38045f4f58c98dc8df0be5cbb9721c2d2a5468ad5b7",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.876Z",
+          "type": "command",
+          "detail": "npm run typecheck passed.",
+          "artifactPath": "commands/typecheck.json",
+          "artifactScope": "evidence",
+          "sha256": "437c066d3f484f93da44b46b032ab1a1b22932c5d4404349df04ab72f5fbc7fa",
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/typecheck.json",
+            "artifactScope": "evidence",
+            "sha256": "437c066d3f484f93da44b46b032ab1a1b22932c5d4404349df04ab72f5fbc7fa",
+            "sizeBytes": 774,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "typecheck"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.255Z",
+              "finishedAt": "2026-07-22T04:02:28.876Z",
+              "stdoutSha256": "a6921f9a4c24e19927b00f4519106384f0dccf34ae6bb9c470d53ac391a24b58",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "typecheck"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:13.419Z",
+              "finishedAt": "2026-07-22T04:10:14.362Z",
+              "stdoutSha256": "a6921f9a4c24e19927b00f4519106384f0dccf34ae6bb9c470d53ac391a24b58",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit-integration",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:07.008Z",
+          "type": "command",
+          "detail": "npm test passed.",
+          "artifactPath": "commands/unit.json",
+          "artifactScope": "evidence",
+          "sha256": "f30d2a7e312c507ad153de8d2921aec5c24d4945a1f32d395a6febb9c82a85f2",
+          "command": [
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/unit.json",
+            "artifactScope": "evidence",
+            "sha256": "f30d2a7e312c507ad153de8d2921aec5c24d4945a1f32d395a6febb9c82a85f2",
+            "sizeBytes": 988,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "test"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:04:02.468Z",
+              "finishedAt": "2026-07-22T04:04:07.008Z",
+              "stdoutSha256": "c4ce18f93773a3910b9b83f085bcfc15108d7470c59b45b97d557215988feb44",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "test"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:14.382Z",
+              "finishedAt": "2026-07-22T04:10:18.626Z",
+              "stdoutSha256": "74678dd96c20f896bca3ef8bf57d28ad3d9c2728e806f2b7cff4a860156cf130",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "browser-e2e",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:39.968Z",
+          "type": "command",
+          "detail": "npm run test:e2e passed.",
+          "artifactPath": "commands/e2e.json",
+          "artifactScope": "evidence",
+          "sha256": "6258667adcbcdabd3b9a77d9985012f353e054cbe3a2674d1f027b4b23aea018",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/e2e.json",
+            "artifactScope": "evidence",
+            "sha256": "6258667adcbcdabd3b9a77d9985012f353e054cbe3a2674d1f027b4b23aea018",
+            "sizeBytes": 12253,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "test:e2e"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:04:10.495Z",
+              "finishedAt": "2026-07-22T04:04:39.968Z",
+              "stdoutSha256": "a07ceed09f74da474eb6cd865ec8f2399cddda2ed9803114ff2dc37890840cdb",
+              "stderrSha256": "a7389d7de2895860e45009dbd8fe6d4dede6652228dc67e351a5a3bd020c955a"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "test:e2e"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:18.646Z",
+              "finishedAt": "2026-07-22T04:10:47.985Z",
+              "stdoutSha256": "f2197e678bd116c62d713c8f8216f627f5f29ad2d8b2c19fb58fd0afdab67fa0",
+              "stderrSha256": "fbee59f3968c41121ec9b73f193eebe65c5cf96e69c76127cbcd81c613cf90a5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rendered-routes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:49.352Z",
+          "type": "command",
+          "detail": "npm run test:rendered passed.",
+          "artifactPath": "commands/rendered.json",
+          "artifactScope": "evidence",
+          "sha256": "657e52d2b7c8560efb1cb6703a7a563c23b5b13c34cfffcae77be55fd1e635f4",
+          "command": [
+            "npm",
+            "run",
+            "test:rendered"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/rendered.json",
+            "artifactScope": "evidence",
+            "sha256": "657e52d2b7c8560efb1cb6703a7a563c23b5b13c34cfffcae77be55fd1e635f4",
+            "sizeBytes": 5387,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "test:rendered"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:04:46.228Z",
+              "finishedAt": "2026-07-22T04:04:49.352Z",
+              "stdoutSha256": "eb419972dd6efcfe331db822d03666bd93086277898dfb0518d640c1a65c5c1f",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "test:rendered"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:48.004Z",
+              "finishedAt": "2026-07-22T04:10:51.066Z",
+              "stdoutSha256": "2c5a15fd69393e14841350dd47c6e62e0fed287032ee27bc69320ada1e75ca1b",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "production-build",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:04:54.781Z",
+          "type": "command",
+          "detail": "npm run build passed.",
+          "artifactPath": "commands/build.json",
+          "artifactScope": "evidence",
+          "sha256": "d9bc190890514b80229aec1add2ac6fa2230b0eabd786b2d8dc2eaf33c8d473e",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/build.json",
+            "artifactScope": "evidence",
+            "sha256": "d9bc190890514b80229aec1add2ac6fa2230b0eabd786b2d8dc2eaf33c8d473e",
+            "sizeBytes": 2375,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "build"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:04:52.992Z",
+              "finishedAt": "2026-07-22T04:04:54.781Z",
+              "stdoutSha256": "9dc698a1f612bdea284f9e474abd0a96139192775ddf76a91bfb4450aaaf2942",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "build"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:51.085Z",
+              "finishedAt": "2026-07-22T04:10:52.861Z",
+              "stdoutSha256": "be7a1499f766e101db5ca52fc31c2f4bf9d577fc7a38e4e841006970d52063c2",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "accessibility-reflow",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:03:56.018Z",
+          "type": "command",
+          "detail": "npm run test:e2e -- tests/e2e/presentation-layout.spec.ts accessibility reflow passed.",
+          "artifactPath": "commands/presentation.json",
+          "artifactScope": "evidence",
+          "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+          "command": [
+            "npm",
+            "run",
+            "test:e2e",
+            "--",
+            "tests/e2e/presentation-layout.spec.ts"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/presentation.json",
+            "artifactScope": "evidence",
+            "sha256": "bb598cd83bd264664bf8295dca1a6d46f6d52e2caa3d4f166e004d492aef6f79",
+            "sizeBytes": 7809,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "run",
+                "test:e2e",
+                "--",
+                "tests/e2e/presentation-layout.spec.ts"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:03:27.705Z",
+              "finishedAt": "2026-07-22T04:03:56.018Z",
+              "stdoutSha256": "63a83b313477df48682995d432aadbc99fe4c7b90ea47d938064b21c7cbf5e64",
+              "stderrSha256": "6ec5f40b1b9546872f205fb56c0aca92c7d915b2022703f22b1292a057d459cb"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "run",
+                "test:e2e",
+                "--",
+                "tests/e2e/presentation-layout.spec.ts"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:41.422Z",
+              "finishedAt": "2026-07-22T04:10:09.579Z",
+              "stdoutSha256": "34c7490da6f198b5a15b3cac01daa22196c7e748727c41b6d9532ee51614b6a1",
+              "stderrSha256": "38f4d97a2ab93a01a7e48237d72394dec536c1e8a78b84af01cea010e821323b"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:11.545Z",
+          "type": "screenshot",
+          "detail": "195 CSS px reflow .png demonstrates no horizontal overflow.",
+          "artifactPath": "screenshots/home-reflow-195x422-css-dpr2.png",
+          "artifactScope": "evidence",
+          "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28",
+          "capture": {
+            "id": "home-reflow-195x422-css-dpr2",
+            "route": "/",
+            "mode": "viewport",
+            "viewport": {
+              "width": 195,
+              "height": 422,
+              "deviceScaleFactor": 2
+            }
+          },
+          "artifactVerification": {
+            "artifactPath": "screenshots/home-reflow-195x422-css-dpr2.png",
+            "artifactScope": "evidence",
+            "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28",
+            "sizeBytes": 71415,
+            "verification": "HASH_VERIFIED",
+            "screenshotVerification": {
+              "format": "png",
+              "width": 390,
+              "height": 844,
+              "entropy": 1.4437726503092563
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "claims-provenance",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:27.976Z",
+          "type": "command",
+          "detail": "npm test -- tests/guardrails/public-copy.test.ts passed; prohibited claims and provenance controls hold.",
+          "artifactPath": "commands/claims.json",
+          "artifactScope": "evidence",
+          "sha256": "3868768c60a6e15cc52f6103e2f1db2310ce87faec27d1cff2143b7d5b903d2f",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/guardrails/public-copy.test.ts"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/claims.json",
+            "artifactScope": "evidence",
+            "sha256": "3868768c60a6e15cc52f6103e2f1db2310ce87faec27d1cff2143b7d5b903d2f",
+            "sizeBytes": 1072,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/guardrails/public-copy.test.ts"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.253Z",
+              "finishedAt": "2026-07-22T04:02:27.976Z",
+              "stdoutSha256": "beec5185036cb2cb5597a2f9667bf73915263fef5f93c450bdecbd717f4834b9",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/guardrails/public-copy.test.ts"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:52.883Z",
+              "finishedAt": "2026-07-22T04:10:53.376Z",
+              "stdoutSha256": "f635a4f519f70facca4d3e854f35a1b1871799d6a010aac25b374bf86360dc61",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "metadata-discovery",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:28.051Z",
+          "type": "command",
+          "detail": "npm test -- tests/discovery/metadata.test.ts passed; metadata, JSON-LD, sitemap, robots, llms.txt, and AI summary verified.",
+          "artifactPath": "commands/metadata.json",
+          "artifactScope": "evidence",
+          "sha256": "107caab8209ba56db0446a143126284a17d896f8aa216673ab5834e40b238974",
+          "command": [
+            "npm",
+            "test",
+            "--",
+            "tests/discovery/metadata.test.ts"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/metadata.json",
+            "artifactScope": "evidence",
+            "sha256": "107caab8209ba56db0446a143126284a17d896f8aa216673ab5834e40b238974",
+            "sizeBytes": 1063,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/discovery/metadata.test.ts"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.253Z",
+              "finishedAt": "2026-07-22T04:02:28.051Z",
+              "stdoutSha256": "458d51856c9554c25ccfe45eff7c96609b35d4f1d72fd2ae4bc4bb1268fd8a84",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "npm",
+                "test",
+                "--",
+                "tests/discovery/metadata.test.ts"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/lib/node_modules/npm/bin/npm-cli.js",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:53.397Z",
+              "finishedAt": "2026-07-22T04:10:53.851Z",
+              "stdoutSha256": "d315453d9531c49f4dbb4b0ef7d23453eb8b3d72bbec227d034248e87325221e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "secret-scan",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:33.985Z",
+          "type": "command",
+          "detail": "Secret scan of tracked files and reachable history completed with 0 findings.",
+          "artifactPath": "commands/secrets.json",
+          "artifactScope": "evidence",
+          "sha256": "687137d912c8568274970e99fca1850c6bcc006389436a6071587e912b7f275c",
+          "command": [
+            "node",
+            "scripts/qa/scan-tracked-secrets.mjs"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/secrets.json",
+            "artifactScope": "evidence",
+            "sha256": "687137d912c8568274970e99fca1850c6bcc006389436a6071587e912b7f275c",
+            "sizeBytes": 857,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "node",
+                "scripts/qa/scan-tracked-secrets.mjs"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.254Z",
+              "finishedAt": "2026-07-22T04:02:33.985Z",
+              "stdoutSha256": "8832cc66be31d4c2cafbc9e1c6828254e14a1b2a06174e9d7ace633833bb6da4",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "node",
+                "scripts/qa/scan-tracked-secrets.mjs"
+              ],
+              "environment": {},
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/bin/node",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:53.871Z",
+              "finishedAt": "2026-07-22T04:10:58.840Z",
+              "stdoutSha256": "8832cc66be31d4c2cafbc9e1c6828254e14a1b2a06174e9d7ace633833bb6da4",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-signed-out-smoke",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:01:15.434Z",
+          "type": "browser-smoke",
+          "detail": "Signed-out https:// candidate passed homepage, /present, /case/, /health, authorization, and mission checks.",
+          "artifactPath": "browser-smoke.json",
+          "artifactScope": "evidence",
+          "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+          "artifactVerification": {
+            "artifactPath": "browser-smoke.json",
+            "artifactScope": "evidence",
+            "sha256": "5bc185bf560126c83f2e5e7e50bb25229be9bafbd3c5b55eed72b60ad04cb230",
+            "sizeBytes": 3539,
+            "verification": "HASH_VERIFIED",
+            "browserSmokeVerification": {
+              "schemaVersion": "ghostwell-signed-out-browser-smoke-v1",
+              "baseUrl": "https://127.0.0.1:4443/",
+              "browser": "chromium",
+              "signedOut": true,
+              "routeCount": 5,
+              "apiCheckCount": 5,
+              "candidateIdentity": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+              "sameHttpsOrigin": true,
+              "finishedAt": "2026-07-22T04:01:15.434Z"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:31.250Z",
+          "type": "command",
+          "detail": "Signed-out HTTPS verifier passed for homepage, /present, /case/, /health, authorization, and mission boundaries.",
+          "artifactPath": "commands/signedout.json",
+          "artifactScope": "evidence",
+          "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+          "command": [
+            "node",
+            "scripts/qa/verify-signed-out-browser-smoke.mjs"
+          ],
+          "exitCode": 0,
+          "environment": {
+            "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+          },
+          "artifactVerification": {
+            "artifactPath": "commands/signedout.json",
+            "artifactScope": "evidence",
+            "sha256": "4c6c464a56eb019a549da8a350e1ec47b7d6ba8dc63d73a6592c3961947003a9",
+            "sizeBytes": 935,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.254Z",
+              "finishedAt": "2026-07-22T04:02:31.250Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "node",
+                "scripts/qa/verify-signed-out-browser-smoke.mjs"
+              ],
+              "environment": {
+                "PLAYWRIGHT_BASE_URL": "https://127.0.0.1:4443/"
+              },
+              "executable": "/opt/homebrew/Cellar/node@22/22.22.0/bin/node",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:09:37.331Z",
+              "finishedAt": "2026-07-22T04:09:40.845Z",
+              "stdoutSha256": "24dede3db3265b2f1e07e3ed1dcdd7df2dddc586b2d3f698c63baed9671cab7e",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "independent-visual-review",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T03:59:09.301Z",
+          "type": "capture-manifest",
+          "detail": "Exact candidate capture manifest covering all 29 release views.",
+          "artifactPath": "screenshots/manifest.json",
+          "artifactScope": "evidence",
+          "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+          "artifactVerification": {
+            "artifactPath": "screenshots/manifest.json",
+            "artifactScope": "evidence",
+            "sha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+            "sizeBytes": 23042,
+            "verification": "HASH_VERIFIED",
+            "captureManifestVerification": {
+              "schemaVersion": "ghostwell-exact-candidate-capture-v1",
+              "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+              "captureCount": 29,
+              "captures": {
+                "home-desktop-1440x1000.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1000
+                  },
+                  "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49"
+                },
+                "home-mobile-390x844.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f"
+                },
+                "home-reflow-195x422-css-dpr2.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28"
+                },
+                "home-faq-desktop.png": {
+                  "route": "/",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1260
+                  },
+                  "sha256": "8ea8c7842044287adfddd736cd2d9f140cb21413c58a9d6e2be3342d4f7fc07d"
+                },
+                "present-01-the-forgotten-record-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "a662b6bc795183fdd2b50be80dd2659aea72370290c7ad1e9c633e8b8aef0a27"
+                },
+                "present-02-historical-evidence-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "2286196b48b4f8b2cb71f8651a5c04a05f5a81ad452760ff98404973b1a111d1"
+                },
+                "present-03-aerial-evidence-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "7ef71a546b2448f3118dd0262b3b3d0e23beb9019eed9c97f35326f015b1febc"
+                },
+                "present-04-registry-check-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "dd9bb094a29d7edc5656b0a9993a2b1d802a33c330701c0953a5d253eda1f80e"
+                },
+                "present-05-skeptic-challenge-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "c2d788b9f1a92108db1a067714ef4c96b033f7b1e7c718530ca78b2e720fa8dd"
+                },
+                "present-06-policy-gate-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "17b196657d0af96a4ef87b8615c2a0bdc1551c4fe0df4e394af61622cf63ac29"
+                },
+                "present-07-human-authorization-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "601a295f45c33f46d51e4482940378422dddb3241dd128dfc99c3b1246cf34aa"
+                },
+                "present-08-trace-and-outcome-1280x720.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 720,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "sha256": "24f11753b77e78a6b7b28bdd294633425ad461e7ad7f1e0013919cdaa93e46f5"
+                },
+                "present-01-the-forgotten-record-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2296
+                  },
+                  "sha256": "1bc4cd1319d3c737b3c58efd6d6b63e9d8fa697e86e3ba814e956971e14c01f6"
+                },
+                "present-02-historical-evidence-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2296
+                  },
+                  "sha256": "ce9c8160ae909bed5cae090ed4f0a4d4d82d1a26ab38776c4adf7b35c14a047e"
+                },
+                "present-03-aerial-evidence-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2218
+                  },
+                  "sha256": "50d3b3705705996606cdc703f3a67cdb749586f57c084c3a18913b174c7072e8"
+                },
+                "present-04-registry-check-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2218
+                  },
+                  "sha256": "0a51ea5e4596d735f54a52facd2557ffd70f0ff4c837d640f6d061ecf8b9e0c4"
+                },
+                "present-05-skeptic-challenge-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2372
+                  },
+                  "sha256": "865f204165c5881e5a99e8999c1dfc16eaac2e29cffdf5f8fb0c5eb63240bf63"
+                },
+                "present-06-policy-gate-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2542
+                  },
+                  "sha256": "12a0d0481c60da717c3be89611859424303a596043ea1495c3c513cf1c14ea5f"
+                },
+                "present-07-human-authorization-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2380
+                  },
+                  "sha256": "2f7c24d29bb51d7928085e180ead101743212a95d8eae4cc7c6383a0b28f2489"
+                },
+                "present-08-trace-and-outcome-reflow-195x422-css-dpr2-fullpage.png": {
+                  "route": "/present",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 2266
+                  },
+                  "sha256": "67c700a9554adbf4dd8d334fcfb9cdf9d7408d821ae04e28cf219e3009dbc277"
+                },
+                "case-desktop-1440x1000.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1000
+                  },
+                  "sha256": "96f05ae689efd378dd16e7b1892c17f0833e3f6d0c52cb0e86bd91ac47c84b85"
+                },
+                "case-mobile-390x844.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "f608518f162590b43e389c01cc37814cde8e5ee463886dba0d9046d7c8b14dcc"
+                },
+                "case-reflow-195x422-css-dpr2.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 195,
+                    "height": 422,
+                    "deviceScaleFactor": 2
+                  },
+                  "pixelDimensions": {
+                    "width": 390,
+                    "height": 844
+                  },
+                  "sha256": "0f0b03140733091e9bdb145d6794b3120b83bf60a48eff3eaba4c598976564f7"
+                },
+                "case-evidence-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1440,
+                    "height": 1294
+                  },
+                  "sha256": "f4dc56f6dd05582864817045f086e9c8aae830ed3698dd433eec7b4bc3ece9c6"
+                },
+                "case-skeptic-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 510
+                  },
+                  "sha256": "19faff00ad90a3caf4b6400ebe6bf6971967094ce9de104a3b1a957cfd3c7e10"
+                },
+                "case-policy-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 657
+                  },
+                  "sha256": "64ccf849acfc46dfe6b6a930aeb9a0cda3b71b3ca7193534b9bcfdb83fb22fb9"
+                },
+                "case-trace-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 543
+                  },
+                  "sha256": "47c9f869bdb5673d5133de6db137392d8e2d0c845b7ed0a751f3aab31b24b001"
+                },
+                "case-locked-mission-boundary-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 400
+                  },
+                  "sha256": "19897c4ea8a3f7a3ec6fceecc6df3f8258b03893d09b9cef6da73409756811fa"
+                },
+                "case-governed-investigation-cta-desktop.png": {
+                  "route": "/case/gw-strong-candidate",
+                  "viewport": {
+                    "width": 1440,
+                    "height": 1000,
+                    "deviceScaleFactor": 1
+                  },
+                  "pixelDimensions": {
+                    "width": 1320,
+                    "height": 205
+                  },
+                  "sha256": "f280af838b92c67df6ce35136ece5dedcec55691a889ade47559a9114649b73f"
+                }
+              }
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:05:38.408Z",
+          "type": "independent-review",
+          "detail": "Independent same-SHA candidate review artifact confirms no baseline regression.",
+          "artifactPath": "visual-review.json",
+          "artifactScope": "evidence",
+          "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+          "reviewKind": "visual",
+          "reviewerId": "independent-agent-secret-browser-review",
+          "score": 92,
+          "categoryScores": {
+            "immediateComprehension": 10,
+            "originalityArtDirection": 9,
+            "typographyHierarchy": 9,
+            "compositionWhitespace": 9,
+            "evidenceSemantics": 10,
+            "interactionMotion": 9,
+            "productCompleteness": 9,
+            "responsiveAccessibility": 8,
+            "videoReadiness": 9,
+            "restraintCredibility": 10
+          },
+          "p0Count": 0,
+          "artifactVerification": {
+            "artifactPath": "visual-review.json",
+            "artifactScope": "evidence",
+            "sha256": "f48c82f697aa79d1fe8c445fa21311d05994b9a4fcba2bf95cd5c2677d05d975",
+            "sizeBytes": 1589,
+            "verification": "HASH_VERIFIED",
+            "independentReviewVerification": {
+              "schemaVersion": "ghostwell-independent-visual-review-v1",
+              "reviewerId": "independent-agent-secret-browser-review",
+              "score": 92,
+              "p0Count": 0,
+              "reviewedAt": "2026-07-22T04:05:38.408Z",
+              "captureManifestSha256": "8cf025d78a09f8e2647760968686576d11671f0aaccf4844c19a6b9343c2895b",
+              "fiveSecondAssessmentPassed": true,
+              "noBaselineRegression": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "video-replacement",
+      "status": "PASS",
+      "evidence": [
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:07:03.021Z",
+          "type": "media-attestation",
+          "detail": "Verified V1 media retained at the exact approved hash.",
+          "artifactPath": "submission/GhostWell-AI-Demo.mp4",
+          "artifactScope": "repository",
+          "sha256": "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6",
+          "artifactVerification": {
+            "artifactPath": "submission/GhostWell-AI-Demo.mp4",
+            "artifactScope": "repository",
+            "sha256": "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6",
+            "sizeBytes": 12309012,
+            "verification": "HASH_VERIFIED"
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:02:27.259Z",
+          "type": "command",
+          "detail": "Candidate-bound test ! -e submission/GhostWell-AI-Demo-v2.mp4 exited 0; V2 MP4 is absent.",
+          "artifactPath": "commands/v2-absent.json",
+          "artifactScope": "evidence",
+          "sha256": "920caf55c75171dddd9ec935aba1cd0eacce50ba21f8fac088c0633617519d4d",
+          "command": [
+            "/bin/test",
+            "!",
+            "-e",
+            "submission/GhostWell-AI-Demo-v2.mp4"
+          ],
+          "exitCode": 0,
+          "artifactVerification": {
+            "artifactPath": "commands/v2-absent.json",
+            "artifactScope": "evidence",
+            "sha256": "920caf55c75171dddd9ec935aba1cd0eacce50ba21f8fac088c0633617519d4d",
+            "sizeBytes": 762,
+            "verification": "LOG_HASH_VERIFIED",
+            "commandVerification": {
+              "schemaVersion": "ghostwell-command-evidence-v1",
+              "command": [
+                "/bin/test",
+                "!",
+                "-e",
+                "submission/GhostWell-AI-Demo-v2.mp4"
+              ],
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:02:27.253Z",
+              "finishedAt": "2026-07-22T04:02:27.259Z",
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "runtimeExecution": {
+              "command": [
+                "/bin/test",
+                "!",
+                "-e",
+                "submission/GhostWell-AI-Demo-v2.mp4"
+              ],
+              "environment": {},
+              "executable": "/bin/test",
+              "exitCode": 0,
+              "startedAt": "2026-07-22T04:10:58.857Z",
+              "finishedAt": "2026-07-22T04:10:58.858Z",
+              "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+          "timestamp": "2026-07-22T04:07:03.021Z",
+          "type": "decision-record",
+          "detail": "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE because eligible natural human narration is unavailable."
+        }
+      ],
+      "decisionToken": "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE"
+    }
+  ]
+}

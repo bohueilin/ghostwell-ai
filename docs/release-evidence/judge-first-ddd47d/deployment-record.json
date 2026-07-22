@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "ghostwell-deployment-record-v1",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "branch": "improve/judge-first-retrofit",
+  "deployedAt": "2026-07-22T04:13:48.942606Z",
+  "projectId": "appgprj_6a5f0cd15c8c8191b7817a0912a587a9",
+  "versionNumber": 3,
+  "versionId": "appgprj_6a5f0cd15c8c8191b7817a0912a587a9~appgver_9618bd7df9648191810c7f94b79ed4f3",
+  "deploymentId": "appgdep_6a604371c45c819183f230e127b557be",
+  "status": "succeeded",
+  "url": "https://ghostwell-ai.bohueilin.chatgpt.site",
+  "immutableRollback": {
+    "versionNumber": 2,
+    "candidateSha": "66d6540476bf8f4105db77b29c91bf2df3a8105c"
+  },
+  "decision": "DEPLOY_EXACT_CANDIDATE_RETAIN_VERSION_2_ROLLBACK",
+  "postDeployVerification": {
+    "status": "PASS_WITH_HOSTING_DISCLOSURE",
+    "artifact": "production-smoke-platform-aware.json",
+    "sha256": "f9e857d0269eaeb57475742f70bea683a738442bd8e4122938bfb7498c636216",
+    "routeCount": 5,
+    "apiCheckCount": 5,
+    "exactCandidateIdentity": true,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailures": 0,
+    "hostingBehavior": "Sites injects secure HttpOnly visitor and Cloudflare challenge cookies; the strict zero-cookie/networkidle runner is appropriate to the local candidate gate but cannot characterize the public Sites edge without a platform allowance."
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "ghostwell-exact-candidate-capture-v1",
+  "baseUrl": "http://127.0.0.1:3000",
+  "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+  "capturedAt": "2026-07-22T03:59:09.301Z",
+  "captureCount": 29,
+  "browser": {
+    "engine": "chromium",
+    "version": "149.0.7827.55"
+  },
+  "invariants": {
+    "authState": "empty browser context per artifact",
+    "reducedMotion": "reduce",
+    "animations": "disabled",
+    "overwritePolicy": "refuse"
+  },
+  "captures": [
+    {
+      "file": "home-desktop-1440x1000.png",
+      "url": "http://127.0.0.1:3000/",
+      "route": "/",
+      "state": "homepage first viewport",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:10.227Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "b9ec934da860f52bb0cc79eef38d23a8cee1b6bc001636ef46b00e53034c9b49",
+      "pixelDimensions": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "home-mobile-390x844.png",
+      "url": "http://127.0.0.1:3000/",
+      "route": "/",
+      "state": "homepage first viewport",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:10.889Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "afd146f32cef97790e35ff7c4ad54892f76f9d09eca2e7a1c8ab053a2725f18f",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "home-reflow-195x422-css-dpr2.png",
+      "url": "http://127.0.0.1:3000/",
+      "route": "/",
+      "state": "homepage exact 200 percent reflow viewport",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:11.545Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "d00a7fd00ae6f2053977c848d2f1eb2d266409d2ba12590603bbd04212d68e28",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "home-faq-desktop.png",
+      "url": "http://127.0.0.1:3000/",
+      "route": "/",
+      "state": "canonical discovery FAQ",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".discovery-faq",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:12.277Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "8ea8c7842044287adfddd736cd2d9f140cb21413c58a9d6e2be3342d4f7fc07d",
+      "pixelDimensions": {
+        "width": 1440,
+        "height": 1260
+      },
+      "cssRegion": {
+        "x": 0,
+        "y": -129.15625,
+        "width": 1440,
+        "height": 1258.578125
+      }
+    },
+    {
+      "file": "present-01-the-forgotten-record-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 1: The forgotten record",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:12.993Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "a662b6bc795183fdd2b50be80dd2659aea72370290c7ad1e9c633e8b8aef0a27",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-02-historical-evidence-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 2: Historical evidence",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:13.726Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "2286196b48b4f8b2cb71f8651a5c04a05f5a81ad452760ff98404973b1a111d1",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-03-aerial-evidence-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 3: Aerial evidence",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:14.423Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "7ef71a546b2448f3118dd0262b3b3d0e23beb9019eed9c97f35326f015b1febc",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-04-registry-check-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 4: Registry check",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:15.120Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "dd9bb094a29d7edc5656b0a9993a2b1d802a33c330701c0953a5d253eda1f80e",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-05-skeptic-challenge-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 5: Skeptic challenge",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:15.811Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "c2d788b9f1a92108db1a067714ef4c96b033f7b1e7c718530ca78b2e720fa8dd",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-06-policy-gate-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 6: Policy gate",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:16.517Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "17b196657d0af96a4ef87b8615c2a0bdc1551c4fe0df4e394af61622cf63ac29",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-07-human-authorization-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 7: Human authorization",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:17.240Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "601a295f45c33f46d51e4482940378422dddb3241dd128dfc99c3b1246cf34aa",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-08-trace-and-outcome-1280x720.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 8: Trace and outcome",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:17.920Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "24f11753b77e78a6b7b28bdd294633425ad461e7ad7f1e0013919cdaa93e46f5",
+      "pixelDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-01-the-forgotten-record-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 1 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:18.676Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "1bc4cd1319d3c737b3c58efd6d6b63e9d8fa697e86e3ba814e956971e14c01f6",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2296
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-02-historical-evidence-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 2 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:19.427Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "ce9c8160ae909bed5cae090ed4f0a4d4d82d1a26ab38776c4adf7b35c14a047e",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2296
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-03-aerial-evidence-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 3 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:20.160Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "50d3b3705705996606cdc703f3a67cdb749586f57c084c3a18913b174c7072e8",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2218
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-04-registry-check-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 4 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:20.857Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "0a51ea5e4596d735f54a52facd2557ffd70f0ff4c837d640f6d061ecf8b9e0c4",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2218
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-05-skeptic-challenge-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 5 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:21.559Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "865f204165c5881e5a99e8999c1dfc16eaac2e29cffdf5f8fb0c5eb63240bf63",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2372
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-06-policy-gate-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 6 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:22.300Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "12a0d0481c60da717c3be89611859424303a596043ea1495c3c513cf1c14ea5f",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2542
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-07-human-authorization-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 7 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:23.048Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "2f7c24d29bb51d7928085e180ead101743212a95d8eae4cc7c6383a0b28f2489",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2380
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "present-08-trace-and-outcome-reflow-195x422-css-dpr2-fullpage.png",
+      "url": "http://127.0.0.1:3000/present",
+      "route": "/present",
+      "state": "settled stage 8 at exact 200 percent reflow",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "full-page",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:23.768Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "67c700a9554adbf4dd8d334fcfb9cdf9d7408d821ae04e28cf219e3009dbc277",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 2266
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "case-desktop-1440x1000.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "signed-out worked case cover",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:24.429Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "96f05ae689efd378dd16e7b1892c17f0833e3f6d0c52cb0e86bd91ac47c84b85",
+      "pixelDimensions": {
+        "width": 1440,
+        "height": 1000
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "case-mobile-390x844.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "signed-out worked case cover",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:25.078Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "f608518f162590b43e389c01cc37814cde8e5ee463886dba0d9046d7c8b14dcc",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "case-reflow-195x422-css-dpr2.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "signed-out worked case exact 200 percent reflow viewport",
+      "viewport": {
+        "width": 195,
+        "height": 422,
+        "deviceScaleFactor": 2
+      },
+      "captureMode": "viewport",
+      "selector": null,
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:25.744Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "0f0b03140733091e9bdb145d6794b3120b83bf60a48eff3eaba4c598976564f7",
+      "pixelDimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "cssRegion": null
+    },
+    {
+      "file": "case-evidence-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "recorded evidence chain",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".dossier-evidence",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:26.514Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "f4dc56f6dd05582864817045f086e9c8aae830ed3698dd433eec7b4bc3ece9c6",
+      "pixelDimensions": {
+        "width": 1440,
+        "height": 1294
+      },
+      "cssRegion": {
+        "x": 0,
+        "y": -0.15625,
+        "width": 1440,
+        "height": 1292.53125
+      }
+    },
+    {
+      "file": "case-skeptic-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "recorded Skeptic challenge",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".dossier-challenge",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:27.257Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "19faff00ad90a3caf4b6400ebe6bf6971967094ce9de104a3b1a957cfd3c7e10",
+      "pixelDimensions": {
+        "width": 1320,
+        "height": 510
+      },
+      "cssRegion": {
+        "x": 60,
+        "y": 245.375,
+        "width": 1320,
+        "height": 508.890625
+      }
+    },
+    {
+      "file": "case-policy-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "recorded deterministic policy disposition",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".recorded-policy",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:28.010Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "64ccf849acfc46dfe6b6a930aeb9a0cda3b71b3ca7193534b9bcfdb83fb22fb9",
+      "pixelDimensions": {
+        "width": 1320,
+        "height": 657
+      },
+      "cssRegion": {
+        "x": 60,
+        "y": 172.515625,
+        "width": 1320,
+        "height": 655.53125
+      }
+    },
+    {
+      "file": "case-trace-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "public-safe trace preview",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".public-trace-preview",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:28.740Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "47c9f869bdb5673d5133de6db137392d8e2d0c845b7ed0a751f3aab31b24b001",
+      "pixelDimensions": {
+        "width": 1320,
+        "height": 543
+      },
+      "cssRegion": {
+        "x": 60,
+        "y": 229.046875,
+        "width": 1320,
+        "height": 542.65625
+      }
+    },
+    {
+      "file": "case-locked-mission-boundary-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "server-gated locked mission boundary",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".mission-brief--locked",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:29.485Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "19897c4ea8a3f7a3ec6fceecc6df3f8258b03893d09b9cef6da73409756811fa",
+      "pixelDimensions": {
+        "width": 1320,
+        "height": 400
+      },
+      "cssRegion": {
+        "x": 60,
+        "y": 300.703125,
+        "width": 1320,
+        "height": 399.296875
+      }
+    },
+    {
+      "file": "case-governed-investigation-cta-desktop.png",
+      "url": "http://127.0.0.1:3000/case/gw-strong-candidate",
+      "route": "/case/gw-strong-candidate",
+      "state": "governed-investigation call to action",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "captureMode": "element",
+      "selector": ".public-case-action",
+      "reducedMotion": "reduce",
+      "authState": "empty browser context",
+      "timestamp": "2026-07-22T03:59:30.215Z",
+      "candidateSha": "ddd47d0294b89f0d179ff5ab320540a443bed7de",
+      "sha256": "f280af838b92c67df6ce35136ece5dedcec55691a889ade47559a9114649b73f",
+      "pixelDimensions": {
+        "width": 1320,
+        "height": 205
+      },
+      "cssRegion": {
+        "x": 60,
+        "y": 397.703125,
+        "width": 1320,
+        "height": 204
+      }
+    }
+  ]
+}
