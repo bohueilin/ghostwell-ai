@@ -6,5 +6,5 @@
   "generatedAt": null,
   "overallStatus": "PENDING",
   "fallbackDecision": "RETAIN_IMMUTABLE_BASELINE",
-  "note": "This tracked file is a pending template, not a release attestation. Freeze candidate C, satisfy every gate-specific evidence class and detail contract against C, and generate the exact-SHA report outside C. Generic test evidence cannot substitute for browser smoke, screenshots, independent review, accessibility/reflow review, metadata, safety, or video-decision proof. If the report is committed later, attestation commit A must identify C as the tested candidate rather than claiming to attest itself."
+  "note": "This tracked file is a pending template, not a release attestation. Freeze candidate C, satisfy every gate-specific evidence class and detail contract against C, and generate the exact-SHA report outside C. Generic test evidence cannot substitute for browser smoke, screenshots, independent review, accessibility/reflow review, metadata, safety, or video-decision proof. Media identity requires exact structured artifactPath and sha256 fields rather than free-text substring matches. If the report is committed later, attestation commit A must identify C as the tested candidate rather than claiming to attest itself."
 }

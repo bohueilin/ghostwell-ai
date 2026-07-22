@@ -13,6 +13,7 @@ export const IMMUTABLE_FALLBACK_SHA =
   "66d6540476bf8f4105db77b29c91bf2df3a8105c";
 export const V1_RETAINED_DECISION = "V1_RETAINED_NATURAL_VOICE_UNAVAILABLE";
 export const V2_REPLACEMENT_DECISION = "V2_REPLACEMENT_MATERIALLY_SUPERIOR";
+export const V1_VIDEO_ARTIFACT_PATH = "submission/GhostWell-AI-Demo.mp4";
 export const V1_VIDEO_SHA256 =
   "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6";
 export const EVIDENCE_FRESHNESS_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -333,7 +334,14 @@ function normalizeEvidence(checkId, evidenceItems, candidateSha, nowEpoch) {
       type: item.type,
       detail: item.detail.trim(),
     };
-    for (const field of ["reviewerId", "score", "categoryScores", "p0Count"]) {
+    for (const field of [
+      "artifactPath",
+      "sha256",
+      "reviewerId",
+      "score",
+      "categoryScores",
+      "p0Count",
+    ]) {
       if (item[field] !== undefined) normalized[field] = item[field];
     }
     return normalized;
@@ -561,13 +569,13 @@ function normalizeMaterialSuperiority(value, evidence) {
     ),
   );
   if (!independentReviewsAttested) failure();
-  const expectedArtifactDetail = evidence.some(
-    ({ type, detail }) =>
+  const expectedArtifactAttestation = evidence.some(
+    ({ type, artifactPath, sha256 }) =>
       type === "media-attestation" &&
-      detail.includes(value.candidateArtifact) &&
-      detail.includes(value.candidateSha256),
+      artifactPath === value.candidateArtifact &&
+      sha256 === value.candidateSha256,
   );
-  if (!expectedArtifactDetail) failure();
+  if (!expectedArtifactAttestation) failure();
 
   return {
     narrationProvenance: {
@@ -590,14 +598,14 @@ function normalizeVideoDecision(check, evidence) {
 
   if (check.decisionToken === V1_RETAINED_DECISION) {
     const v1Attested = evidence.some(
-      ({ type, detail }) =>
+      ({ type, artifactPath, sha256 }) =>
         type === "media-attestation" &&
-        detail.includes("submission/GhostWell-AI-Demo.mp4") &&
-        detail.includes(V1_VIDEO_SHA256),
+        artifactPath === V1_VIDEO_ARTIFACT_PATH &&
+        sha256 === V1_VIDEO_SHA256,
     );
     if (!v1Attested) {
       throw new Error(
-        "V1 retention requires media evidence with the verified artifact path and SHA-256.",
+        `V1 retention requires media evidence with exact artifactPath and sha256: ${V1_VIDEO_ARTIFACT_PATH} at ${V1_VIDEO_SHA256}.`,
       );
     }
     const v2AbsenceProved = evidence.some(
@@ -769,6 +777,12 @@ function markdownCell(value) {
 
 function renderEvidenceMarkdown(item) {
   const annotations = [];
+  if (nonEmptyString(item.artifactPath)) {
+    annotations.push(`artifact=${item.artifactPath}`);
+  }
+  if (nonEmptyString(item.sha256)) {
+    annotations.push(`sha256=${item.sha256}`);
+  }
   if (nonEmptyString(item.reviewerId)) {
     annotations.push(`reviewer=${item.reviewerId}`);
   }

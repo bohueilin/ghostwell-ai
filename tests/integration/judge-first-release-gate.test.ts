@@ -9,12 +9,17 @@ const OTHER_SHA = "b".repeat(40);
 const FALLBACK_SHA = "66d6540476bf8f4105db77b29c91bf2df3a8105c";
 const NOW = "2026-07-21T19:00:00.000Z";
 const FRESH_TIMESTAMP = "2026-07-21T18:30:00.000Z";
+const V1_VIDEO_ARTIFACT = "submission/GhostWell-AI-Demo.mp4";
+const V1_VIDEO_SHA256 =
+  "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6";
 
 type Evidence = {
   candidateSha: string;
   timestamp: string;
   type: string;
   detail: string;
+  artifactPath?: string;
+  sha256?: string;
   reviewerId?: string;
   score?: number;
   categoryScores?: Record<string, number>;
@@ -169,8 +174,9 @@ function validEvidenceForCheck(id: string): Evidence[] {
     "video-replacement": [
       evidence({
         type: "media-attestation",
-        detail:
-          "Verified submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6.",
+        detail: `Verified ${V1_VIDEO_ARTIFACT} at SHA-256 ${V1_VIDEO_SHA256}.`,
+        artifactPath: V1_VIDEO_ARTIFACT,
+        sha256: V1_VIDEO_SHA256,
       }),
       evidence({
         type: "command",
@@ -267,6 +273,8 @@ describe("judge-first exact-candidate release gate", () => {
     expect(markdown).toContain(CANDIDATE_SHA);
     expect(markdown).toContain(FALLBACK_SHA);
     expect(markdown).toContain("V1_RETAINED_NATURAL_VOICE_UNAVAILABLE");
+    expect(markdown).toContain(`artifact=${V1_VIDEO_ARTIFACT}`);
+    expect(markdown).toContain(`sha256=${V1_VIDEO_SHA256}`);
     expect(markdown).toContain("reviewer=independent-reviewer-a");
     expect(markdown).toContain("score=94/100");
     expect(markdown).toContain("minimum-category=9/10");
@@ -281,6 +289,16 @@ describe("judge-first exact-candidate release gate", () => {
       score: 94,
       categoryScores: VALID_VISUAL_CATEGORY_SCORES,
       p0Count: 0,
+    });
+    expect(
+      report.checks
+        .find(({ id }: { id: string }) => id === "video-replacement")
+        ?.evidence.find(
+          ({ type }: { type: string }) => type === "media-attestation",
+        ),
+    ).toMatchObject({
+      artifactPath: V1_VIDEO_ARTIFACT,
+      sha256: V1_VIDEO_SHA256,
     });
   });
 
@@ -568,6 +586,64 @@ describe("judge-first exact-candidate release gate", () => {
 
   it.each([
     [
+      "suffix path",
+      `${V1_VIDEO_ARTIFACT}.backup`,
+      V1_VIDEO_SHA256,
+      `Verified ${V1_VIDEO_ARTIFACT}.backup at SHA-256 ${V1_VIDEO_SHA256}.`,
+    ],
+    [
+      "prefixed path",
+      `archive/${V1_VIDEO_ARTIFACT}`,
+      V1_VIDEO_SHA256,
+      `Verified archive/${V1_VIDEO_ARTIFACT} at SHA-256 ${V1_VIDEO_SHA256}.`,
+    ],
+    [
+      "lookalike path",
+      `${V1_VIDEO_ARTIFACT} `,
+      V1_VIDEO_SHA256,
+      `Verified ${V1_VIDEO_ARTIFACT} at SHA-256 ${V1_VIDEO_SHA256}.`,
+    ],
+    [
+      "wrong structured hash",
+      V1_VIDEO_ARTIFACT,
+      "0".repeat(64),
+      `Verified ${V1_VIDEO_ARTIFACT} at SHA-256 ${V1_VIDEO_SHA256}.`,
+    ],
+    [
+      "missing structured identity",
+      undefined,
+      undefined,
+      `Verified ${V1_VIDEO_ARTIFACT} at SHA-256 ${V1_VIDEO_SHA256}.`,
+    ],
+  ])(
+    "rejects V1 retention media attestation with %s",
+    async (_name, artifactPath, sha256, detail) => {
+      const gate =
+        await import("../../scripts/qa/judge-first-release-gate.mjs");
+      const releaseInput = input(gate.EXPECTED_JUDGE_FIRST_CHECK_IDS);
+      const video = releaseInput.checks.find(
+        ({ id }) => id === "video-replacement",
+      );
+      if (!video) throw new Error("Missing video fixture.");
+      const attestation = video.evidence.find(
+        ({ type }) => type === "media-attestation",
+      );
+      if (!attestation) throw new Error("Missing media-attestation fixture.");
+      attestation.artifactPath = artifactPath;
+      attestation.sha256 = sha256;
+      attestation.detail = detail;
+
+      expect(() =>
+        gate.buildJudgeFirstReleaseReport(releaseInput, {
+          headSha: CANDIDATE_SHA,
+          now: NOW,
+        }),
+      ).toThrow(/V1 retention.*exact artifactPath and sha256/i);
+    },
+  );
+
+  it.each([
+    [
       "candidate-bound absence proof",
       "command",
       "Candidate-bound command checked the candidate and exited 0.",
@@ -674,6 +750,8 @@ describe("judge-first exact-candidate release gate", () => {
       evidence({
         type: "media-attestation",
         detail: `Verified submission/GhostWell-AI-Demo-v2.mp4 at SHA-256 ${"c".repeat(64)} with complete technical and safety gates.`,
+        artifactPath: "submission/GhostWell-AI-Demo-v2.mp4",
+        sha256: "c".repeat(64),
       }),
       evidence({
         type: "artifact",

@@ -251,6 +251,8 @@
           "candidateSha": "REPLACE_WITH_FULL_LOWERCASE_CANDIDATE_SHA",
           "timestamp": "REPLACE_WITH_CANONICAL_UTC_TIMESTAMP",
           "type": "media-attestation",
+          "artifactPath": "submission/GhostWell-AI-Demo.mp4",
+          "sha256": "533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6",
           "detail": "PENDING: verify retained submission/GhostWell-AI-Demo.mp4 at SHA-256 533729397e23d2d5ac2f0160ebf91137cca9cf30c6d635e49a64f2e2f866b3d6."
         },
         {
