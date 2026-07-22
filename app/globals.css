@@ -4814,7 +4814,8 @@ svg {
   height: 40px;
   object-fit: contain;
 }
-.presentation-topline > span {
+.presentation-case-label {
+  margin: 0;
   justify-self: end;
   color: var(--fog);
   font-family: var(--font-evidence), monospace;
@@ -5035,7 +5036,7 @@ svg {
   font-size: 16px;
 }
 
-.presentation-topline > span {
+.presentation-case-label {
   font-size: 16px;
 }
 .presentation-visual .policy-ledger {
@@ -6429,11 +6430,29 @@ kbd {
     grid-template-rows: 60px minmax(0, 1fr) auto;
   }
   .presentation-topline {
-    padding: 8px 12px;
+    padding: 4px 12px;
     grid-template-columns: 1fr auto;
+    gap: 4px 12px;
   }
-  .presentation-topline > span {
+  .presentation-registration {
+    width: 24px;
+    height: 24px;
+  }
+  .presentation-topline > .mode-badge {
+    min-height: 24px;
+    padding: 2px 7px;
+    justify-self: end;
+  }
+  .presentation-topline > .mode-badge small {
     display: none;
+  }
+  .presentation-case-label {
+    display: block;
+    grid-column: 1 / -1;
+    justify-self: start;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    line-height: 1.2;
   }
   .presentation-stage {
     padding: 14px;

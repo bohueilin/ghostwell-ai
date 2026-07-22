@@ -7,6 +7,7 @@ export const PRODUCT_COPY = {
     "Model proposes. Specialists verify. Policy decides. Humans authorize. Trace proves.",
   primaryCta: "Start the 90-second tour",
   secondaryCta: "View a worked case",
+  publicCaseLabel: "Synthetic, generalized demonstration",
   disclosure:
     "Synthetic, generalized demonstration. No operational location disclosed.",
   conceptualLabel: "Conceptual illustration — not site evidence.",

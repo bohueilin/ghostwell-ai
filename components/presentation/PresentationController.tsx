@@ -9,6 +9,7 @@ import { PolicyLedger } from "@/components/investigation/PolicyLedger";
 import { TraceLedger } from "@/components/investigation/TraceLedger";
 import { CASES } from "@/components/investigation/presentation-models";
 import { ModeBadge } from "@/components/shared/ModeBadge";
+import { PRODUCT_COPY } from "@/src/content/product-copy";
 import {
   PRESENTATION_CHAPTERS,
   TOTAL_PRESENTATION_MS,
@@ -287,7 +288,9 @@ export function PresentationController() {
           <b>GHOSTWELL AI</b>
         </div>
         <ModeBadge mode="recorded" detailed={showDetails} />
-        <span>GW-SC-07 · ALLEGHENY, PA · GENERALIZED</span>
+        <span className="presentation-case-label">
+          {PRODUCT_COPY.publicCaseLabel}
+        </span>
       </header>
 
       <section className="presentation-stage" aria-live="polite">

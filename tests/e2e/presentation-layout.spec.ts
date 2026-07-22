@@ -151,6 +151,41 @@ test("worked-case eyebrow meets WCAG AA contrast on the dark surface", async ({
   expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
 
+test("every public case surface shows the exact synthetic generalized label", async ({
+  page,
+}) => {
+  const exactLabel = "Synthetic, generalized demonstration";
+  const surfaces = [
+    ["/", ".worked-case-preview"],
+    ["/investigate", ".evidence-lens"],
+    ["/present", ".presentation-topline"],
+    ["/case/gw-strong-candidate", ".dossier-cover"],
+  ] as const;
+
+  for (const [route, selector] of surfaces) {
+    await page.goto(route);
+    const labels = page
+      .locator(selector)
+      .getByText(exactLabel, { exact: true });
+    await expect
+      .poll(async () =>
+        labels.evaluateAll((elements) =>
+          elements.some((element) => {
+            const box = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return (
+              box.width > 0 &&
+              box.height > 0 &&
+              style.display !== "none" &&
+              style.visibility !== "hidden"
+            );
+          }),
+        ),
+      )
+      .toBe(true);
+  }
+});
+
 test("presentation exposes eight descriptive chapters and complete transport controls", async ({
   page,
 }) => {

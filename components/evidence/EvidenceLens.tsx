@@ -3,6 +3,7 @@ import type {
   CaseEvidenceAsset,
   InvestigationStage,
 } from "@/components/investigation/presentation-models";
+import { PRODUCT_COPY } from "@/src/content/product-copy";
 
 type EvidenceLensProps = {
   readonly variant?: "hero" | "workspace" | "dossier" | "presentation";
@@ -111,7 +112,7 @@ export function EvidenceLens({
       </div>
 
       <div className="lens-footnote">
-        <span>SYNTHETIC DEMONSTRATION</span>
+        <span>{PRODUCT_COPY.publicCaseLabel}</span>
         <span>PERCEPTION ≠ PERMISSION</span>
       </div>
     </figure>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PRODUCT_COPY } from "@/src/content/product-copy";
 import { getPublicCase } from "@/src/data/case-repository";
 import { loadRecordedInvestigation } from "@/src/server/recorded/provider";
 
@@ -15,7 +16,10 @@ export function WorkedCasePreview() {
       aria-labelledby="worked-case-title"
     >
       <div className="worked-case-preview__heading">
-        <p>RECORDED SYNTHETIC CASE / GW-SC-07</p>
+        <p>
+          <span>{PRODUCT_COPY.publicCaseLabel}</span>
+          <span aria-hidden="true"> / GW-SC-07</span>
+        </p>
         <h2 id="worked-case-title">{publicCase.title}</h2>
         <span>{location}</span>
         <p>{publicCase.summary}</p>

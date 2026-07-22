@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CASES } from "../../components/investigation/presentation-models";
+import { PRODUCT_COPY } from "../../src/content/product-copy";
 import { listPublicCases } from "../../src/data/case-repository";
 import { loadRecordedInvestigation } from "../../src/server/recorded/provider";
 
@@ -64,7 +65,10 @@ describe("public case presentation adapter", () => {
       );
     const caseSource = `${dossierSource}\n${pageSource}\n${traceSource}\n${typeSource}`;
 
-    expect(caseSource).toContain("Synthetic, generalized demonstration");
+    expect(PRODUCT_COPY.publicCaseLabel).toBe(
+      "Synthetic, generalized demonstration",
+    );
+    expect(caseSource).toContain("PRODUCT_COPY.publicCaseLabel");
     expect(caseSource).toContain("Recorded evidence chain");
     expect(caseSource).toContain("Strongest alternative");
     expect(caseSource).toContain("Recorded policy disposition");

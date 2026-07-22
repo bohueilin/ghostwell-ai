@@ -119,7 +119,7 @@ describe("GhostWell public copy contract", () => {
   it("makes the direct worked case a complete public proof without implying permission", async () => {
     const caseUi = await readTree(path.join(componentsRoot, "case"));
 
-    expect(caseUi).toContain("Synthetic, generalized demonstration");
+    expect(caseUi).toContain("PRODUCT_COPY.publicCaseLabel");
     expect(caseUi).toContain("Recorded evidence chain");
     expect(caseUi).toContain("Registry coverage may be incomplete.");
     expect(caseUi).toContain("Strongest alternative");
@@ -127,6 +127,37 @@ describe("GhostWell public copy contract", () => {
     expect(caseUi).toContain("Recommendation is not authorization");
     expect(caseUi).toContain("Trace preview");
     expect(caseUi).toContain("Run the governed investigation");
+  });
+
+  it("uses the exact synthetic disclosure on every public case surface", async () => {
+    const productCopy = await readOptional(
+      path.join(contentRoot, "product-copy.ts"),
+    );
+    const publicCaseSurfaces = await Promise.all([
+      readFile(
+        path.join(componentsRoot, "home", "WorkedCasePreview.tsx"),
+        "utf8",
+      ),
+      readFile(
+        path.join(componentsRoot, "presentation", "PresentationController.tsx"),
+        "utf8",
+      ),
+      readFile(
+        path.join(componentsRoot, "evidence", "EvidenceLens.tsx"),
+        "utf8",
+      ),
+      readFile(path.join(componentsRoot, "case", "CaseDossier.tsx"), "utf8"),
+    ]);
+
+    expect(productCopy).toContain(
+      'publicCaseLabel: "Synthetic, generalized demonstration"',
+    );
+    for (const surface of publicCaseSurfaces) {
+      expect(surface).toContain("PRODUCT_COPY.publicCaseLabel");
+    }
+    expect(publicCaseSurfaces.join("\n")).not.toMatch(
+      /RECORDED SYNTHETIC CASE|· GENERALIZED<|>SYNTHETIC DEMONSTRATION</,
+    );
   });
 
   it("states every field-verification prerequisite in one visible disclaimer", async () => {

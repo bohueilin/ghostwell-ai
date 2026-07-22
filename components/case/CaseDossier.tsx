@@ -10,6 +10,7 @@ import {
   POLICY_RULES,
   SPECIALIST_FINDINGS,
 } from "@/components/investigation/presentation-models";
+import { PRODUCT_COPY } from "@/src/content/product-copy";
 import { loadRecordedInvestigation } from "../../src/server/recorded/provider";
 
 type CaseDossierProps = {
@@ -61,7 +62,7 @@ export function CaseDossier({ caseId, authorizedMission }: CaseDossierProps) {
       <section className="dossier-cover">
         <div className="dossier-cover__index">
           <p>EVIDENCE DOSSIER / {selected.id}</p>
-          <span>Synthetic, generalized demonstration</span>
+          <span>{PRODUCT_COPY.publicCaseLabel}</span>
         </div>
         <div className="dossier-cover__title">
           <div>
