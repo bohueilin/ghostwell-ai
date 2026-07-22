@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 async function waitForPresentationReady(page: Page) {
   await expect(page.locator(".presentation-shell")).toHaveAttribute(
@@ -620,5 +620,185 @@ test("mobile presentation trace keeps all six audit stages visible", async ({
     expect(stageBox!.y + stageBox!.height).toBeLessThanOrEqual(
       visualBox!.y + visualBox!.height,
     );
+  }
+});
+
+test("presentation policy keeps the complete ledger inside the 1280x720 stage", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/present");
+  await waitForPresentationReady(page);
+  await page.getByRole("button", { name: /Policy gate/i }).click();
+
+  const visual = page.locator(".presentation-visual");
+  const ledger = visual.locator(".policy-ledger");
+  const header = ledger.locator(":scope > header");
+  const footer = ledger.locator(":scope > footer");
+  const rows = ledger.locator(".policy-row:not(.policy-row--header)");
+
+  await expect(ledger).toBeVisible();
+  await expect(rows).toHaveCount(6);
+  await expect(footer.locator("strong")).toHaveText(
+    "FIELD_VERIFICATION_RECOMMENDED",
+  );
+  await expect(footer.locator("p")).toContainText("Machine disposition only");
+  const [visualBox, headerBox, footerBox] = await Promise.all([
+    visual.boundingBox(),
+    header.boundingBox(),
+    footer.boundingBox(),
+  ]);
+  expect(visualBox).not.toBeNull();
+  expect(headerBox).not.toBeNull();
+  expect(footerBox).not.toBeNull();
+
+  expect(headerBox!.y).toBeGreaterThanOrEqual(visualBox!.y);
+  expect(footerBox!.y + footerBox!.height).toBeLessThanOrEqual(
+    visualBox!.y + visualBox!.height,
+  );
+  for (let index = 0; index < (await rows.count()); index += 1) {
+    const rowBox = await rows.nth(index).boundingBox();
+    expect(rowBox).not.toBeNull();
+    expect(rowBox!.x).toBeGreaterThanOrEqual(visualBox!.x);
+    expect(rowBox!.x + rowBox!.width).toBeLessThanOrEqual(
+      visualBox!.x + visualBox!.width,
+    );
+    expect(rowBox!.y).toBeGreaterThanOrEqual(visualBox!.y);
+    expect(rowBox!.y + rowBox!.height).toBeLessThanOrEqual(
+      visualBox!.y + visualBox!.height,
+    );
+  }
+  expect(
+    await ledger.evaluate(
+      (element) =>
+        element.scrollWidth <= element.clientWidth + 1 &&
+        element.scrollHeight <= element.clientHeight + 1,
+    ),
+  ).toBe(true);
+
+  const policyDecisionText = ledger.locator(
+    ".policy-row > span, :scope > footer strong, :scope > footer p",
+  );
+  for (let index = 0; index < (await policyDecisionText.count()); index += 1) {
+    expect(
+      await policyDecisionText
+        .nth(index)
+        .evaluate((element) =>
+          Number.parseFloat(getComputedStyle(element).fontSize),
+        ),
+    ).toBeGreaterThanOrEqual(12);
+  }
+
+  const supportingLabels = page.locator(
+    ".presentation-timeline__status, .presentation-progress button b, .presentation-transport button",
+  );
+  for (let index = 0; index < (await supportingLabels.count()); index += 1) {
+    expect(
+      await supportingLabels
+        .nth(index)
+        .evaluate((element) =>
+          Number.parseFloat(getComputedStyle(element).fontSize),
+        ),
+    ).toBeGreaterThanOrEqual(11);
+  }
+
+  await page.getByRole("button", { name: /Human authorization/i }).click();
+  const pendingBoundary = page.locator(".presentation-boundary-note");
+  await expect(pendingBoundary).toContainText("NO APPROVAL RECORDED");
+  expect(
+    await pendingBoundary.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).fontSize),
+    ),
+  ).toBeGreaterThanOrEqual(12);
+
+  await page.getByRole("button", { name: /Trace and outcome/i }).click();
+  const traceMetadata = page.locator(
+    ".presentation-visual .trace-ledger header b, .presentation-visual .trace-ledger li b, .presentation-visual .trace-ledger li small",
+  );
+  for (let index = 0; index < (await traceMetadata.count()); index += 1) {
+    const metadata = traceMetadata.nth(index);
+    expect(
+      await metadata.evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).fontSize),
+      ),
+    ).toBeGreaterThanOrEqual(12);
+  }
+});
+
+test("home, presentation, and direct worked case reflow exactly at 195 CSS pixels", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 195, height: 422 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  const expectReachableAndUncut = async (locator: Locator) => {
+    await locator.scrollIntoViewIfNeeded();
+    await expect(locator).toBeVisible();
+    const [box, viewportWidth, textContained] = await Promise.all([
+      locator.boundingBox(),
+      page.evaluate(() => window.innerWidth),
+      locator.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth + 1,
+      ),
+    ]);
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewportWidth);
+    expect(textContained).toBe(true);
+  };
+
+  for (const route of ["/", "/present", "/case/gw-strong-candidate"]) {
+    await page.goto(route);
+    if (route === "/present") await waitForPresentationReady(page);
+
+    const reflow = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    expect(reflow).toEqual({
+      documentWidth: 195,
+      clientWidth: 195,
+      viewportWidth: 195,
+    });
+
+    if (route === "/") {
+      for (const locator of [
+        page.locator("#cinematic-hero-title"),
+        page.getByRole("link", { name: /Start the 90-second tour/ }),
+        page.getByRole("link", { name: /View a worked case/ }),
+      ]) {
+        await expectReachableAndUncut(locator);
+      }
+    }
+
+    if (route === "/present") {
+      const stageButtons = page.locator(".presentation-progress button");
+      await expect(stageButtons).toHaveCount(8);
+      for (let index = 0; index < (await stageButtons.count()); index += 1) {
+        await stageButtons.nth(index).click();
+        await expectReachableAndUncut(page.locator(".presentation-copy h1"));
+        await expectReachableAndUncut(stageButtons.nth(index));
+      }
+      for (const action of [
+        page.getByRole("button", { name: "Back one chapter" }),
+        page.getByRole("button", { name: "Play tour" }),
+        page.getByRole("button", { name: "Next chapter" }),
+        page.getByRole("button", { name: "Restart tour" }),
+      ]) {
+        await expectReachableAndUncut(action);
+      }
+    }
+
+    if (route === "/case/gw-strong-candidate") {
+      for (const locator of [
+        page.locator(".dossier-cover h1"),
+        page.getByRole("heading", { name: "Recorded policy disposition" }),
+        page.getByRole("link", { name: /Run the governed investigation/ }),
+      ]) {
+        await expectReachableAndUncut(locator);
+      }
+    }
   }
 });

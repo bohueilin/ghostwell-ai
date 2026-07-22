@@ -6718,6 +6718,54 @@ kbd {
   }
 }
 
+@media (max-height: 760px) and (min-width: 981px) {
+  .presentation-visual .policy-ledger {
+    padding: 8px;
+    align-content: stretch;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .presentation-visual .policy-ledger > header {
+    min-height: 58px;
+    padding: 8px 12px;
+  }
+  .presentation-visual .policy-row {
+    min-height: 42px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    line-height: 1.12;
+  }
+  .presentation-visual .policy-row > span,
+  .presentation-visual .policy-row > span:nth-child(3),
+  .presentation-visual .policy-row > span:nth-child(4),
+  .presentation-visual .policy-row > span:nth-child(5) {
+    font-size: 0.75rem;
+  }
+  .presentation-visual .policy-row--header {
+    min-height: 30px;
+  }
+  .presentation-visual .policy-ledger > footer {
+    min-height: 54px;
+    padding: 8px 12px;
+  }
+  .presentation-visual .policy-ledger > footer span,
+  .presentation-visual .policy-ledger > footer strong,
+  .presentation-visual .policy-ledger > footer p,
+  .presentation-boundary-note,
+  .presentation-visual .trace-ledger header,
+  .presentation-visual .trace-ledger li b,
+  .presentation-visual .trace-ledger li small {
+    font-size: 0.75rem;
+  }
+  .presentation-timeline__status,
+  .presentation-progress button b,
+  .presentation-transport button,
+  .keyboard-legend span,
+  .keyboard-legend button,
+  .keyboard-legend kbd {
+    font-size: 0.6875rem;
+  }
+}
+
 @media (max-width: 240px) {
   :root {
     --page-gutter: 12px;
@@ -6765,6 +6813,128 @@ kbd {
     font-size: 0.5rem;
     letter-spacing: 0.08em;
     content: "RUN";
+  }
+
+  .dossier-cover h1 {
+    font-size: clamp(2rem, 18vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+  .dossier-cover__index > *,
+  .dossier-cover__title > *,
+  .dossier-cover__summary > *,
+  .dossier-challenge > *,
+  .evidence-matrix > header > *,
+  .recorded-policy > header > *,
+  .public-trace-preview > header > *,
+  .mission-brief > header > *,
+  .provenance-ledger > *,
+  .dossier-safety > * {
+    min-width: 0;
+  }
+  .dossier-page :where(h1, h2, h3, p, dt, dd, strong, span) {
+    overflow-wrap: anywhere;
+  }
+
+  .presentation-shell {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .presentation-shell > *,
+  .presentation-topline > *,
+  .presentation-stage,
+  .presentation-stage > *,
+  .presentation-controls,
+  .presentation-controls > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .presentation-topline {
+    padding: 8px 10px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 6px;
+  }
+  .presentation-brand {
+    min-width: 0;
+  }
+  .presentation-brand b {
+    font-size: 0.62rem;
+    overflow-wrap: anywhere;
+  }
+  .presentation-stage {
+    width: 100%;
+    padding: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(280px, auto);
+  }
+  .presentation-copy h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 18vw, 2.55rem);
+    overflow-wrap: anywhere;
+  }
+  .presentation-visual {
+    width: 100%;
+  }
+  .presentation-controls {
+    width: 100%;
+    padding: 8px 10px 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .presentation-timeline {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .presentation-timeline__status {
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .presentation-progress {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .presentation-progress button,
+  .presentation-progress button:nth-child(4) {
+    min-width: 0;
+    border-right: 1px solid var(--hairline-dark);
+  }
+  .presentation-progress button:nth-child(2n) {
+    border-right: 0;
+  }
+  .presentation-progress button:nth-child(-n + 6) {
+    border-bottom: 1px solid var(--hairline-dark);
+  }
+  .presentation-progress button b {
+    min-width: 0;
+    font-size: 0.625rem;
+    overflow-wrap: anywhere;
+  }
+  .presentation-transport {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .presentation-transport button {
+    width: 100%;
+    min-width: 0;
+    padding-right: 4px;
+    padding-left: 4px;
+    overflow-wrap: anywhere;
+  }
+  .keyboard-legend {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .keyboard-legend span,
+  .keyboard-legend button {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .hero-grid {
