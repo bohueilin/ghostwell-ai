@@ -7,7 +7,9 @@ import {
 
 async function expectPublicWorkedCaseLocked(page: Page) {
   await expect(
-    page.getByText("Synthetic, generalized demonstration", { exact: true }),
+    page
+      .locator(".dossier-cover__index")
+      .getByText("Synthetic, generalized demonstration", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Recorded evidence chain" }),

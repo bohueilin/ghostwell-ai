@@ -95,9 +95,11 @@ test("all worked cases keep clean/query metadata equivalent and query tokens pri
     );
     const queryTuple = await readTuple();
     expect(queryTuple).toEqual(cleanTuple);
+    const dossier = page.locator(".dossier-page");
+    await expect(dossier).toBeVisible();
     const publicSurface = [
       ...Object.values(queryTuple),
-      await page.locator("main").innerText(),
+      await dossier.innerText(),
     ].join("\n");
     expect(publicSurface).not.toContain("run-secret");
     expect(publicSurface).not.toContain("mission-secret");
