@@ -705,12 +705,26 @@ test("presentation policy keeps the complete ledger inside the 1280x720 stage", 
 
   await page.getByRole("button", { name: /Human authorization/i }).click();
   const pendingBoundary = page.locator(".presentation-boundary-note");
+  const authorizationCard = page.locator(
+    ".presentation-authorization .human-authorization",
+  );
   await expect(pendingBoundary).toContainText("NO APPROVAL RECORDED");
   expect(
     await pendingBoundary.evaluate((element) =>
       Number.parseFloat(getComputedStyle(element).fontSize),
     ),
   ).toBeGreaterThanOrEqual(12);
+  const [pendingLayer, cardLayer] = await Promise.all([
+    pendingBoundary.evaluate((element) => {
+      const value = Number.parseInt(getComputedStyle(element).zIndex, 10);
+      return Number.isNaN(value) ? 0 : value;
+    }),
+    authorizationCard.evaluate((element) => {
+      const value = Number.parseInt(getComputedStyle(element).zIndex, 10);
+      return Number.isNaN(value) ? 0 : value;
+    }),
+  ]);
+  expect(pendingLayer).toBeGreaterThan(cardLayer);
 
   await page.getByRole("button", { name: /Trace and outcome/i }).click();
   const traceMetadata = page.locator(
