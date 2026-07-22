@@ -42,6 +42,15 @@ function canonicalHref(html) {
   return tag ? tagAttribute(tag, "href") : null;
 }
 
+function decodeHtmlText(value) {
+  return value
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
 test("server-renders the complete first-viewport trust contract", async () => {
   const response = await render();
   assert.equal(response.status, 200);
@@ -129,20 +138,24 @@ test("homepage renders six visible FAQ answers and exactly one safe JSON-LD grap
   )?.[1];
   assert.ok(schemaText);
   const schema = JSON.parse(schemaText);
-  const schemaFaq = schema["@graph"][2].mainEntity;
-  assert.equal(schemaFaq.length, 6);
-  for (const entry of schemaFaq) {
-    assert.match(
-      html,
-      new RegExp(entry.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    );
-    assert.match(
-      html,
-      new RegExp(
-        entry.acceptedAnswer.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-      ),
-    );
-  }
+  const schemaFaq = schema["@graph"][2].mainEntity.map((entry) => ({
+    question: entry.name,
+    answer: entry.acceptedAnswer.text,
+  }));
+  const faqMarkup = html.match(
+    /<div class="discovery-faq__list">([\s\S]*?)<\/div><\/section>/,
+  )?.[1];
+  assert.ok(faqMarkup);
+  const visibleFaq = [
+    ...faqMarkup.matchAll(
+      /<article>[\s\S]*?<h3>(.*?)<\/h3><p>(.*?)<\/p>[\s\S]*?<\/article>/g,
+    ),
+  ].map(([, question, answer]) => ({
+    question: decodeHtmlText(question),
+    answer: decodeHtmlText(answer),
+  }));
+  assert.equal(visibleFaq.length, 6);
+  assert.deepEqual(visibleFaq, schemaFaq);
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
 });
 
