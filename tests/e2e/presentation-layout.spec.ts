@@ -106,6 +106,9 @@ test("homepage reflows without horizontal clipping at 200 percent zoom", async (
     page.locator(".cinematic-hero__copy"),
     page.locator(".cinematic-hero__actions"),
     page.locator(".cinematic-hero__media"),
+    page.locator(".discovery-faq"),
+    page.locator("#discovery-faq-title"),
+    page.locator(".discovery-faq__list article").first(),
   ]) {
     const box = await locator.boundingBox();
     expect(box).not.toBeNull();

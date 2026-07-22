@@ -1386,7 +1386,20 @@ svg {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .operating-model__heading h2 {
+  .discovery-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .discovery-faq__heading,
+  .discovery-faq__list,
+  .discovery-faq__list article > div {
+    min-width: 0;
+  }
+
+  .operating-model__heading h2,
+  .discovery-faq__heading h2,
+  .discovery-faq__list h3,
+  .discovery-faq__list p {
     overflow-wrap: anywhere;
   }
 
