@@ -727,6 +727,7 @@ test("presentation policy keeps the complete ledger inside the 1280x720 stage", 
   expect(pendingLayer).toBeGreaterThan(cardLayer);
 
   await page.getByRole("button", { name: /Trace and outcome/i }).click();
+  const traceOutcome = visual.locator(".presentation-outcome");
   const traceMetadata = page.locator(
     ".presentation-visual .trace-ledger header b, .presentation-visual .trace-ledger li b, .presentation-visual .trace-ledger li small",
   );
@@ -737,6 +738,34 @@ test("presentation policy keeps the complete ledger inside the 1280x720 stage", 
         Number.parseFloat(getComputedStyle(element).fontSize),
       ),
     ).toBeGreaterThanOrEqual(12);
+  }
+  expect(
+    await traceOutcome.evaluate(
+      (element) =>
+        element.scrollWidth <= element.clientWidth + 1 &&
+        element.scrollHeight <= element.clientHeight + 1,
+    ),
+  ).toBe(true);
+  const traceContainmentNodes = traceOutcome.locator(
+    ".trace-ledger header, .trace-ledger li, .trace-ledger li div, aside, aside > *",
+  );
+  const traceVisualBox = await visual.boundingBox();
+  expect(traceVisualBox).not.toBeNull();
+  for (
+    let index = 0;
+    index < (await traceContainmentNodes.count());
+    index += 1
+  ) {
+    const nodeBox = await traceContainmentNodes.nth(index).boundingBox();
+    expect(nodeBox).not.toBeNull();
+    expect(nodeBox!.x).toBeGreaterThanOrEqual(traceVisualBox!.x);
+    expect(nodeBox!.x + nodeBox!.width).toBeLessThanOrEqual(
+      traceVisualBox!.x + traceVisualBox!.width,
+    );
+    expect(nodeBox!.y).toBeGreaterThanOrEqual(traceVisualBox!.y);
+    expect(nodeBox!.y + nodeBox!.height).toBeLessThanOrEqual(
+      traceVisualBox!.y + traceVisualBox!.height,
+    );
   }
 });
 
@@ -794,6 +823,24 @@ test("home, presentation, and direct worked case reflow exactly at 195 CSS pixel
         await stageButtons.nth(index).click();
         await expectReachableAndUncut(page.locator(".presentation-copy h1"));
         await expectReachableAndUncut(stageButtons.nth(index));
+        const stageVisual = page.locator(".presentation-visual");
+        const stageContent = stageVisual.locator(":scope > *");
+        await expect(stageContent).toHaveCount(1);
+        const containment = await stageContent.evaluate((element) => ({
+          clientHeight: element.clientHeight,
+          clientWidth: element.clientWidth,
+          scrollHeight: element.scrollHeight,
+          scrollWidth: element.scrollWidth,
+        }));
+        expect(containment.scrollWidth).toBeLessThanOrEqual(
+          containment.clientWidth + 1,
+        );
+        expect(containment.scrollHeight).toBeLessThanOrEqual(
+          containment.clientHeight + 1,
+        );
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBe(195);
       }
       for (const action of [
         page.getByRole("button", { name: "Back one chapter" }),
@@ -806,6 +853,20 @@ test("home, presentation, and direct worked case reflow exactly at 195 CSS pixel
     }
 
     if (route === "/case/gw-strong-candidate") {
+      const caseIndex = page.locator(".dossier-cover__index");
+      const disclosureTag = caseIndex.locator("span");
+      const [indexBox, disclosureBox] = await Promise.all([
+        caseIndex.boundingBox(),
+        disclosureTag.boundingBox(),
+      ]);
+      expect(indexBox).not.toBeNull();
+      expect(disclosureBox).not.toBeNull();
+      expect(
+        await caseIndex.evaluate(
+          (element) => getComputedStyle(element).flexDirection,
+        ),
+      ).toBe("column");
+      expect(disclosureBox!.width).toBeGreaterThanOrEqual(indexBox!.width - 1);
       for (const locator of [
         page.locator(".dossier-cover h1"),
         page.getByRole("heading", { name: "Recorded policy disposition" }),

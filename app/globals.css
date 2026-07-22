@@ -4983,6 +4983,23 @@ svg {
 }
 .presentation-visual .trace-ledger ol {
   margin-top: 70px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.presentation-visual .trace-ledger header > *,
+.presentation-visual .trace-ledger li,
+.presentation-visual .trace-ledger li div {
+  min-width: 0;
+}
+.presentation-visual .trace-ledger header > *,
+.presentation-visual .trace-ledger li b,
+.presentation-visual .trace-ledger li small {
+  overflow-wrap: anywhere;
+}
+.presentation-visual .trace-ledger li {
+  grid-template-columns: 36px minmax(0, 1fr);
+}
+.presentation-visual .trace-ledger li div {
+  width: auto;
 }
 .presentation-visual .trace-ledger li > span {
   width: 36px;
@@ -5028,11 +5045,15 @@ svg {
 .presentation-outcome aside {
   display: grid;
   padding: 14px 24px;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 18px;
   background: rgba(232, 180, 76, 0.07);
   border-top: 1px solid rgba(232, 180, 76, 0.4);
+}
+.presentation-outcome aside > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .presentation-outcome aside > p {
   margin: 0;
@@ -6820,6 +6841,14 @@ kbd {
     font-size: clamp(2rem, 18vw, 3rem);
     overflow-wrap: anywhere;
   }
+  .dossier-cover__index {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dossier-cover__index span {
+    width: 100%;
+    overflow-wrap: normal;
+  }
   .dossier-cover__index > *,
   .dossier-cover__title > *,
   .dossier-cover__summary > *,
@@ -6840,7 +6869,7 @@ kbd {
     width: 100%;
     height: auto;
     min-height: 100svh;
-    overflow-x: hidden;
+    overflow-x: visible;
     overflow-y: visible;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
@@ -6880,6 +6909,104 @@ kbd {
   }
   .presentation-visual {
     width: 100%;
+  }
+  .presentation-visual .lens-source,
+  .presentation-visual .lens-source b,
+  .presentation-visual .lens-source small,
+  .presentation-visual .lens-footnote,
+  .presentation-visual .lens-footnote span,
+  .presentation-visual .lens-gate,
+  .presentation-visual .lens-gate span,
+  .presentation-visual .lens-gate span b {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .presentation-visual .lens-gate {
+    right: 6px;
+    bottom: 34px;
+    width: min(64%, 110px);
+    padding: 6px;
+  }
+  .presentation-visual .lens-gate span {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px;
+  }
+  .presentation-visual .lens-gate span b {
+    margin-left: 0;
+    grid-column: 1 / -1;
+  }
+  .presentation-registry,
+  .presentation-skeptic,
+  .presentation-visual .human-authorization {
+    min-width: 0;
+    padding: 14px;
+  }
+  .presentation-registry > *,
+  .presentation-skeptic > *,
+  .presentation-skeptic dl > *,
+  .presentation-visual .human-authorization > *,
+  .presentation-visual .human-authorization > div > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .presentation-registry__vector {
+    margin: 8px 0 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .presentation-registry > strong {
+    font-size: 0.78rem;
+  }
+  .presentation-registry > small {
+    margin-top: 6px;
+    font-size: 0.6rem;
+  }
+  .presentation-skeptic h2 {
+    font-size: 1.75rem;
+  }
+  .presentation-skeptic blockquote {
+    margin: 8px 0 10px;
+    font-size: 0.7rem;
+  }
+  .presentation-skeptic dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .presentation-skeptic dl div {
+    padding-top: 6px;
+  }
+  .presentation-skeptic dd {
+    font-size: 0.58rem;
+  }
+  .presentation-visual .human-authorization {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .presentation-visual .human-authorization__mark {
+    width: 36px;
+    height: 36px;
+  }
+  .presentation-visual .human-authorization h2 {
+    font-size: 1.55rem;
+  }
+  .presentation-visual .human-authorization small {
+    font-size: 0.6rem;
+  }
+  .presentation-visual .trace-ledger {
+    padding: 10px;
+    align-content: stretch;
+  }
+  .presentation-visual .trace-ledger ol {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .presentation-visual .trace-ledger li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 5px;
   }
   .presentation-controls {
     width: 100%;
