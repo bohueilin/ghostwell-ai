@@ -977,3 +977,23 @@ test("195 CSS pixel authorization keeps whole words legible and the pending boun
     viewportWidth: 195,
   });
 });
+
+test("the global skip link resolves to the loaded main landmark on core interactive routes", async ({
+  page,
+}) => {
+  for (const route of [
+    "/investigate",
+    "/present",
+    "/case/gw-strong-candidate",
+  ]) {
+    await page.goto(route, { waitUntil: "networkidle" });
+    const skipLink = page.locator(".skip-link");
+    await expect(skipLink).toHaveAttribute("href", "#main-content");
+    const main = page.locator("main#main-content");
+    await expect(main).toHaveCount(1);
+    await expect(main).toBeVisible();
+    await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+  }
+});

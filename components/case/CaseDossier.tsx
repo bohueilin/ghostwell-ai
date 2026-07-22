@@ -50,7 +50,7 @@ export function CaseDossier({ caseId, authorizedMission }: CaseDossierProps) {
     selected.disposition === authorizedMission.disposition;
 
   return (
-    <main className="dossier-page">
+    <main className="dossier-page" id="main-content">
       <header className="dossier-masthead">
         <BrandMark tone="paper" />
         <div className="dossier-masthead__actions">

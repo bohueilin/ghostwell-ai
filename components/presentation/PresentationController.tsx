@@ -275,7 +275,7 @@ export function PresentationController() {
   }, [back, next, restart, togglePlayback]);
 
   return (
-    <main className="presentation-shell" data-ready={isReady}>
+    <main className="presentation-shell" data-ready={isReady} id="main-content">
       <header className="presentation-topline">
         <div className="presentation-brand">
           <Image

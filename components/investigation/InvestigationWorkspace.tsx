@@ -191,7 +191,7 @@ export function InvestigationWorkspace() {
   };
 
   return (
-    <main className="investigation-shell">
+    <main className="investigation-shell" id="main-content">
       <header className="command-strip">
         <BrandMark tone="dark" />
         <div className="command-case">
