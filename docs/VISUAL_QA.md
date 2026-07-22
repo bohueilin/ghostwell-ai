@@ -1,6 +1,6 @@
 # GhostWell AI Visual QA
 
-**Release threshold:** 88/100 total, every category at least 8/10, no P0 defect.  
+**Current judge-first release threshold:** 92/100 total, every category at least 8/10, no P0 defect, no baseline regression, and every retrofit-specific binary gate passing.
 **Critic independence:** Agent G owns critique artifacts and does not edit the core UI.
 
 ## Baseline reference inspection — 2026-07-20
@@ -46,6 +46,9 @@ Do not treat the reference score as a product score; no runnable interface exist
 | No-key fallback         | desktop / mobile                     |     3 | Pass                | [Desktop](visual-reviews/round-3/investigate-no-key-desktop-1440x1000.png)         |
 | Video thumbnail         | 1280x720; native + 320 px inspection |     3 | Pass                | [Canonical thumbnail](../submission/VIDEO_THUMBNAIL.png)                           |
 | Codex build story       | desktop / tablet / mobile            |     3 | Pass                | [Desktop](visual-reviews/round-3/build-trace-desktop-1440x1000.png)                |
+| Judge-first homepage    | 1440×1000 / 390×844 / 195×422 CSS    |     4 | Pass                | [Desktop](visual-reviews/round-4/home-desktop-1440x1000.png)                       |
+| Judge-first tour        | 1280×720 / exact 195×422 CSS         |     4 | Pass · 8 stages     | [Policy](visual-reviews/round-4/present-policy-1280x720.png)                       |
+| Direct worked case      | 1440×1000 / 390×844 / 195×422 CSS    |     4 | Pass · signed out   | [Desktop](visual-reviews/round-4/case-desktop-1440x1000.png)                       |
 
 ## Round 1 — Composition and five-second comprehension
 
@@ -86,6 +89,22 @@ Two native presentation capture files caught in-progress slide motion and are
 excluded from paused-frame proof. The settled 720p proof uses Stages 1, 3, 4,
 5, and 7, with the deterministic sequence and responsive checks covering the
 full seven-stage controller.
+
+## Round 4 — Judge-first retrofit
+
+- **Reviewed build:** `cf28d0d2888d11da7a6af6197fea788f91b832a6`
+- **Score:** **92/100**
+- **Verdict:** **PASS**
+- **Release state:** Meets the stricter 92/100 retrofit threshold; every category is 9/10 or 10/10; no P0 or blocking P1 defect; every binding binary gate passes
+- **Formal review:** [Round 4 review](visual-reviews/round-4/review.md)
+- **Evidence manifest:** [Round 4 manifest](visual-reviews/round-4/manifest.md)
+- **Initial rejection:** 84/100 with policy clipping and masked reflow; preserved in [initial review](visual-reviews/round-4/review-initial.md)
+- **Independent code-review proof:** trace 801/801 contained; all eight tour stages contained at exact 195 CSS pixels; no overflow masking
+- **P0 tickets:** None
+- **P1 tickets:** None
+- **Accepted P2s:** one policy-token wrap, lower-rail density, and submission-only case-capture edge polish
+
+Round 4 uses true 195×422 CSS-pixel Chromium captures at device scale factor 2. The 390×844 PNG files therefore prove actual 200% reflow rather than relying on the in-app browser's 240 CSS-pixel minimum.
 
 ## Round template
 
