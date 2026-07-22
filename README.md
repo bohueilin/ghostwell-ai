@@ -1,12 +1,40 @@
-# GhostWell AI
+<h1 align="center">GhostWell AI</h1>
 
-## Find what the map forgot.
+<p align="center"><strong>AI EVIDENCE SYSTEM FOR ORPHAN-WELL REVIEW</strong></p>
 
-GhostWell is an evidence-first multimodal investigation workspace for authorized U.S. orphan-well programs. It helps a program reviewer reconcile historical maps, modern aerial imagery, and public well records; challenge the candidate with a Skeptic; apply a deterministic evidence gate; and preserve a review-ready trace before anyone plans field verification.
+<h2 align="center">Find what the map forgot.</h2>
 
-> Model proposes. Specialists verify. Policy decides. Humans authorize. Trace proves.
+<p align="center">GhostWell reconciles historical maps, aerial imagery, and public records to help infrastructure teams prioritize safe field verification.</p>
 
-GhostWell never calls an unverified candidate a confirmed well. Its strongest pre-field conclusion is exactly `FIELD_VERIFICATION_RECOMMENDED`. In production use, a field brief must remain blocked until an authenticated, authorized reviewer approves that case and run; the credential-free Recorded Demo uses a clearly identified server-authored demonstration approval event to exercise this boundary without pretending to authenticate a real program reviewer.
+<p align="center"><strong>Model proposes. Specialists verify. Policy decides. Humans authorize. Trace proves.</strong></p>
+
+<p align="center">
+  <a href="https://ghostwell-ai.bohueilin.chatgpt.site/"><strong>Launch GhostWell</strong></a>
+  ·
+  <a href="https://ghostwell-ai.bohueilin.chatgpt.site/present"><strong>Start the 90-second tour</strong></a>
+  ·
+  <a href="https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate"><strong>View a worked case</strong></a>
+</p>
+
+<p align="center">
+  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&amp;logoColor=white" />
+  <img alt="Next.js App Router with Vinext runtime" src="https://img.shields.io/badge/Next.js_App_Router-Vinext_runtime-111111" />
+  <img alt="GPT-5.6 live opt-in" src="https://img.shields.io/badge/GPT--5.6-Live_opt--in-412991" />
+  <img alt="Credential-free judge path" src="https://img.shields.io/badge/Judge_Path-credential--free-2E7D6B" />
+  <img alt="MIT license" src="https://img.shields.io/badge/License-MIT-C9A86A" />
+</p>
+
+<p align="center"><strong>Synthetic, generalized demonstration. No operational location disclosed.</strong></p>
+
+<p align="center">
+  <img
+    src="public/visuals/ghostwell-cinematic-hero-wide-v1.webp"
+    alt="Conceptual illustration aligning an archival map with a generalized modern landscape around a GhostWell evidence lens; not site evidence."
+    width="100%"
+  />
+</p>
+
+<p align="center"><em>Conceptual illustration — not site evidence.</em></p>
 
 **Deployed candidate:** `ddd47d0294b89f0d179ff5ab320540a443bed7de`
 
@@ -19,6 +47,100 @@ GhostWell never calls an unverified candidate a confirmed well. Its strongest pr
 Orphan-well programs work across records created in different eras, coordinate systems, and institutional contexts. A symbol on a scanned map, a shape in modern imagery, and the absence of a nearby registry record are individually weak signals. Reviewing them is slow, specialized work—and a plausible candidate still is not proof of a well or proof of environmental harm.
 
 GhostWell turns that fragmented review into an auditable workflow. The intended user is an authorized program analyst or technical reviewer, not the general public. Public demonstration locations are generalized and the app provides no directions to candidate sites.
+
+The strongest pre-field machine conclusion is deliberately bounded:
+
+```text
+FIELD_VERIFICATION_RECOMMENDED
+```
+
+That disposition recommends authorized review. It does not confirm a well, establish environmental harm, grant site access, create a mission, or authorize field action.
+
+## Product proof
+
+These are exact-candidate captures from the deployed Version 3 Recorded Demo—not aspirational mockups. The evidence is synthetic and generalized; the workflow, typed contracts, policy evaluation, authority boundary, and trace are the product behavior under review.
+
+<p align="center">
+  <a href="https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate">
+    <img
+      src="docs/visual-reviews/round-5/case-evidence-desktop.png"
+      alt="GhostWell worked-case screenshot showing the recorded historical, aerial, and registry evidence chain for a synthetic generalized demonstration."
+      width="900"
+    />
+  </a>
+</p>
+
+<p align="center"><strong>Recorded evidence chain</strong> — three independent evidence lanes remain inspectable before synthesis.</p>
+
+<table>
+  <tr>
+    <td width="33%">
+      <a href="https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate">
+        <img src="docs/visual-reviews/round-5/case-skeptic-desktop.png" alt="GhostWell screenshot showing the Skeptic challenge and alternative explanation for a synthetic generalized worked case." />
+      </a>
+      <br />
+      <strong>Skeptic challenge</strong><br />The strongest alternative explanation and missing evidence stay visible.
+    </td>
+    <td width="33%">
+      <a href="https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate">
+        <img src="docs/visual-reviews/round-5/case-policy-desktop.png" alt="GhostWell screenshot showing the deterministic six-rule policy gate and Skeptic verdict for a synthetic generalized worked case." />
+      </a>
+      <br />
+      <strong>Deterministic policy</strong><br />All six named rules and their pass states remain visible.
+    </td>
+    <td width="33%">
+      <a href="https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate">
+        <img src="docs/visual-reviews/round-5/case-trace-desktop.png" alt="GhostWell screenshot showing a public-safe trace preview with no operational coordinates." />
+      </a>
+      <br />
+      <strong>Trace preview</strong><br />Evidence, challenge, policy, and review events remain connected without public coordinates.
+    </td>
+  </tr>
+</table>
+
+## See the system in 90 seconds
+
+The guided presentation is a deliberate eight-stage narrative with visible progress, Play/Pause, Back, Next, and Restart controls. It also supports reduced-motion stepping.
+
+| Stage                    | What the judge sees                                                                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The forgotten record** | The infrastructure problem and GhostWell's evidence-first promise.                                                                                         |
+| **Historical evidence**  | A map specialist extracts a bounded observation and uncertainty from the archival source.                                                                  |
+| **Aerial evidence**      | A separate specialist inspects modern imagery without inheriting the map conclusion.                                                                       |
+| **Registry check**       | TypeScript computes the nearest-record relationship; the model cannot estimate it.                                                                         |
+| **Skeptic challenge**    | A required adversarial pass surfaces the strongest non-well explanation, contradictions, and missing evidence.                                             |
+| **Policy gate**          | Six deterministic rules produce a bounded disposition rather than a model-authored permission.                                                             |
+| **Human authorization**  | This public tour stops at the pending Recorded Demo authorization boundary. No reviewer identity or approval event is asserted, and no mission is exposed. |
+| **Trace and outcome**    | The public-safe dossier connects inputs, challenge, policy, and review while preserving limitations and redacting coordinates.                             |
+
+[**Run the guided presentation →**](https://ghostwell-ai.bohueilin.chatgpt.site/present)
+
+## Why GhostWell is different
+
+The comparison is intentionally against a common one-pass implementation pattern, not every multimodal system.
+
+| Common one-pass multimodal pattern                       | GhostWell's governed investigation path                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| One model sees every input and reinforces its own theory | Map and aerial specialists inspect separate evidence before synthesis         |
+| A confidence score stands in for an evidence contract    | Zod-validated observations, uncertainty, source links, and typed abstentions  |
+| The model estimates registry proximity                   | Deterministic Haversine distance over a server-owned registry subset          |
+| The first plausible hypothesis gathers momentum          | A required Skeptic challenges it before policy runs                           |
+| A prompt informally interprets policy                    | Ordinary TypeScript applies six explicit, testable rules                      |
+| Recommendation and permission blur together              | Disposition, approval, and mission access are separate server-enforced states |
+| The answer is the audit record                           | A redacted dossier links evidence, counterargument, gate, and review event    |
+| Failure can still sound persuasive                       | Invalid or unavailable evidence fails closed to abstention or desk review     |
+
+## Start here
+
+For a credential-free judge path:
+
+1. [Launch GhostWell](https://ghostwell-ai.bohueilin.chatgpt.site/) and read the first-viewport product contract.
+2. [Start the 90-second tour](https://ghostwell-ai.bohueilin.chatgpt.site/present) for the full evidence-to-authority narrative.
+3. Keep **Recorded Demo** selected; it requires no API key and is always labeled as replayed evidence.
+4. [View the worked case](https://ghostwell-ai.bohueilin.chatgpt.site/case/gw-strong-candidate) to inspect evidence, Skeptic challenge, policy disposition, limitations, and trace.
+5. Open [Method](https://ghostwell-ai.bohueilin.chatgpt.site/method) for architecture and safety boundaries, then [Built with Codex](https://ghostwell-ai.bohueilin.chatgpt.site/build-with-codex) for the implementation record.
+
+Developers can [continue to Run locally](#run-locally). Release reviewers can inspect the [exact Version 3 evidence bundle](docs/release-evidence/judge-first-ddd47d/release-report.md).
 
 ## How it works
 
@@ -43,6 +165,16 @@ When both `OPENAI_API_KEY` and `LIVE_AI_ENABLED=true` are present, the server-on
 No key is sent to the browser. Recorded Demo remains available if the live provider is unconfigured or unavailable.
 
 ## Architecture
+
+<p align="center">
+  <img
+    src="public/visuals/agent-boundary-flow-v3.svg"
+    alt="Conceptual GhostWell system diagram showing isolated evidence specialists, Skeptic challenge, deterministic policy, separate authorization, and trace."
+    width="900"
+  />
+</p>
+
+<p align="center"><em>Conceptual system diagram — authority remains outside the model.</em></p>
 
 ```text
 server-owned case + coordinates
@@ -70,6 +202,16 @@ server-owned case + coordinates
 - **Policy:** ordinary TypeScript gate and authorization logic; no model-controlled permissions.
 - **Testing:** Vitest unit/integration tests and Playwright browser checks.
 - **Deployment:** OpenAI Sites-compatible build with the Recorded Demo as the credential-free path.
+
+| Boundary               | May inspect or produce                                             | Cannot decide                                          |
+| ---------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
+| Map Archaeologist      | Historical image, source context, bounded observation, uncertainty | Registry distance, disposition, field action           |
+| Aerial Analyst         | Modern image, source context, bounded observation, uncertainty     | Historical conclusion, registry distance, field action |
+| Registry Resolver      | Server-owned candidate and record geometry                         | Visual interpretation or policy outcome                |
+| Skeptic                | Validated specialist findings and sources                          | Final disposition, approval, or mission access         |
+| Deterministic Gate     | Typed observations, distance, Skeptic verdict, explicit thresholds | Human identity, land access, or operational authority  |
+| Authorization boundary | Matching server-recorded approval scoped to case, run, and gate    | Evidence truth, site safety, or legal access           |
+| Public trace           | Redacted evidence lineage and review events                        | Operational coordinates or private mission details     |
 
 See [Architecture](docs/ARCHITECTURE.md), [Safety](docs/SAFETY.md), [Evaluation](docs/EVALUATION.md), and [Data provenance](docs/DATA_PROVENANCE.md).
 
@@ -182,6 +324,17 @@ Codex served as the integration supervisor and a seven-workstream engineering te
 Codex accelerated the work where parallelism and verification mattered most: translating a dense product package into typed contracts; building independent UI/data/runtime tracks; catching policy drift against the authoritative PRD; generating deterministic test matrices; inspecting responsive renders; and maintaining dated, reviewable evidence. It did not replace product judgment: key decisions—separate model authority from permission, prioritize a credential-free replay, generalize locations, use a Skeptic before policy, and make the trace visible—were explicit product choices recorded in [DECISIONS.md](DECISIONS.md).
 
 Observable tasks, diffs, tests, decisions, and commits are recorded in [CODEX_BUILD_LOG.md](CODEX_BUILD_LOG.md). Pre-existing v3 planning/reference material was committed separately from Build Week implementation so judges can distinguish the inputs from the work Codex created.
+
+## Documentation index
+
+- [Architecture](docs/ARCHITECTURE.md) — boundaries, data flow, runtime modes, and fail-closed behavior
+- [Safety](docs/SAFETY.md) — misuse cases, authorization limits, public redaction, and residual risk
+- [Evaluation](docs/EVALUATION.md) — deterministic, adversarial, browser, and visual evaluation strategy
+- [Data provenance](docs/DATA_PROVENANCE.md) — source context, synthetic assets, generalization, and use basis
+- [Version 3 release report](docs/release-evidence/judge-first-ddd47d/release-report.md) — exact-candidate gate evidence and independent review
+- [Judge test instructions](submission/JUDGE_TEST_INSTRUCTIONS.md) — fastest reproducible review path
+- [Screenshot manifest](submission/SCREENSHOT_MANIFEST.md) — SHA-bound visual evidence inventory
+- [Build record](CODEX_BUILD_LOG.md) — Codex workstreams, decisions, tests, and commits
 
 ## Repository map
 
