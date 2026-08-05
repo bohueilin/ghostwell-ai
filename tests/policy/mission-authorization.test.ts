@@ -14,7 +14,7 @@ const gateResult: GateResult = {
   evaluatedAt: "2026-07-20T23:45:00.000Z",
   evaluationAuthority: "server-policy",
   inputFingerprint: "fnv1a64:0123456789abcdef",
-  policyVersion: "ghostwell-gate-v3",
+  policyVersion: "ghostwell-gate-v4",
   disposition: "FIELD_VERIFICATION_RECOMMENDED",
   rules: [
     {

@@ -1,4 +1,8 @@
-import type { GateResult, InvestigationRun } from "../../domain/types";
+import type {
+  AssetType,
+  GateResult,
+  InvestigationRun,
+} from "../../domain/types";
 import { evaluateEvidence } from "../../policy/evidence-gate";
 
 export interface RunGateInput {
@@ -25,6 +29,17 @@ export function evaluateRunGate(input: RunGateInput): GateResult {
     throw new Error("Gate evaluation requires all validated findings.");
   }
 
+  // Only specialists that actually completed count as independent sources;
+  // an abstained or unavailable specialist contributes no evidence.
+  const independentSourceTypes: AssetType[] = [];
+  if (run.mapFinding.status === "completed") {
+    independentSourceTypes.push("historical_map");
+  }
+  if (run.aerialFinding.status === "completed") {
+    independentSourceTypes.push("aerial");
+  }
+  independentSourceTypes.push("registry");
+
   return evaluateEvidence({
     caseId: run.caseId,
     runId: run.id,
@@ -32,7 +47,7 @@ export function evaluateRunGate(input: RunGateInput): GateResult {
     aerialFinding: run.aerialFinding,
     registryResult: run.registryResult,
     skepticFinding: run.skepticFinding,
-    independentSourceTypes: ["historical_map", "aerial", "registry"],
+    independentSourceTypes,
     evaluatedAt: input.evaluatedAt,
   });
 }

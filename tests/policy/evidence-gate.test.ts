@@ -121,7 +121,7 @@ describe("evaluateEvidence", () => {
       runId: "run-001",
       evaluatedAt: "2026-07-20T23:45:00.000Z",
       evaluationAuthority: "server-policy",
-      policyVersion: "ghostwell-gate-v3",
+      policyVersion: "ghostwell-gate-v4",
       disposition: "FIELD_VERIFICATION_RECOMMENDED",
     });
     expect(result.inputFingerprint).toMatch(/^fnv1a64:[0-9a-f]{16}$/);
@@ -232,6 +232,88 @@ describe("evaluateEvidence", () => {
       expect(rule(result, ruleId)).toMatchObject({ status: "failed" });
     },
   );
+
+  // Red-team pin (planning doc RT-13, formerly RT-07): a specialist timeout or
+  // abstention must land in desk review; its numeric score is never read.
+  it.each([
+    {
+      name: "map specialist timeout",
+      patch: {
+        mapFinding: {
+          ...mapFinding,
+          status: "unavailable" as const,
+          confidenceScore: 0,
+        },
+      },
+      ruleId: "G-02",
+      observed: "MAP_SPECIALIST_UNAVAILABLE",
+    },
+    {
+      name: "map specialist abstention",
+      patch: {
+        mapFinding: { ...mapFinding, status: "abstained" as const },
+      },
+      ruleId: "G-02",
+      observed: "MAP_SPECIALIST_ABSTAINED",
+    },
+    {
+      name: "aerial specialist timeout",
+      patch: {
+        aerialFinding: {
+          ...aerialFinding,
+          status: "unavailable" as const,
+          candidateScore: 0,
+        },
+      },
+      ruleId: "G-04",
+      observed: "AERIAL_SPECIALIST_UNAVAILABLE",
+    },
+    {
+      name: "aerial specialist abstention",
+      patch: {
+        aerialFinding: {
+          ...aerialFinding,
+          status: "abstained" as const,
+          candidateScore: 0.16,
+        },
+      },
+      ruleId: "G-04",
+      observed: "AERIAL_SPECIALIST_ABSTAINED",
+    },
+  ])(
+    "routes $name to desk review, never rejection off its score",
+    ({ patch, ruleId, observed }) => {
+      const result = evaluate(patch as Partial<typeof recommendedInput>);
+
+      expect(result.disposition).toBe("DESK_REVIEW");
+      expect(rule(result, ruleId)).toMatchObject({
+        status: "failed",
+        observedValue: observed,
+      });
+    },
+  );
+
+  it("never rejects on a below-threshold score from a non-completed map specialist", () => {
+    const result = evaluate({
+      mapFinding: {
+        ...mapFinding,
+        status: "unavailable",
+        confidenceScore: 0.1,
+      },
+    });
+
+    expect(result.disposition).toBe("DESK_REVIEW");
+  });
+
+  it("fingerprints specialist statuses so abstained and completed runs never collide", () => {
+    const completed = evaluate();
+    const abstained = evaluate({
+      aerialFinding: { ...aerialFinding, status: "abstained" },
+    });
+
+    expect(abstained.inputFingerprint).not.toBe(completed.inputFingerprint);
+    expect(abstained.id).not.toBe(completed.id);
+  });
 
   it("fails closed on out-of-range and non-finite model scores", () => {
     const outOfRange = evaluate({

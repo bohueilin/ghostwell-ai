@@ -117,6 +117,8 @@ function adaptAerial(fixture: RecordedFixture): AerialFinding {
     {
       status: abstained ? "abstained" : "completed",
       imageQuality: imageQuality(output.status, output.confidence),
+      // AerialFindingSchema requires a bounded number even when abstained;
+      // consumers must consult status before reading this score.
       candidateScore: output.confidence,
       visibleSurfaceCues: [output.observation],
       landUseContext:

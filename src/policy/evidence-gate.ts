@@ -17,7 +17,7 @@ export const GATE_CONFIG = {
   rejectOnLikelyFalsePositive: true,
 } as const;
 
-export const GATE_POLICY_VERSION = "ghostwell-gate-v3" as const;
+export const GATE_POLICY_VERSION = "ghostwell-gate-v4" as const;
 
 export interface GateInput extends Omit<GateEvaluationInput, "registryResult"> {
   registryResult: RegistryResult | null;
@@ -31,6 +31,35 @@ const ALLOWED_SOURCE_TYPES = new Set<AssetType>([
   "field",
   "synthetic",
 ]);
+
+type FindingStatus = "completed" | "abstained" | "unavailable";
+
+// Sentinel observed values for the rule ledger: a specialist that abstained or
+// was unavailable contributes no score, and the ledger must name the status.
+const SPECIALIST_STATUS_SENTINELS = {
+  map: {
+    abstained: "MAP_SPECIALIST_ABSTAINED",
+    unavailable: "MAP_SPECIALIST_UNAVAILABLE",
+  },
+  aerial: {
+    abstained: "AERIAL_SPECIALIST_ABSTAINED",
+    unavailable: "AERIAL_SPECIALIST_UNAVAILABLE",
+  },
+} as const;
+
+function specialistCompleted(status: FindingStatus | undefined): boolean {
+  return status === "completed";
+}
+
+function statusSentinel(
+  specialist: keyof typeof SPECIALIST_STATUS_SENTINELS,
+  status: FindingStatus | undefined,
+): string | null {
+  if (status === "abstained" || status === "unavailable") {
+    return SPECIALIST_STATUS_SENTINELS[specialist][status];
+  }
+  return null;
+}
 
 function validScore(value: unknown): value is number {
   return (
@@ -51,6 +80,8 @@ function canonicalGateInput(input: GateInput): string {
   return JSON.stringify({
     caseId: input.caseId,
     runId: input.runId,
+    historicalStatus: input.mapFinding?.status ?? null,
+    modernStatus: input.aerialFinding?.status ?? null,
     historicalSymbolScore: input.mapFinding?.confidenceScore ?? null,
     modernVisualScore: input.aerialFinding?.candidateScore ?? null,
     registryRelationship: input.registryResult?.relationship ?? null,
@@ -110,10 +141,24 @@ function rule(
 }
 
 export function evaluateEvidence(input: GateInput): GateResult {
-  const historicalScore = input.mapFinding?.confidenceScore;
-  const modernScore = input.aerialFinding?.candidateScore;
+  // Status precedes score: a specialist that did not complete contributes no
+  // numeric evidence, so its score is treated as absent (the invalid-score
+  // path) and can never drive a rejection.
+  const mapCompleted = specialistCompleted(input.mapFinding?.status);
+  const aerialCompleted = specialistCompleted(input.aerialFinding?.status);
+  const historicalScore = mapCompleted
+    ? input.mapFinding?.confidenceScore
+    : undefined;
+  const modernScore = aerialCompleted
+    ? input.aerialFinding?.candidateScore
+    : undefined;
   const historicalScoreValid = validScore(historicalScore);
   const modernScoreValid = validScore(modernScore);
+  const mapStatusSentinel = statusSentinel("map", input.mapFinding?.status);
+  const aerialStatusSentinel = statusSentinel(
+    "aerial",
+    input.aerialFinding?.status,
+  );
   const sourceTypesValid =
     input.independentSourceTypes.every(isKnownSourceType);
   const independentSourceCount = new Set(
@@ -151,9 +196,9 @@ export function evaluateEvidence(input: GateInput): GateResult {
       "G-02",
       historicalScoreValid &&
         historicalScore >= GATE_CONFIG.minHistoricalSymbolScore,
-      historicalScoreValid ? historicalScore : null,
+      historicalScoreValid ? historicalScore : mapStatusSentinel,
       GATE_CONFIG.minHistoricalSymbolScore,
-      "Historical evidence must contain a valid bounded score that clears the configured threshold.",
+      "Historical evidence must contain a valid bounded score from a completed specialist that clears the configured threshold.",
     ),
     rule(
       "G-03",
@@ -165,9 +210,9 @@ export function evaluateEvidence(input: GateInput): GateResult {
     rule(
       "G-04",
       modernScoreValid && modernScore >= GATE_CONFIG.minModernVisualScore,
-      modernScoreValid ? modernScore : null,
+      modernScoreValid ? modernScore : aerialStatusSentinel,
       GATE_CONFIG.minModernVisualScore,
-      "Modern visual evidence must contain a valid bounded score that independently clears the configured threshold.",
+      "Modern visual evidence must contain a valid bounded score from a completed specialist that independently clears the configured threshold.",
     ),
     rule(
       "G-05",
@@ -187,8 +232,10 @@ export function evaluateEvidence(input: GateInput): GateResult {
 
   let disposition: GateDisposition;
 
-  // The v3 precedence is explicit: a possible documented duplicate always
-  // returns desk review before probabilistic rejection rules are considered.
+  // The gate precedence is explicit: a possible documented duplicate always
+  // returns desk review before probabilistic rejection rules are considered,
+  // and a missing or non-completed specialist score forces desk review before
+  // any threshold comparison can reject.
   if (registryRelationship === "POSSIBLE_DUPLICATE") {
     disposition = "DESK_REVIEW";
   } else if (!historicalScoreValid || !modernScoreValid) {
